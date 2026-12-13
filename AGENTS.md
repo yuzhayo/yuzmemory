@@ -18,7 +18,7 @@ Never trust a compacted summary or memory for current build state. Before doing 
   - **v1.0 (P12–P13 / G4):** Hardening, security/reliability verification, bootstrap packaging, and 16-step acceptance.
 
 ## 3. Where to Build & Workspace Boundaries
-- **Single-repo workspace:** `C:\Apps\yuzmemory` (pre-existing owned items allowed: `.git/`, `.docs/`, `AGENTS.md`, `assets/`, and gitignored `desktop.ini`).
+- **Single-repo workspace:** `C:\Apps\yuzmemory` (pre-existing owned items allowed: `.git/`, `.docs/`, `AGENTS.md`, `assets/`, `.opencode/`, and gitignored `desktop.ini`).
 - **Canonical planning sources (READ-ONLY during execution):** `.docs/00-skeleton-plan.md`, `.docs/01-execution-protocol.md`, `.docs/02-shared-specifications.md`, `.docs/03-tasklist.md`. Never modify `.docs/` during build execution.
 - **Scratch & temp:** `C:\Apps\yuzmemory\.agents-temp\<run-id>\` only. Clean up only resources owned by the current run.
 - **Kickoff freeze:** Import the 4 active planning files byte-for-byte from `.docs/` into `docs/planning-source/`, assemble `BUILD_PLAN.md` (LF, UTF-8 without BOM), write `docs/plan-manifest.json`, and set both read-only before starting `P0.C1.T1`.
