@@ -1,4 +1,4 @@
-# Agent Memory OS — Autonomous Build Plan (v2)
+# YuzMemory — Autonomous Build Plan (v2)
 
 *Product and phase outline · Sequential local build on Windows 10/11 · Single-repository build workspace `C:\Apps\yuzmemory`*
 

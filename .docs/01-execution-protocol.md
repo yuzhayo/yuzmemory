@@ -1,4 +1,4 @@
-# Agent Memory OS — Execution Protocol
+# YuzMemory — Execution Protocol
 
 ## Build kickoff
 
