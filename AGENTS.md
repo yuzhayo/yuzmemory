@@ -6,16 +6,16 @@
 Never trust a compacted summary or memory for current build state. Before doing any work after a fresh session or context compaction:
 1. Read `docs/journal.md` in full (not just the tail) and the latest close-out record in `docs/evidence/`.
 2. Identify the exact current phase, checkpoint, and task using Rule 6 (Resume Rule) of `docs/planning-source/01-execution-protocol.md`.
-3. Open **only** the single current micro-task file in `.docs/micro-tasks/<Phase>/` (plus `docs/planning-source/02-shared-specifications.md` if checking a contract).
+3. Follow the **phase-slice reading rule**: open **only** the single current micro-task file in `.docs/micro-tasks/<Phase>/`, `docs/planning-source/01-execution-protocol.md`, the current phase's section in `03-tasklist.md` (by heading), the `02-shared-specifications.md` sections that phase names, and the previous phase's handoff.
 4. Resume from the exact next pending step—never re-run completed tasks with valid evidence, and never skip pending close-out commits or tags.
 
 ## 2. What This Is & The Goal
 **YuzMemory** is a local-first, offline-capable memory service for coding agents on Windows 10/11 (PostgreSQL + pgvector/fallback, FastAPI REST `/v1`, stdio MCP server with 13 tools, React/Vite owner dashboard).
-- **Goal:** Execute the autonomous v2 build plan sequentially from **P0 through P13** across four stop-safe release lines:
-  - **v0.1 Core (P0–P6 / G1):** MCP save/recall, provenance, hybrid search, backup/restore.
-  - **v0.2 Control (P7–P8 / G2):** Owner dashboard and PostgreSQL-native graph exploration.
-  - **v0.3 Intelligence (P9–P11 / G3):** Controlled auto-extraction, adaptive recall, consolidation, and skills.
-  - **v1.0 (P12–P13 / G4):** Hardening, security/reliability verification, bootstrap packaging, and 16-step acceptance.
+- **Goal:** Execute the autonomous v2 build plan sequentially across four stop-safe release lines (**P0–P7** are authoritative; **P8–P13** are draft references expanded just-in-time as an ADR after the previous release gate passes):
+  - **v0.1 Core (P0–P6 / G1):** MCP save/recall, provenance, hybrid or keyword search (`v0.1.0` / `v0.1.0-keyword`), `G1.M` main bootstrap/migration, backup/restore.
+  - **v0.2 Control (P7–P8 / G2):** Owner dashboard, PostgreSQL-native graph exploration, `G2.M` main migration.
+  - **v0.3 Intelligence (P9–P11 / G3):** Controlled auto-extraction, adaptive recall, consolidation, skills, `G3.M` main migration.
+  - **v1.0 (P12–P13 / G4):** Hardening, security/reliability verification, bootstrap packaging, and 16-step acceptance (`v1.0.0` / `v1.0.0-keyword`).
 
 ## 3. Where to Build & Workspace Boundaries
 - **Single-repo workspace:** `C:\Apps\yuzmemory` (pre-existing owned items allowed: `.git/`, `.docs/`, `AGENTS.md`, `assets/`, `.opencode/`, and gitignored `desktop.ini`).
@@ -26,9 +26,9 @@ Never trust a compacted summary or memory for current build state. Before doing 
 ## 4. How to Execute (Strict Single-Task Loop)
 1. **One agent, one task at a time.** No sub-agents, no parallel sessions, no batching multiple tasks. Follow `.docs/micro-tasks/<Phase>/<Task>.md` one file at a time.
 2. **Task loop:** Read task + Done-when check -> append `START` (with new attempt id) to `docs/journal.md` -> do the work -> run the exact check -> save command + redacted output to `docs/evidence/<phase>/<task-id>.txt` -> append `DONE`, `FAIL`, or `BLOCKED` before opening another task.
-3. **Failure & repair loop (max 3 attempts):** Try written task -> diagnosed repair -> written fallback. After 3 failures, record `BLOCKED`. If a later check finds an earlier defect, close the check's attempt, append a `NOTE` naming the owning task, open a repair attempt on that owner, preserve old evidence, rerun affected checks, commit the repair, then return.
-4. **Checkpoint close-out:** Only when zero `START`s remain and the checkpoint Exit check passes -> retain close-out record -> append `CHECKPOINT-PASS` once -> commit `<checkpoint id>: <title>`.
-5. **Phase close-out:** Run phase gate -> same-agent adversarial self-audit -> release gate (G1–G4) if applicable -> handoff validation -> final Exit check -> append `CHECKPOINT-PASS` and `PHASE-PASS` -> commit -> create required local tags (`phase-<n>-pass`, `vX.Y.Z`). Never append `DONE` after `PHASE-PASS`.
+3. **Failure & repair loop (max 3 attempts):** Try written task -> diagnosed repair -> written fallback. After 3 failures, record `BLOCKED`, write `docs/BLOCKED.md` (task id, cause, what was tried, smallest owner action, resume command), and stop (human re-entry point). If a later check finds an earlier defect, close the check's attempt, append a `NOTE` naming the owning task, open a repair attempt on that owner, preserve old evidence, rerun affected checks, commit the repair, then return.
+4. **Gate-first & checkpoint close-out:** For P2–P7, `Pn.C1.T0` writes and freezes `scripts/gates/gate-pn.ps1` before any implementation task and records its SHA-256 once in the journal. Only when zero `START`s remain and the checkpoint Exit check passes -> retain close-out record -> append `CHECKPOINT-PASS` once -> commit `<checkpoint id>: <title>`.
+5. **Phase close-out:** Confirm frozen phase gate unchanged -> run phase gate -> 5-check adversarial self-audit -> release-line `main` task (`G1.M`/`G2.M`/`G3.M`) and release gate (G1–G4) if applicable -> fold handoff authoring/validation into the close-out checklist -> final Exit check -> append `CHECKPOINT-PASS` and `PHASE-PASS` -> commit -> create required local tags (`phase-<n>-pass`, `vX.Y.Z` or `vX.Y.Z-keyword`; P13 uses only `v1.0.0`/`v1.0.0-keyword`). Never append `DONE` after `PHASE-PASS`.
 
 ## 5. High-Level File Structure & Architecture Boundaries
 Do not hardcode a full tree here—use `scripts/lib/layout.json` and `docs/ARCHITECTURE.md` (created in P1) as the live structure truth.
@@ -40,7 +40,7 @@ Do not hardcode a full tree here—use `scripts/lib/layout.json` and `docs/ARCHI
 
 ## 6. Must Do (Non-Negotiable Invariants)
 - **Windows PowerShell 5.1 safety:** All `.ps1` scripts must be **ASCII-only**, format/parse dates and numbers with `[Globalization.CultureInfo]::InvariantCulture`, use `ConvertTo-Json -Depth 10`, and write data files as **UTF-8 without BOM, LF line endings**.
-- **Isolation & data safety:** All automated tests run against uniquely owned `yuzmemory_test_<run-id>` DBs, ports, credentials, and processes. Never mutate `main` in tests.
+- **Isolation & data safety:** All phase development and automated tests run against uniquely owned `yuzmemory_test_<run-id>` DBs, ports, credentials, and processes. Leave `main` untouched between release lines (`G1.M`, `G2.M`, `G3.M`, and G4).
 - **Loopback & offline:** Bind all services to `127.0.0.1` / `localhost` / `[::1]`. Keep remote LLM/embedding providers disabled by default. All tests must pass offline (dead proxy outside loopback).
 - **Redaction:** Never print, log, or commit tokens, passwords, raw user/computer names, or secrets.
 - **Time limits:** Query commands <= 20 s; ordinary tasks <= 15 min; approved downloads <= 45 min.
