@@ -30,7 +30,7 @@ This outline fixes phase scope, release lines and operating assumptions. The act
 
 ## 2. Operating assumptions (fixed for v2)
 
-1. **No human in the loop after build authorization.** Agents follow written policy, resolve routine implementation choices and record consequential design changes in the existing ADR sequence. The owner uses the finished dashboard; no build step depends on an owner review.
+1. **No human in the loop except at BLOCKED, which is an explicit hand-off to the owner.** Agents follow written policy, resolve routine implementation choices and record consequential design changes in the existing ADR sequence. On BLOCKED the agent writes `docs/BLOCKED.md` (task id, cause, what was tried, smallest action needed from the owner, resume command) and stops. No build step depends on an owner review.
 2. **Resolve blockers within scope.** Diagnose and repair the owning task, then use its written fallback. Preserve failed evidence. If a mandatory prerequisite remains unavailable, record PARTIAL/BLOCKED and stop dependent work; continue only explicitly independent work within the current phase. Never use destructive, elevated or risky actions to get unblocked.
 3. **Gates replace reviews.** P0 has a bootstrap gate; the common `scripts/verify-phase.ps1` starts in P1. Each phase emits machine-readable results and the same agent runs its adversarial self-audit sequentially. Start dependent work only after the required phase has verified finalization. If a dependency is PARTIAL, leave dependent work unstarted and record it; independent work may continue under the written scope.
 4. **Stop-safe releases.** Each completed G1–G4 release line leaves a usable, documented product. Earlier phase gates prove intermediate work, not a complete application. Preserve the last passed release while checking a later candidate.
@@ -53,11 +53,11 @@ This outline fixes phase scope, release lines and operating assumptions. The act
 
 Gates G1-G4 are automated acceptance scenarios, not human reviews. Each release line extends the previous scenario: cross-agent save and recall, history preservation, scope rejection, restart persistence, backup and restore round trip.
 
-The default line requires a qualified local hybrid profile and independently verified keyword fallback. A keyword-only build without qualified hybrid remains usable but earns no default version tag. Optional generation/router models are separate. The full eligibility table is in `02-shared-specifications.md`.
+Two release profiles are supported: `hybrid` (default) and `keyword`. In P6, if hybrid thresholds are met, `profile_id` is `hybrid` and G1 tags `v0.1.0`; if hybrid is unavailable or misses hybrid thresholds while keyword-profile thresholds pass, `profile_id` is `keyword`, P6 still passes, G1 runs and tags `v0.1.0-keyword`, and P7+ proceed on the recorded profile. Security, scope isolation, backup/restore and deletion criteria are mandatory in both profiles. Hybrid may be qualified later with a new held-out group by re-running retrieval evals only. At G4, `v1.0.0` requires `hybrid`; on `keyword` the tag is `v1.0.0-keyword`. Optional generation/router models are separate. The full eligibility table is in `02-shared-specifications.md`.
 
 ## 4. Phase skeletons
 
-Each entry gives the goal, key outputs, hard dependencies and the gate headline: the single claim the detailed success criteria must prove.
+Each entry gives the goal, key outputs, hard dependencies and the gate headline: the single claim the detailed success criteria must prove. P0–P7 in `03-tasklist.md` are authoritative; P8–P13 in `03-tasklist.md` are a draft reference whose binding scope is this section, expanded just-in-time as an ADR after the previous release gate passes. All phase development and tests run on owned test instances; the `main` database is touched only at release lines (`G1.M`, `G2.M`, `G3.M`, and G4).
 
 ### P0 — Preflight, Environment Probe and Autonomy Baseline
 
@@ -108,7 +108,7 @@ Each entry gives the goal, key outputs, hard dependencies and the gate headline:
 - **Depends on:** P5
 - **Gate headline:** Eval thresholds are met; indexes rebuild from canonical data with the same results; a provider outage loses no memory and keyword search keeps working; vectors from different models are never compared.
 
-**Gate G1 (v0.1 Core).** Automated scenario: agent A saves a fact, a decision and an event through MCP; agent B in a separate process recalls them with provenance; a fact is updated and the old version stays historical; cross-project access is rejected; services restart with data intact; a backup restores into a clean test environment. Tag `v0.1.0`.
+**Gate G1 (v0.1 Core).** Automated scenario plus release-line main verification (`G1.M`: owner bootstrap, verified backup, forward migration, read-only smoke, prior component state restored): agent A saves a fact, a decision and an event through MCP; agent B in a separate process recalls them with provenance; a fact is updated and the old version stays historical; cross-project access is rejected; services restart with data intact; a backup restores into a clean test environment. Tag `v0.1.0` (`hybrid`) or `v0.1.0-keyword` (`keyword`).
 
 ### P7 — Dashboard Core
 
@@ -124,7 +124,7 @@ Each entry gives the goal, key outputs, hard dependencies and the gate headline:
 - **Depends on:** P7
 - **Gate headline:** A seeded project returns the expected entities, typed edges, evidence and validity periods; depth and node limits are enforced; scope filters hold; request-local graph projections reflect canonical changes and restart without a persisted second graph.
 
-**Gate G2 (v0.2 Control).** The G1 scenario re-run, plus the owner flows in the dashboard against the real backend and a relationship question answered from the graph with evidence. Tag `v0.2.0`.
+**Gate G2 (v0.2 Control).** The G1 scenario re-run, plus `G2.M` (release-line main migration/smoke), the owner flows in the dashboard against the real backend and a relationship question answered from the graph with evidence. Tag `v0.2.0` (`hybrid`) or `v0.2.0-keyword` (`keyword`).
 
 ### P9 — Controlled Extraction and Write Pipeline
 
@@ -147,7 +147,7 @@ Each entry gives the goal, key outputs, hard dependencies and the gate headline:
 - **Depends on:** P10
 - **Gate headline:** A dry run mutates nothing (logical database and sequence checksums unchanged); applying keeps originals and is reversibly guarded; verification needs an owner review with at least two independent eligible successes; every persisted action is audited.
 
-**Gate G3 (v0.3 Intelligence).** The G2 scenario re-run, plus a controlled session that auto-extracts typed memories, adaptive recall that returns a bounded bundle, consolidation dry run and apply behaving as specified, and a skill saved and retrieved with its evidence. Tag `v0.3.0`.
+**Gate G3 (v0.3 Intelligence).** The G2 scenario re-run, plus `G3.M` (release-line main migration/smoke), a controlled session that auto-extracts typed memories, adaptive recall that returns a bounded bundle, consolidation dry run and apply behaving as specified, and a skill saved and retrieved with its evidence. Tag `v0.3.0` (`hybrid`) or `v0.3.0-keyword` (`keyword`).
 
 ### P12 — Hardening, Security and Reliability Verification
 
@@ -161,7 +161,7 @@ Each entry gives the goal, key outputs, hard dependencies and the gate headline:
 - **Goal:** A repeatable one-command product and the end-to-end acceptance scenario.
 - **Key outputs:** one-command setup, start and stop with a first-run self-check; verified MCP onboarding snippets per host; memory bundle import and export; backup and restore-to-copy dashboard controls; final architecture, runbook and troubleshooting docs; the 16-step acceptance scenario derived from this bundle; a local bootstrap package, version tags and changelog.
 - **Depends on:** P12
-- **Gate headline (G4):** The acceptance script passes from a clean state, every suite is green, and `v1.0.0` is tagged.
+- **Gate headline (G4):** The acceptance script passes from a clean state, every suite is green, and `v1.0.0` (`hybrid`) or `v1.0.0-keyword` (`keyword`) is tagged.
 
 ### Extensions (outside the v1.0 critical path)
 
