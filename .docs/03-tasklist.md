@@ -31,7 +31,7 @@ Base: the skeleton plan (00-skeleton-plan.md), section 4, entry P0. Rules for ev
 
 **Preconditions.** Authorized build run on Windows 10/11 with PowerShell 5.1 and the complete reconciled planning bundle. Select the fresh or known resume workspace and assemble the inputs as in [the build kickoff](01-execution-protocol.md#build-kickoff). Assume standard-user access and an unreliable network.
 
-**P0 rules.** Follow `01-execution-protocol.md`. No installs, service starts, model pulls or persistent settings changes. Use workspace `.agents-temp/<run-id>/` even before Git; clean only this run's scratch. Probes obey the bounded P0.C3 policy. Record a root-relative workspace alias, not raw user identity. No whole-host cleanup or interruption of unrelated processes.
+**P0 rules.** Follow `01-execution-protocol.md`. No installs, service starts, model pulls or persistent settings changes. Use workspace `.agents-temp/<run-id>/` for all P0 scratch; clean only this run's scratch. Probes obey the bounded P0.C3 policy. Record a root-relative workspace alias, not raw user identity. No whole-host cleanup or interruption of unrelated processes.
 
 **Deliverables** (final paths; P1 never moves them):
 
@@ -42,7 +42,7 @@ Base: the skeleton plan (00-skeleton-plan.md), section 4, entry P0. Rules for ev
 - `docs/evidence/p0/`: per-task evidence, probe JSON files, `gate.json` and `self-audit.txt`
 - `scripts/lib/`: `common.ps1`, `write-journal.ps1`, `selftest-common.ps1`
 - `scripts/probe/`: `probe-host.ps1`, `probe-tools.ps1`, `probe-network.ps1`, `render-policy.ps1`, `build-env-report.ps1`, `verify-p0.ps1`, `targets.json`
-- A Git repository with one commit per checkpoint (when Git is available)
+- The existing Git repository (adopted on `main`) with one commit per checkpoint
 
 ### P0.C1 — Bootstrap
 
@@ -102,15 +102,14 @@ Base: the skeleton plan (00-skeleton-plan.md), section 4, entry P0. Rules for ev
 - **P0.C6.T1 Assemble `docs/env.json`.** Write `scripts/probe/build-env-report.ps1`. It merges the probe and decision files into `docs/env.json` with these keys: `schema_version` 1, `generated_utc`, `workspace`, `plan_sha256`, `measured` (`os`, `hardware`, `tools`, `ports`, `network`), `decisions` (`resource_budget`, `model`, `infra`, `ports`, `download_policy`), `prerequisites` and `risks`. *Done when:* the file parses and all those keys exist.
 - **P0.C6.T2 Render the report.** The same script renders `docs/ENVIRONMENT_REPORT.md` with a generated-file header and the sections Summary, Hardware, Tools, Network, Decisions, Prerequisites and Risks. *Done when:* all seven headings exist and a second run is byte-identical.
 - **P0.C6.T3 Redaction scan.** Scan generated `docs/`, scripts and `.gitignore` for actual user/computer names, personal paths, non-loopback IPv4/MAC values and complete known credential patterns. Do not classify every long identifier/hash or `yuzmemory_` name as a secret. Report pattern ids/relative locations only. Redact probe values before writing or journalling; regenerate unaccepted outputs safely. Never rewrite imported sources, accepted evidence or journal events to hide a leak; an affected immutable artifact blocks safe finalization. *Done when:* positive credential/identity fixtures are detected, clean identifiers/digests pass and actual outputs have zero findings.
-- **P0.C6.T4 Write the gate.** Write `scripts/probe/verify-p0.ps1 [-OutFile <path>] [-Validate <gate.json>]`. Check S-P0-1 through S-P0-11 using every field in the protocol's gate-result format from the start, including separate plan/manifest/script/input hashes and `profile_id: bootstrap`. Default accepted output is `docs/evidence/p0/gate.json`; failed/recheck attempts use distinct paths. Validation rejects inconsistent verdicts. *Done when:* a fresh PowerShell process emits complete versioned JSON and rejects missing fields/forged PASS on disposable copies.
+- **P0.C6.T4 Write the gate.** Write `scripts/probe/verify-p0.ps1 [-OutFile <path>] [-Validate <gate.json>]`. Check S-P0-1 through S-P0-11 using every field in the protocol's gate-result format from the start, including `plan_sha256`, `source_input_sha256` and `profile_id: null` (no profile exists before P6). Default accepted output is `docs/evidence/p0/gate.json`; failed/recheck attempts use distinct paths. Validation rejects inconsistent verdicts. *Done when:* a fresh PowerShell process emits complete versioned JSON and rejects missing fields/forged PASS on disposable copies.
 - **P0.C6.T5 Run the gate.** Run `scripts/probe/verify-p0.ps1`. Every criterion must pass. For a failure, return to the task that produced the failing artifact and redo it through the failure rules. Leave the check untouched, then run the gate again. *Done when:* `overall` is `PASS`.
 - **P0.C6.T6 Adversarial self-audit.** With disposable copies under the run's `.agents-temp`, verify the environment hashes and exact owned cleanup; validate refusal of a structurally inconsistent copied gate and a missing environment report fixture. Recompute stable OS/hardware fields without rewriting original probes. *Done when:* all four observed checks have safe evidence in `docs/evidence/p0/self-audit.txt`, originals are unchanged, and no scratch remains.
-- **P0.C6.T7 Validate the handoff.** Bind the verified gate, audit, frozen plan and policy hashes in the handoff. If Git is unavailable record the original P0 input and evidence inventory for P1's baseline; do not invent Git refs. *Done when:* all referenced hashes match and the close-out checklist is ready before this task's DONE.
-- **Exit check P0.C6.** All tasks are terminal, the observed gate/audit pass and the handoff hashes agree. Close the phase outside the task loop per `01-execution-protocol.md`; use the recorded no-Git exception only if present.
+- **Exit check P0.C6.** All tasks are terminal, the observed gate/audit pass and the handoff hashes (verified gate, audit, frozen plan and policy) agree in the close-out checklist. Close the phase outside the task loop per `01-execution-protocol.md`.
 
 **P0 gate: success criteria.** `scripts/probe/verify-p0.ps1` checks all of these.
 
-- **S-P0-1 Workspace and Git.** The workspace exists. With Git available, `git log --format=%s` shows subjects starting with `P0.C1`, `P0.C2`, `P0.C3`, `P0.C4` and `P0.C5`.
+- **S-P0-1 Workspace and Git.** The workspace exists. `git log --format=%s` shows subjects starting with `P0.C1`, `P0.C2`, `P0.C3`, `P0.C4` and `P0.C5`.
 - **S-P0-2 Plan integrity.** The SHA-256 of `BUILD_PLAN.md` equals the hash in the journal NOTE.
 - **S-P0-3 Journal integrity.** Validate UTC, ids, states and attempt pairing. Only the known current gate invocation may be open; an unrelated START fails and prior required work must be complete. Before phase finalization require zero open attempts. Check fixtures for an open gate, unrelated open work and resumable close-out.
 - **S-P0-4 `env.json` complete.** All required keys exist. `network.profile` is `good`, `degraded`, `poor` or `offline`. The budgets are numeric. `decisions.infra.tier_order` is non-empty. `decisions.model.embeddings` is one of `ollama-gpu`, `ollama-cpu`, `inprocess-onnx-cpu` or `none`. `decisions.model.extraction_llm` is one of `ollama-gpu`, `ollama-cpu` or `rules-only`. The chosen ports are unique.
@@ -223,7 +222,7 @@ Base: the skeleton plan (00-skeleton-plan.md), section 4, entry P1. Rules for ev
 - **S-P1-9 Docs agree with the scaffold.** `update-docs.ps1 -Check` exits 0, all eight docs have their header lines, and every command named in `AGENTS.md` exists.
 - **S-P1-10 Status.** `update-status.ps1` runs and its `status.json` validates against `status.schema.json`.
 - **S-P1-11 Integrity.** The hashes of `BUILD_PLAN.md`, `docs/autonomy-policy.json` and `scripts/probe/verify-p0.ps1` equal the P0 records.
-- **S-P1-12 Git.** Required completed checkpoint commits and the `P1.C6: Baseline` exist, or the documented C1/C2 no-Git inputs are proven in the P1.C3 baseline. No prerequisite depends on the prospective final checkpoint commit.
+- **S-P1-12 Git.** Required completed checkpoint commits and the `P1.C6: Baseline` exist. No prerequisite depends on the prospective final checkpoint commit.
 
 **P1 failure and fallback rules.**
 
@@ -972,7 +971,7 @@ Base: the skeleton plan (00-skeleton-plan.md), section 4, entry P7. Rules for ev
 
 ## Phase 8
 
-> **Draft Reference Notice (P8–P13):** Phases 8–13 below are a draft reference; the binding scope is `00-skeleton-plan.md` section 4. When each phase begins (after the previous release gate passes), write that phase's trimmed task list as an ADR applying the execution protocol rules (gate-first `Pn.C1.T0`, either recorded `hybrid`/`keyword` profile, 5-check self-audit without `(f)`, handoff validation in close-out, `main` touched only at `G2.M`/`G3.M`/G4, and single P13 version tag `v1.0.0` or `v1.0.0-keyword` without `phase-13-pass`).
+> **Draft Reference Notice (P8–P13):** Phases 8–13 below are a draft reference; the binding scope is `00-skeleton-plan.md` section 4. When each phase begins (after the previous release gate passes), write that phase's trimmed task list as an ADR applying the execution protocol rules (gate-first `Pn.C1.T0`, either recorded `hybrid`/`keyword` profile, 5-check self-audit without `(f)`, handoff validation in close-out, `main` touched only at `G2.M`/`G3.M`/G4, and single P13 version tag `v1.0.0` or `v1.0.0-keyword` without `phase-13-pass`). Draft tasks below that touch `main` (P8.C6.T3, P9.C8.T2, P10.C7.T2, P11.C7.T4, the `main` part of P12.C7.T3, and their `main` criteria such as S-P11-13) are superseded by `G2.M`/`G3.M`/G4; do not carry them into the phase's task list.
 
 **Graph Exploration (PostgreSQL-native)**
 
