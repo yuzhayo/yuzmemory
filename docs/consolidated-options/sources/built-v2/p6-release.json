@@ -1,0 +1,138 @@
+{
+    "schema_version":  1,
+    "phase":  "G1",
+    "run_id":  "release-2026-12-13t190716z",
+    "generated_utc":  "2026-12-13T19:07:22Z",
+    "profile_id":  "native-portable",
+    "plan_sha256":  "f3df31d85918d433ca95e89303055508cf4a41a821ec7b64eafbe666a306845a",
+    "plan_manifest_sha256":  "b3fedc2965991520126c869d2e688f6ca5f64a1af2e396f64d0497acc8db741e",
+    "script_sha256":  "79fca0fc4ea6517dbec966a6a1908162dff27201092efa121bdd04e1e0afc525",
+    "source_input_sha256":  "740e98ea307c1d109375a7227c3063ee97cd1a38207692b6f9d9901beef0833f",
+    "criteria":  [
+                     {
+                         "id":  "S-G1-1",
+                         "title":  "Original P0-P5 verify and the current P6 gate/audit prove a qualified hybrid plus keyword fallback",
+                         "applicable":  true,
+                         "pass":  false,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/release-2026-12-13t190716z-history.json",
+                                              "sha256":  "9e981f095378dc614ee13a5d5fdf03e46de0505d9f2c997f03884adffecf5793"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/audit.json",
+                                              "sha256":  "e56d508e3000bfa6408e05fe9b5f9f3b435530a5c441013b842b92b202fc6e56"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-8",
+                         "title":  "Every command in the README quickstart exists",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "README.md",
+                                              "sha256":  "1e680ca6d6b593561b664c833033837d9d19b57b2cb8d50f5b0c56fde8d74c1d"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-2",
+                         "title":  "S-G1-2 Save",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/g1/bc5ebf32d29d/S1.json",
+                                              "sha256":  "9bc7996cd7cc018461fa715cd535e3c22817fdbd7c638151cad26f6274a9e933"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/g1/52a943574162/S1.json",
+                                              "sha256":  "a3d3d9a58c2bcced6a88bbd50a7aa42ba81311d23565e99dd1544df792e07d16"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-3",
+                         "title":  "S-G1-3 Recall with provenance",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/g1/bc5ebf32d29d/S2.json",
+                                              "sha256":  "3f7b70e7cd15e1654ad74ac5363013868b412dd8fe0a555c10390bc0e29de829"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/g1/52a943574162/S2.json",
+                                              "sha256":  "f598075db5d9243f8eba660bbc5b7fffdcad6401f13196b10382ae355b7ec3d4"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-4",
+                         "title":  "S-G1-4 History",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/g1/bc5ebf32d29d/S3.json",
+                                              "sha256":  "e945a8732a4655cec9af177cc3cd7be9a5725160741d2fd4cbbe53fd67052d3d"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/g1/52a943574162/S3.json",
+                                              "sha256":  "28c871aa256b8833dd616b903e5aaedb6bb734081909a5e72027f3eb70f01cf8"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-5",
+                         "title":  "S-G1-5 Cross-project rejection",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/g1/bc5ebf32d29d/S4.json",
+                                              "sha256":  "6cbd3d2fc5a3d51fd29f7eee2739e8e25983f5348785d205d4261315395400d6"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/g1/52a943574162/S4.json",
+                                              "sha256":  "ccb25bba82e2682cdb74b696e8efab01a590369184c2ce56ebffcc7a4fee7188"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-6",
+                         "title":  "S-G1-6 Restart",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/g1/bc5ebf32d29d/S5.json",
+                                              "sha256":  "8af952ba83aa2d417c34b3e3c10c33a09b7ba8fabcd6c6cef7e795b3a9f7c362"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/g1/52a943574162/S5.json",
+                                              "sha256":  "267acd719018faf033f853cf7409fe033e9e932e23e4f3f18ed310c4279c769b"
+                                          }
+                                      ]
+                     },
+                     {
+                         "id":  "S-G1-7",
+                         "title":  "S-G1-7 Backup and restore",
+                         "applicable":  true,
+                         "pass":  true,
+                         "evidence":  [
+                                          {
+                                              "path":  "docs/evidence/p6/g1/bc5ebf32d29d/S6.json",
+                                              "sha256":  "f49273b212ccc6c253781662be11cfb38e9805d003b938bcf003eb61ac21b551"
+                                          },
+                                          {
+                                              "path":  "docs/evidence/p6/g1/52a943574162/S6.json",
+                                              "sha256":  "732328ff3668305e2a5e37c07375619c3c56777e7c19aed346dfb0250c6ccf28"
+                                          }
+                                      ]
+                     }
+                 ],
+    "overall":  "PARTIAL"
+}

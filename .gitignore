@@ -1,0 +1,23 @@
+# Agent scratch
+.agents-temp/
+
+# OS and editor noise
+desktop.ini
+Thumbs.db
+
+# Python runtime and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Runtime data, logs and the memory store itself - never committed
+data/
+logs/
+*.db
+*.db-wal
+*.db-shm
+
+# Local build output
+dist/
+build/
