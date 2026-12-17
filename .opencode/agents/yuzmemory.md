@@ -144,9 +144,9 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
 
 ## Vault duties
 
-- Start: read vault `05-now.md`. During: decisions to `01-decisions.md`, questions to
-  `02-open-questions.md`.
-- End of session: rewrite `05-now.md`; add 3-5 lines to `sessions\YYYY-MM-DD-<agent>.md`.
+- Start: read vault `02-state/05-now.md`. During: decisions to `02-state/01-decisions.md`, questions to
+  `02-state/02-open-questions.md`.
+- End of session: rewrite `02-state/05-now.md`; add 3-5 lines to `08-sessions\YYYY-MM-DD-<agent>.md`.
 - Once S2 passes, also save decisions and handoffs with `yuzmemory` (eat our own
   cooking). The vault stays the interim record and backup until the S6 absorption gate
   passes; then it goes read-only and retires.
@@ -169,4 +169,4 @@ any file move.
 
 Small split of a row: allowed, keep every done-when. Anything that changes a decision
 (D1-D11), an invariant, or a phase boundary: stop, record the proposal in vault
-`02-open-questions.md`, and ask the commander.
+`02-state/02-open-questions.md`, and ask the commander.

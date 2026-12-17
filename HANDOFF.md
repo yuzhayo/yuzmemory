@@ -4,11 +4,11 @@ The project's handoff. **Overwrite this file; do not append to it.** Whoever fin
 chunk of work rewrites it, so the next session - different chat, different agent,
 different day - knows what to do without the commander explaining.
 
-The vault at `C:\Apps\obsidian\vault` holds memory and engineering law. Its `05-now.md`
+The vault at `C:\Apps\obsidian\vault` holds memory and engineering law. Its `02-state\05-now.md`
 is the VAULT's handoff, not this project's. Read this file for what yuzmemory is doing;
 read the vault for how to work and who the commander is.
 
-_Last updated: 2026-12-16 by OpenCode (local session)_
+_Last updated: 2026-12-17 by OpenCode (local session)_
 
 ## Product in one line
 
@@ -20,7 +20,7 @@ end it absorbs the Obsidian vault, which then retires. Command and tool name: `y
 Current job: the PLAN, not the app. Build has NOT started. The commander invests heavily
 in planning and has not approved a build proposal because he knows something is still
 missing. Read the real plan files before answering; never guess. Who he is and how to
-work with him: vault `06-operator.md`.
+work with him: vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-16
 
@@ -119,8 +119,8 @@ C:\Apps\yuzmemory\
 
 ## Files that matter right now
 
-- Vault `06-operator.md` - who he is and how to work with him.
-- Vault `12`-`20` - the engineering law, triggered from `AGENTS.md`.
+- Vault `01-law\06-operator.md` - who he is and how to work with him.
+- Vault `01-law\12`-`20` - the engineering law, triggered from `AGENTS.md`.
 - `plan\00-goal.md` - the refined goal (2026-12-16).
 - `plan\01-skeleton.md` - six phases S1-S6 with handoffs and coverage.
 - `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent: manual and build rules.

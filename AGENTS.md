@@ -22,7 +22,7 @@ Do not load other step files. Do not read `docs\legacy-plan\`.
 
 This layer narrows the global rules; it does not restate them. The `yuzmemory` agent file owns how-to.
 
-- Never edit `00-goal.md` or `01-skeleton.md`. To change them, record a proposal in vault `02-open-questions.md` and ask the commander.
+- Never edit `00-goal.md` or `01-skeleton.md`. To change them, record a proposal in vault `02-state/02-open-questions.md` and ask the commander.
 - Write only inside `C:\Apps\yuzmemory`, plus the vault notes the manual names. Bind only to `127.0.0.1`, port 6699. No admin rights, no secrets in files or logs.
 - Scratch and temp files go under `.agents-temp\<run-id>\` only.
 - PowerShell 5.1 scripts: ASCII-only, UTF-8 without BOM, LF line endings, no `&&`. Do not name helper functions after built-in aliases (`rd`, `ls`, `cp`, `rm`, `mv`, `cat`, `sort`, `sleep` and so on).
@@ -32,6 +32,6 @@ This layer narrows the global rules; it does not restate them. The `yuzmemory` a
 
 This project's handoff is `HANDOFF.md` in this root: read it first, rewrite it at the end of a session.
 
-The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `05-now.md` for vault-level work, `06-operator.md` for who the commander is, and `01-decisions.md` / `02-open-questions.md` for the record. Add a short note under the vault's `sessions\` when a session ends.
+The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` for vault-level work, `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
 
-Latest change: 2026-12-16 - plan v3 committed and pushed; the manual lives in the `yuzmemory` agent; the old P0-P13 plan is archived as `docs\legacy-plan\`; this file is only the local restriction layer.
+Latest change: 2026-12-17 - vault notes moved into typed folders (`01-law`, `02-state`, `03-reference`, `04-snippets`, `05-prompts`, `06-shell`, `07-knowledge`, `08-sessions`); pointers in this repo follow the new paths.
