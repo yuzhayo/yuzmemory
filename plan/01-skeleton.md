@@ -1,7 +1,7 @@
 # YuzMemory - Skeleton (phases)
 
-Status: UNDER REVIEW together with `00-goal.md` (unlocked while the commander is still
-adjusting; only the commander changes or re-locks this file).
+Status: LOCKED together with `00-goal.md` (commander-locked 2026-12-19, read-only; only
+the commander unlocks or changes this file).
 Rewritten 2026-12-16 as a phase map: the end of the final phase is the goal achieved.
 Updated 2026-12-18 (commander-approved during review) to add exit proofs, coverage, and
 optional add-ons O13-O14 matching all 2026-12-18 refinements in `00-goal.md`.
@@ -28,9 +28,8 @@ the commander controls, and at the end the Obsidian vault is absorbed so it can 
 
 ## How the plan is layered
 
-1. Goal - what is built and why (`00-goal.md`, commander-owned; under review until locked).
-2. Phases - the product states that reach the goal (this file, commander-owned; under
-   review until locked).
+1. Goal - what is built and why (`00-goal.md`, commander-owned; LOCKED).
+2. Phases - the product states that reach the goal (this file, commander-owned; LOCKED).
 3. Checkpoints - each phase broken into checkpoints that end in a provable state (`checkpoints\`, later).
 4. Todos - each checkpoint broken into one-action tasks an agent runs without deciding (`checkpoints\`,
    later).

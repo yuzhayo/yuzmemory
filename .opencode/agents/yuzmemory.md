@@ -25,9 +25,10 @@ file is not a status page. The old plan and review bundle are archived in git ta
 
 | File | Job | Who edits |
 |---|---|---|
-| `plan\00-goal.md` | The goal: abilities, invariants, decisions, optional scope | Commander only |
-| `plan\01-skeleton.md` | Eight phases S1-S8 with handoffs, exit proofs and coverage, plus add-ons O1-O14 | Commander only |
-| `.opencode\agents\yuzmemory.md` | This agent definition and the plan manual: expansion brief, build loop, safety, rules | Designer (decisions need the commander) |
+| `plan\00-goal.md` | The goal: abilities, invariants, decisions, optional scope (LOCKED, read-only) | Commander only |
+| `plan\01-skeleton.md` | Eight phases S1-S8 with handoffs, exit proofs and coverage, plus add-ons O1-O14 (LOCKED, read-only) | Commander only |
+| `MAP.md` | Root folder tree and file ownership contract | This agent (updated on every file move) |
+| `.opencode\agents\yuzmemory.md` | This agent definition and the plan manual: expansion brief, build loop, version/archive/safety rules | Designer (decisions need the commander) |
 | `plan\checkpoints\Sx-<phase>.md` | The checkpoints of phase Sx: ID, state, done-when | This agent (expansion) |
 | `plan\checkpoints\Sx.y-<checkpoint>.md` | The todo list of checkpoint Sx.y: ID, task, done-when | This agent (expansion) |
 
@@ -103,16 +104,54 @@ A checkpoint is finished when:
 
 1. Every todo in its list is DONE and its done-when checks pass.
 2. `scripts\test.ps1` is green.
-3. `docs\MAP.md` matches the real folders.
+3. `MAP.md` at the repository root matches the real folders.
 
 A phase is finished when:
 
 1. Every checkpoint in its map is finished.
 2. `scripts\demo-sx.ps1` is green.
-3. Commit any remaining map or doc change, tag `phase-x-pass` (final phase: `v1.0.0`).
-4. The vault is updated (see Vault duties).
-5. Report to the commander: what now works, how to try it, what is next. Then STOP and
+3. Complete the versioned release/commit gate (see Versioning and completion lifecycle),
+   commit any remaining map or doc change, and tag `phase-x-pass` (final phase: `v1.0.0`).
+4. For the final phase (`v1.0.0` tagged): run post-build plan cleanup (move
+   `plan\checkpoints\` into `.agents-temp\plan-archive-v1.0.0\`, keeping it on disk until
+   the commander explicitly says to delete it; permanent copy stays in git tag `v1.0.0`).
+5. The vault is updated (see Vault duties).
+6. Report to the commander: what now works, how to try it, what is next. Then STOP and
    wait for "go".
+
+## Versioning and completion lifecycle (Citadel concept)
+
+Adopted from `C:\VSCODE\citadel` (`version.props` + tag-aware bump/preflight) and vault
+law `01-law/14-change-completion.md` section 3:
+
+- **Single version source:** `VERSION` at the repo root (`C:\Apps\yuzmemory\VERSION`)
+  holds one plain `X.Y.Z` line (for example `0.1.0`). `pyproject.toml`, `/health`,
+  `yuzmemory --version`, MCP server info, and scripts read it dynamically; never type the
+  same version twice.
+- **Bounded counter (`X.Y.Z`):** `Y` and `Z` are single digits `0-9`; `X` is unbounded
+  (`0.0.9 -> 0.1.0`, `0.9.9 -> 1.0.0`). Advance by one step on each completed
+  implementation change (not on plan-only or read-only turns).
+- **Tag-aware bump (`scripts\version.ps1`):** Takes `max(VERSION file, git v* tags)` so
+  a local bump never collides with an existing tag.
+- **Fixed completion order (preflight gate):**
+  1. Verify `main` is synced with `origin/main` and no generated output is staged.
+  2. Run the full verification gate (`scripts\test.ps1`, plus `scripts\demo-sx.ps1` at
+     phase ends).
+  3. Bump `VERSION` and update `AGENTS.md` `Latest change`.
+  4. Verify reported app/CLI version matches `VERSION`.
+  5. Commit and push to `origin/main`.
+- **Never commit generated output:** `data\`, `logs\`, `dist\`, `build\`, `.venv\`, and
+  `.agents-temp\` remain git-ignored.
+
+## Post-build plan cleanup
+
+- Keep `plan\checkpoints\` tracked in git throughout S1-S8 so fresh sessions and
+  reviewers can inspect every checkpoint and todo.
+- Once v1.0 ships and tag `v1.0.0` is pushed, move `plan\checkpoints\` out of tracked
+  `plan\` into `.agents-temp\plan-archive-v1.0.0\` (git-ignored, kept on disk until the
+  commander says to delete it; immutable copy stays in tag `v1.0.0`).
+- Durable docs kept in the repo: `MAP.md`, `README.md`, `HANDOFF.md`, `AGENTS.md`,
+  `.opencode\agents\yuzmemory.md`, `plan\00-goal.md`, and `plan\01-skeleton.md`.
 
 ## Failure rule
 
@@ -172,10 +211,12 @@ built-in aliases (`rd`, `ls`, `cp`, `rm`, `mv`, `cat`, `sort`, `sleep` and so on
 
 ## Code rules
 
-One folder, one job; name files for their job (no `utils`, `common`, `manager`). `mcp\`
-and `cli\` never import the database layer. Every SQL schema change is a new numbered
-migration; never edit an applied migration. Update `docs\MAP.md` in the same commit as
-any file move.
+One folder, one job; name files for their job (no `utils`, `common`, `manager`). Follow
+the folder tree and ownership boundaries in root `MAP.md`: only `src\yuzmemory\store\`
+touches SQLite or SQL; `web\`, `mcp\`, `cli\`, and `plugin\` never import the database
+layer; `recall\` owns ranking, capping, and small-talk rules. Every SQL schema change is
+a new numbered migration; never edit an applied migration. Update `MAP.md` in the same
+commit as any file move.
 
 ## Changing the plan
 

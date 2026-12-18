@@ -25,6 +25,25 @@ work with him: vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Goal & skeleton locked (`LOCKED`, read-only `+R`) and all 3 technical plan gaps
+  closed (commander-approved):**
+  - **Version rule (Citadel concept):** Single checked-in `VERSION` file at repo root
+    (`X.Y.Z` bounded counter per `14-change-completion.md`, read dynamically by
+    `pyproject.toml`, `/health`, CLI, MCP, and scripts; tag-aware `scripts\version.ps1`
+    using `max(VERSION, git v* tags)`; fixed preflight order: verify -> bump `VERSION` +
+    update `AGENTS.md` `Latest change` -> verify version -> commit -> push; never commit
+    generated output). Written into `.opencode\agents\yuzmemory.md` and `AGENTS.md`.
+  - **Root folder tree & file ownership (`MAP.md`):** Created `C:\Apps\yuzmemory\MAP.md`
+    at the repo root mapping current layout, S1-S8 target folders, and enforced
+    ownership boundaries (`store\` sole SQL/SQLite owner; `web\`, `mcp\`, `cli\`,
+    `plugin\` strict clients of `api\`; `recall\` sole ranking/capping/small-talk engine).
+    Replaced all `docs\MAP.md` references with `MAP.md`.
+  - **Post-build plan archive:** Keep `plan\checkpoints\` tracked during S1-S8; after
+    `v1.0.0` ships and is tagged, move `plan\checkpoints\` into
+    `.agents-temp\plan-archive-v1.0.0\` (retained on disk until the commander says to
+    delete it; immutable copy kept in tag `v1.0.0`).
+  - **Plan lock:** Marked `plan\00-goal.md` and `plan\01-skeleton.md` `LOCKED` and
+    applied read-only `+R` to both files.
 - Applied all findings from the Superpowers builder review (5 commander-approved decisions
   all chosen as **(a)**, plus Blocker 5, Top 5 Review Focus proofs, missing S5/S6
   dashboard proofs, and optional add-on dependency fixes) across `plan\00-goal.md`,
@@ -137,14 +156,15 @@ work with him: vault `01-law\06-operator.md`.
 
 ## ROLES (the commander's words, most important rule right now)
 
-- The commander sets the GOAL (`plan\00-goal.md`, currently unlocked under commander review).
-- Claude designs the SKELETON: the phases, where the end of the last phase = goal
-  achieved. Every technical choice in it is Claude's to make and to write down.
-  **Never ask the commander to decide technical things.** Only product behavior is his,
-  and the goal already holds it.
-- A DIFFERENT agent reviews whether the phases really reach the goal.
-- Only after that review passes does the plan expand into checkpoints and todos. Writing those
-  is NOT Claude's job by default.
+- The commander sets the GOAL (`plan\00-goal.md`, LOCKED, read-only).
+- Claude designs the SKELETON (`plan\01-skeleton.md`, LOCKED, read-only): the phases,
+  where the end of the last phase = goal achieved. Every technical choice in it is
+  Claude's to make and to write down. **Never ask the commander to decide technical
+  things.** Only product behavior is his, and the goal already holds it.
+- A DIFFERENT agent reviews whether the phases really reach the goal (done: reviewed and
+  patched 2026-12-18/19).
+- Only after that review passes and the commander locks the plan does it expand into
+  checkpoints and todos. Writing those is NOT Claude's job by default.
 
 ## OPERATING MODEL (commander's words)
 
@@ -167,11 +187,11 @@ at once is normal load, with one service process owning writes.
 
 ```
 C:\Apps\yuzmemory\
-  AGENTS.md  HANDOFF.md  .git\  assets\  .agents-temp\  desktop.ini
-  .opencode\agents\yuzmemory.md   the yuzmemory agent: manual, expansion brief, build rules
+  AGENTS.md  HANDOFF.md  MAP.md  .git\  assets\  .agents-temp\  desktop.ini
+  .opencode\agents\yuzmemory.md   the yuzmemory agent: manual, expansion brief, version/archive/build rules
   plan\
-    00-goal.md               UNDER REVIEW (unlocked while commander adjusts)
-    01-skeleton.md           UNDER REVIEW: eight phases S1-S8 (unlocked while commander adjusts)
+    00-goal.md               LOCKED (read-only +R)
+    01-skeleton.md           LOCKED (read-only +R): eight phases S1-S8
 ```
 
 ## Decisions status
@@ -200,22 +220,18 @@ C:\Apps\yuzmemory\
 
 ## Next
 
-0. Plan gaps to close before expansion (technical, no commander decision needed; the
-   designer drafts them and the commander approves): (a) the version rule (one version
-   source, X.Y.Z counter, bump -> verify -> commit -> push, update the project's
-   `AGENTS.md` "Latest change" line, never commit generated output); (b) the app's
-   target folder tree and file ownership, shown before any code; (c) whether completed
-   checkpoint maps and todo lists are removed after the build and which lasting facts move to
-   durable docs. The commander's open decisions are closed (D1-D11 confirmed, real-use pass
-   numbers fixed in `00-goal.md`, all 5 Superpowers builder-review decisions applied);
-   remaining open items live in vault `02-state/02-open-questions-yuzmemory.md`.
-1. Optional re-check by Claude (or straight to lock): confirm the 5 Superpowers review
-   blockers are cleanly resolved in `00-goal.md`, `01-skeleton.md`, and the manual.
-2. The commander reviews the eight phases and locks the goal and skeleton.
-3. On his word, expand the whole plan: every phase into checkpoints, then every checkpoint into
-   todos. No code until the plan is finished.
-4. A different agent reviews the plan against the goal; the designer fixes what it finds.
-5. Then the build starts, and stops at the end of every phase demo to report.
+All plan decisions (D1-D11, real-use check numbers, Superpowers review decisions 1a-5a)
+and pre-expansion technical gaps (`MAP.md`, Citadel-concept `VERSION` rule, post-build
+`.agents-temp` archive rule) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md`
+are **LOCKED (read-only `+R`)**.
+
+1. On the commander's word ("expand"), expand the whole plan as the `yuzmemory` agent:
+   every phase S1-S8 into checkpoint maps (`plan\checkpoints\Sx-<phase>.md`), then every
+   checkpoint into todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`). No code until
+   expansion is finished.
+2. A different agent reviews the expanded checkpoints and todos against the locked goal
+   and skeleton; fix anything it finds.
+3. Then the build starts, and stops at the end of every phase demo to report.
 
 ## Blocked
 
@@ -223,19 +239,20 @@ C:\Apps\yuzmemory\
 
 ## Practical notes
 
-- Everything under `plan\`, `.opencode\agents\` and this handoff is tracked.
-  `.gitignore` keeps `.agents-temp\`, `desktop.ini`, runtime `data\` and `logs\`, and
-  database files out of git.
+- Everything under `plan\`, `.opencode\agents\`, `MAP.md`, `AGENTS.md` and this handoff
+  is tracked. `.gitignore` keeps `.agents-temp\`, `desktop.ini`, runtime `data\` and
+  `logs\`, and database files out of git.
 - Project rules, the read order for the plan and the PowerShell/ASCII constraints are
   in this folder's `AGENTS.md`, not repeated here.
 
 ## Files that matter right now
 
 - Vault `01-law\06-operator.md` - who he is and how to work with him.
-- Vault `01-law\12`-`20` - the engineering law, triggered from `AGENTS.md`.
-- `plan\00-goal.md` - the refined goal (updated 2026-12-19, under review).
-- `plan\01-skeleton.md` - eight phases S1-S8 with handoffs, coverage, and add-ons O1-O14 (updated 2026-12-19, under review).
-- `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent: manual and build rules.
+- Vault `01-law\12`-`22` - the engineering law and skill rules, triggered from `AGENTS.md`.
+- `MAP.md` - root folder tree and file ownership contract.
+- `plan\00-goal.md` - the refined goal (LOCKED 2026-12-19, read-only `+R`).
+- `plan\01-skeleton.md` - eight phases S1-S8 with handoffs, coverage, and add-ons O1-O14 (LOCKED 2026-12-19, read-only `+R`).
+- `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent: manual, expansion brief, version/archive/build rules.
 - Git tag `plan-archive-2026-12-18` - the old plan and the review bundle behind the choices (reference only).
 
 ## How to continue without asking the operator

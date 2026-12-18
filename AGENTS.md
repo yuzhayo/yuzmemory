@@ -9,10 +9,11 @@ A shared brain for the commander's AI agents, on this PC. Agents save and recall
 ## Read order (every session)
 
 1. `HANDOFF.md` - project state and next action. Read it first.
-2. `plan\00-goal.md` - goal, abilities, invariants, decisions (commander-owned; under review until locked).
-3. `plan\01-skeleton.md` - phases S1-S8 with handoffs, exit proofs, add-ons O1-O14 (commander-owned; under review until locked).
-4. `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent and its manual: expansion brief, task loop, safety, rules. Follow it.
-5. The current phase map `plan\checkpoints\Sx-<phase>.md` and the todo list `plan\checkpoints\Sx.y-<checkpoint>.md`, once they exist. If they do not exist, STOP and tell the commander: the expansion has not been written.
+2. `MAP.md` - root folder tree and file ownership contract.
+3. `plan\00-goal.md` - goal, abilities, invariants, decisions (commander-owned; LOCKED, read-only).
+4. `plan\01-skeleton.md` - phases S1-S8 with handoffs, exit proofs, add-ons O1-O14 (commander-owned; LOCKED, read-only).
+5. `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent and its manual: expansion brief, task loop, version/archive/safety rules. Follow it.
+6. The current phase map `plan\checkpoints\Sx-<phase>.md` and the todo list `plan\checkpoints\Sx.y-<checkpoint>.md`, once they exist. If they do not exist, STOP and tell the commander: the expansion has not been written.
 
 For plan or build work, run as the `yuzmemory` agent. Its prompt is the manual; the read order above still applies.
 
@@ -22,8 +23,10 @@ Do not load other checkpoint files. Do not read the archived plan or review bund
 
 This layer narrows the global rules; it does not restate them. The `yuzmemory` agent file owns how-to.
 
-- Never edit `00-goal.md` or `01-skeleton.md`. To change them, record a proposal in vault `02-state/02-open-questions.md` and ask the commander.
+- Never edit `00-goal.md` or `01-skeleton.md` (both LOCKED, read-only). To propose a change, record it in vault `02-state/02-open-questions-yuzmemory.md` and ask the commander.
 - Write only inside `C:\Apps\yuzmemory`, plus the vault notes and backed-up S1/S4/S8 allowlisted paths the manual names. Bind only to `127.0.0.1`, port 6699. No admin rights, no secrets in files or logs.
+- Version rule (Citadel concept): single checked-in `VERSION` file at repo root (`X.Y.Z` bounded counter, tag-aware `scripts\version.ps1`). For implementation changes: verify -> bump `VERSION` + update `Latest change` below -> verify version -> commit -> push. Never commit generated output (`data\`, `logs\`, `dist\`, `build\`, `.venv\`, `.agents-temp\`).
+- Keep root `MAP.md` synced in the same commit as any file move. After `v1.0.0` ships, archive `plan\checkpoints\` into `.agents-temp\plan-archive-v1.0.0\` (keep until commander says delete).
 - Scratch and temp files go under `.agents-temp\<run-id>\` only.
 - PowerShell 5.1 scripts: ASCII-only, UTF-8 without BOM, LF line endings, no `&&`. Do not name helper functions after built-in aliases (`rd`, `ls`, `cp`, `rm`, `mv`, `cat`, `sort`, `sleep` and so on).
 - Never fake a pass, weaken a test or edit an expected result.
@@ -34,4 +37,4 @@ This project's handoff is `HANDOFF.md` in this root: read it first, rewrite it a
 
 The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` (the latest-work board; update only your own row), `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
 
-Latest change: 2026-12-19 - applied all 5 commander-approved Superpowers review decisions (a) (Manual holds all agent saves except handoffs; vault writable & bridge disabled until 7-day real-use check passes; named S1/S4/S8 write allowlist; default project handoff + name-only task handoffs; pinned shared operator-rules digest + auto-built latest-work list), S4 recall logging + S6 ID citations, Top 5 Review Focus proofs, missing S5/S6 dashboard proofs, and O3/O4/O7/O8/O14 dependency fixes.
+Latest change: 2026-12-19 - locked `plan\00-goal.md` and `plan\01-skeleton.md` (`LOCKED`, read-only `+R`) and closed all three technical plan gaps: created root `MAP.md` (target folder tree and ownership boundaries), added the Citadel-concept `VERSION` rule (`X.Y.Z` bounded counter + tag-aware preflight gate) and `.agents-temp\plan-archive-v1.0.0\` post-build archive rule to `.opencode\agents\yuzmemory.md` and `AGENTS.md`. Ready for checkpoint expansion on commander's word.

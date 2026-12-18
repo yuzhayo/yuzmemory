@@ -1,7 +1,7 @@
 # YuzMemory - Goal
 
-Status: UNDER REVIEW (unlocked while the commander is still adjusting; only the commander
-changes or re-locks this file). Refined 2026-12-16 from the consolidated-options review;
+Status: LOCKED (commander-locked 2026-12-19, read-only; only the commander unlocks or
+changes this file). Refined 2026-12-16 from the consolidated-options review;
 this text replaces the 2026-12-15 version. Updated 2026-12-18 (commander-approved during
 review) with four Hermes-inspired additions (hot-tier cap + fullness meter, lightweight
 skill index, commander lock, Inbox learning timeline), bounded per-turn keyword
