@@ -58,8 +58,8 @@ work with him: vault `01-law\06-operator.md`.
      across agents, quiet recall, self-maintaining). Agents run it; the commander may re-run
      it.
   6. **Cleanup:** `docs\` (the old P0-P13 plan and the review bundle, 545 files) was
-     removed from the working tree. It is kept in git tag `plan-archive-2026-12-18`;
-     nothing was pushed.
+     removed from the working tree. It is kept in git tag `plan-archive-2026-12-18`,
+     pushed to origin together with the commits.
 
 ## What changed 2026-12-16
 
