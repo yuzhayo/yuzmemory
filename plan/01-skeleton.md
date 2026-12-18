@@ -9,7 +9,7 @@ Updated 2026-12-18 (commander-approved): the old S2 was too big and is split int
 Remember, S3 Start warm and S4 Push; phases are renumbered S1-S8; exit proofs are run by
 agents (Rule 2); S8 points to the goal's definition of done for the final scenario. The
 goal's real-use check is added as the last gate of S8.
-Steps and todo lists are the next layers; this file owns the phases and their handoffs.
+Checkpoints (called steps before 2026-12-18) and todo lists are the next layers; this file owns the phases and their handoffs.
 
 Goal (from `00-goal.md`): agents learn across sessions through a shared local memory that
 the commander controls, and at the end the Obsidian vault is absorbed so it can retire.
@@ -19,11 +19,11 @@ the commander controls, and at the end the Obsidian vault is absorbed so it can 
 1. Goal - what is built and why (`00-goal.md`, commander-owned; under review until locked).
 2. Phases - the product states that reach the goal (this file, commander-owned; under
    review until locked).
-3. Steps - each phase broken into steps that end in a provable state (`steps\`, later).
-4. Todos - each step broken into one-action tasks an agent runs without deciding (`steps\`,
+3. Checkpoints - each phase broken into checkpoints that end in a provable state (`checkpoints\`, later).
+4. Todos - each checkpoint broken into one-action tasks an agent runs without deciding (`checkpoints\`,
    later).
 
-The plan is finished before the build starts: all phases, then all steps, then all todos.
+The plan is finished before the build starts: all phases, then all checkpoints, then all todos.
 No code is written while the plan still has an open decision. Planning is the project
 already running, not a preamble.
 
@@ -257,7 +257,7 @@ Hands to: nothing. The goal is achieved.
 
 Not in this phase: nothing after it.
 
-## Handoffs (the contract every step and todo inherits)
+## Handoffs (the contract every checkpoint and todo inherits)
 
 - S1 -> S2: a running store, a single data-access layer (the only code that touches the
   database), migrations, health, backup and restore, and a green test harness. S2 adds
@@ -283,9 +283,9 @@ Not in this phase: nothing after it.
   unpinning under cap pressure, and clean data. S8 adds the filtered vault import,
   repointing, and release, not new memory semantics.
 
-Each step's last todo must produce the handoff; the next phase's first todo consumes it.
+Each checkpoint's last todo must produce the handoff; the next phase's first todo consumes it.
 If a handoff needs a decision that is not in this file, it goes to the commander before
-the step starts.
+the checkpoint starts.
 
 ## Goal coverage (the maturity test)
 
@@ -328,7 +328,7 @@ Every line of `00-goal.md` must land in a phase and a proof.
 2. Each phase ends with an exit proof that agents run and report in plain pass or fail,
    with the evidence kept. The commander can re-run it at any time but is never required
    to. Pass criteria are written before the build starts.
-3. The plan is fully expanded into steps and todos before any build task starts.
+3. The plan is fully expanded into checkpoints and todos before any build task starts.
 4. No research, compare or explore tasks. An unknown becomes a probe task with a default
    and a fallback.
 5. A change to a phase boundary, a goal line or a handoff is a plan change: record it for

@@ -29,7 +29,7 @@ work with him: vault `01-law\06-operator.md`.
   database) with a boundary check, so the later PostgreSQL swap (O11) stays contained.
   Open-questions wording cleaned to the eight-phase numbering.
 - Reopened `plan\00-goal.md` and `plan\01-skeleton.md` (unlocked while the commander is
-  still adjusting the plan before locking for step expansion) and applied three batches of
+  still adjusting the plan before locking for checkpoint expansion) and applied three batches of
   commander-approved refinements that preserve all 11 invariants and five screens:
   1. **Four Hermes-inspired additions:** hot-tier hard size cap + fullness meter (S2, S5),
      lightweight skill index in hot context (S4), commander lock on curated skills and
@@ -64,6 +64,11 @@ work with him: vault `01-law\06-operator.md`.
   6. **Cleanup:** `docs\` (the old P0-P13 plan and the review bundle, 545 files) was
      removed from the working tree. It is kept in git tag `plan-archive-2026-12-18`,
      pushed to origin together with the commits.
+  7. **Rename: "steps" became "checkpoints":** the layers are now goal, phases, checkpoints,
+     todos. Paths are `plan\checkpoints\Sx-<phase>.md` and
+     `plan\checkpoints\Sx.y-<checkpoint>.md`; IDs stay Sx.y and Sx.y.z. Skill steps ("full
+     steps load on demand") and the verb "steps in" are unchanged. Rename only; no other plan
+     change.
 
 ## What changed 2026-12-16
 
@@ -78,7 +83,7 @@ work with him: vault `01-law\06-operator.md`.
 - The merged manual moved out of `plan\` into that agent, so `plan\` now holds only the
   locked goal and the locked skeleton. One file, one job. A pre-move copy is in the bundle
   as `sources\v3\yuzmemory-manual.md`.
-- The plan is finished before the build starts: all phases, then all steps, then all
+- The plan is finished before the build starts: all phases, then all checkpoints, then all
   todos. Expansion is not just-in-time anymore.
 - Project `AGENTS.md` was reduced to the local restriction layer and points at the agent file.
 - Committed and pushed on 2026-12-16: the plan, the manual, this handoff, the review
@@ -92,7 +97,7 @@ work with him: vault `01-law\06-operator.md`.
   **Never ask the commander to decide technical things.** Only product behavior is his,
   and the goal already holds it.
 - A DIFFERENT agent reviews whether the phases really reach the goal.
-- Only after that review passes does the plan expand into steps and todos. Writing those
+- Only after that review passes does the plan expand into checkpoints and todos. Writing those
   is NOT Claude's job by default.
 
 ## OPERATING MODEL (commander's words)
@@ -106,7 +111,7 @@ at once is normal load, with one service process owning writes.
 
 ## In flight
 
-- The plan has phases. Steps and todos are NOT written yet. Build has NOT started: no
+- The plan has phases. Checkpoints and todos are NOT written yet. Build has NOT started: no
   source code, no `src`, `scripts`, `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
@@ -148,13 +153,13 @@ C:\Apps\yuzmemory\
    source, X.Y.Z counter, bump -> verify -> commit -> push, update the project's
    `AGENTS.md` "Latest change" line, never commit generated output); (b) the app's
    target folder tree and file ownership, shown before any code; (c) whether completed
-   step maps and todo lists are removed after the build and which lasting facts move to
+   checkpoint maps and todo lists are removed after the build and which lasting facts move to
    durable docs. The commander's open decisions are closed (D1 approved, real-use pass
    numbers fixed in `00-goal.md`); remaining open items live in vault
    `02-state/02-open-questions-yuzmemory.md`.
 1. The commander reviews the eight phases for maturity. The goal-coverage table in
    `01-skeleton.md` is the check: every goal line must have a phase and a proof.
-2. On his word, expand the whole plan: every phase into steps, then every step into
+2. On his word, expand the whole plan: every phase into checkpoints, then every checkpoint into
    todos. No code until the plan is finished.
 3. A different agent reviews the plan against the goal; the designer fixes what it finds.
 4. Then the build starts, and stops at the end of every phase demo to report.
