@@ -9,8 +9,8 @@ A shared brain for the commander's AI agents, on this PC. Agents save and recall
 ## Read order (every session)
 
 1. `HANDOFF.md` - project state and next action. Read it first.
-2. `plan\00-goal.md` - goal, abilities, invariants, decisions. LOCKED.
-3. `plan\01-skeleton.md` - phases S1-S6 with handoffs, demos, add-ons. LOCKED.
+2. `plan\00-goal.md` - goal, abilities, invariants, decisions (commander-owned; under review until locked).
+3. `plan\01-skeleton.md` - phases S1-S8 with handoffs, exit proofs, add-ons O1-O14 (commander-owned; under review until locked).
 4. `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent and its manual: expansion brief, task loop, safety, rules. Follow it.
 5. The current phase map `plan\steps\Sx-<phase>.md` and the todo list `plan\steps\Sx.y-<step>.md`, once they exist. If they do not exist, STOP and tell the commander: the expansion has not been written.
 
@@ -34,4 +34,4 @@ This project's handoff is `HANDOFF.md` in this root: read it first, rewrite it a
 
 The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` for vault-level work, `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
 
-Latest change: 2026-12-17 - vault notes moved into typed folders (`01-law`, `02-state`, `03-reference`, `04-snippets`, `05-prompts`, `06-shell`, `07-knowledge`, `08-sessions`); pointers in this repo follow the new paths.
+Latest change: 2026-12-18 - plan reopened under commander review; resolved 5 plan contradictions, added 4 v1.0 proofs/usability features (client wiring, Test recall, pause toggle, S8 exclusions) plus optional O13-O14 across `plan\00-goal.md`, `plan\01-skeleton.md`, and `.opencode\agents\yuzmemory.md`. Later the same day the old S2 was split and the phases renumbered S1-S8 (S2 Remember, S3 Start warm, S4 Push; old S3-S6 are now S5-S8).

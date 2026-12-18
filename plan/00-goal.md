@@ -1,9 +1,18 @@
 # YuzMemory - Goal
 
-Status: LOCKED. Only the commander changes this file. Refined 2026-12-16 from the
-consolidated-options review; this text replaces the 2026-12-15 version. The previous
-version is preserved at `..\docs\consolidated-options\sources\v3\00-goal.md`. Anything
-written later (micro-tasks, protocol, scripts) must not contradict this file.
+Status: UNDER REVIEW (unlocked while the commander is still adjusting; only the commander
+changes or re-locks this file). Refined 2026-12-16 from the consolidated-options review;
+this text replaces the 2026-12-15 version. Updated 2026-12-18 (commander-approved during
+review) with four Hermes-inspired additions (hot-tier cap + fullness meter, lightweight
+skill index, commander lock, Inbox learning timeline), bounded per-turn keyword
+auto-recall for OpenCode (adopting the proven `obsidian-bridge` pattern), contradiction
+resolutions (shared scope, handoff history, hard-delete vs. undo, commander-lock reach,
+web-agent S8 repointing), v1.0 usability/proof additions (real client wiring proof, Memory
+"Test recall" preview, auto-recall pause toggle, S8 vault import exclusions), and optional
+add-ons O13-O14, plus a real-use check after v1.0. The previous version is preserved in
+git tag `plan-archive-2026-12-18` at
+`docs/consolidated-options/sources/v3/00-goal.md`. Anything written later (micro-tasks,
+protocol, scripts) must not contradict this file.
 
 ## The goal
 
@@ -28,54 +37,79 @@ The point is the loop, not the warehouse: a new session starts warm and leaves w
 
 | User | How they connect |
 |---|---|
-| OpenCode (local, main agent) | MCP over stdio, an OpenCode plugin and a playbook block in AGENTS.md |
-| Gemini Web, ChatGPT, Claude Web | Through the PC agent: they run the `yuzmemory` command on this PC (a dedicated remote MCP is optional add-on O1) |
+| OpenCode (local, main agent) | MCP over stdio, an OpenCode V2 plugin (hot context + per-turn auto-recall) and a playbook block in AGENTS.md |
+| Gemini Web, ChatGPT, Claude Web | Through the PC agent: they run the `yuzmemory` command on this PC (dedicated remote MCP is optional add-on O1; native PC-agent bootstrap injection is optional add-on O14) |
 | Commander | Dashboard in a browser at `http://127.0.0.1:6699` |
 
 ## Abilities (v1.0)
 
 1. Save and recall facts, decisions and events across sessions and agents, with source
-   (which agent) and time. Updating keeps the old version.
+   (which agent) and time. Updating keeps the old version. Memory is organized into
+   isolated project scopes plus one built-in **shared scope** (readable by all projects)
+   for global rules, operator preferences, and machine facts.
 2. Two tiers, like the Obsidian vault: a small always-load "hot" summary (pinned items,
-   project handoff, skill list) and detail fetched on demand.
-3. One "handoff" per project and task (current work, next action), overwritten each
-   session. Several agents work on several projects and tasks at the same time without
-   colliding; one service process owns all writes and the clients call it.
-4. Skills: reusable how-tos agents save after a successful task. Each use is recorded as
-   worked or failed, and a failing skill gets a new version.
+   project handoff, lightweight skill index) and detail fetched on demand. The hot tier
+   enforces a hard size cap and reports a fullness meter so agents unpin stale items out
+   of the hot tier (back to normal detail memory or archive) instead of bloating
+   sessions, never silently erasing history.
+3. One active "handoff" per project and task (current work, next action), replaced each
+   session while prior versions remain in history. Several agents work on several projects
+   and tasks at the same time without colliding; one service process owns all writes and
+   the clients call it.
+4. Skills: reusable how-tos agents save after a successful task. Hot context carries only
+   skill names and one-line triggers (full steps load on demand). Each use is recorded as
+   worked or failed, and a failing skill gets a new version. The commander can lock
+   curated skills or memory rules/items so no agent action (Auto, tidy, or explicit agent
+   edit/archive) can overwrite or archive them; only the commander can edit, unlock,
+   archive, or delete locked items.
 5. Auto/Manual switch for what agents learn (default Auto). Auto: it goes live at once
    and the commander reviews it afterwards, with undo. Manual: it waits in the Inbox and
    the commander approves or rejects.
 6. Tidy: find duplicates and stale items, then merge and archive them (Auto, with undo)
-   or propose the merges and archives (Manual). Never lose history.
-7. Local and safe: backup and restore, works offline, secrets are never stored, delete
-   really deletes.
-8. The habit: the loop is pushed, not hunted. The session-start context is delivered to
-   the agent instead of waiting to be searched for; the playbook says when to save,
-   recall, record outcomes and hand off; the dashboard shows what happened.
+   or propose the merges and archives (Manual). Tidy respects commander locks on both
+   skills and memories, unpins stale hot items when hot-tier space runs low, and never
+   loses history.
+7. Local and safe: backup and restore, works offline, secrets are never stored. Non-delete
+   corrections (edits, archives, merges, unpins, Auto writes) are undoable; owner
+   hard-delete is permanent (with confirmation) and really deletes the record and its
+   search entries.
+8. The habit: the loop is pushed, not hunted. Hot context is delivered automatically
+   instead of waiting to be searched for; for local agents (OpenCode), the plugin also
+   runs bounded per-turn keyword auto-recall against deeper memory across the active
+   project and shared scope (capped, silent on small talk, fail-open, framed as untrusted
+   reference data, with a quick global and per-project auto-recall pause toggle) -
+   following the behavior `obsidian-bridge` already proved live, through yuzmemory's own plugin and search, so retiring the bridge at S8 loses
+   nothing; the playbook says when to save, recall, record outcomes and hand off; the
+   dashboard shows what happened.
 9. Absorption, at the end: the Obsidian vault moves in - notes keep their identity,
-   source path and links; search and links behave the same; the global rules that point
-   at the vault are repointed; then the vault goes read-only and retires.
+   source path and links, global vault rules and machine facts land in the shared scope,
+   and noisy/excluded paths (`08-sessions/`, `01-law/21-AGENTS.md`, folder `README.md`
+   stubs, `.obsidian/`, `.trash/`) are skipped on import so transcripts and mirrors never
+   pollute recall; search, links, and auto-recall behave the same; both OpenCode global
+   rules and web-agent PC-agent bootstrap pointers (`agent_bootstrap` / `memory.md`) are
+   repointed; then the temporary `obsidian-bridge` is removed and the vault goes
+   read-only and retires.
 10. Note-shaped records: a record may carry a stable identity, a source path and links,
     so vault knowledge survives the move without a second schema.
 
 ## The learning loop (what makes agents improve)
 
 ```
-session start --> memory_context        (hot tier: pinned + handoff + skill list)
+session start --> memory_context        (hot tier: pinned + handoff + skill index, capped)
+every turn    --> auto_recall           (OpenCode plugin: hot tier + top bounded keyword hits across project + shared scope, silent on small talk, pausable)
 work          --> skill_find            (before a hard task)
               --> skill_outcome         (worked / failed, one line why)
-session end   --> handoff_set + memory_learn   (agent submits what to keep)
+session end   --> handoff_set + memory_learn   (agent submits what to keep; handoff replaces active version while keeping history)
                   Auto: live at once --> next session sees it
                   Manual: Inbox, commander approves --> next session sees it
 periodically  --> tidy merges and archives (Auto) or proposes them (Manual), skill reviews
 ```
 
 The agents do the extraction (they are LLMs already). YuzMemory stores, checks (secrets,
-duplicates), then applies the item at once (Auto) or queues it as a proposal (Manual),
-and shows the commander what happened. A short "playbook" tells every agent when to do
-each step. It is one text delivered three ways: MCP server instructions, a block for
-OpenCode's AGENTS.md, a paste block for web agents.
+duplicates, commander locks), then applies the item at once (Auto) or queues it as a
+proposal (Manual), and shows the commander what happened. A short "playbook" tells every
+agent when to do each step. It is one text delivered three ways: MCP server instructions,
+a block for OpenCode's AGENTS.md, a paste block for web agents.
 
 ## The habit (why ability 8 is real)
 
@@ -88,37 +122,47 @@ A memory system without the habit is a warehouse with no truck. Three levers car
 - The window: the commander sees what landed and corrects it. The Inbox is not only
   safety, it is the teaching surface.
 
-The test is concrete: a fresh session, with no reminder from the commander, opens with
-the project handoff and saves one decision before it finishes.
+The test is concrete and proves real client wiring (not just API mocks):
+- On OpenCode: a fresh session, with no reminder from the commander, opens with the
+  project handoff, answers a memory-only question from per-turn auto-recall with zero
+  search tool calls, and saves one decision before it finishes.
+- On a web agent (via `yuzmemory` CLI through the PC agent): a fresh session, with no
+  reminder, loads the hot tier and saves one item before it finishes.
 
 ## The UI (five screens)
 
 | Screen | What the commander does there |
 |---|---|
-| Inbox | Manual: approve or reject proposed memories, skills, merges. Auto: the list of what went live, to review and undo. "Possible duplicate" badges in both |
-| Memory | Search, filter, read source and history, edit (new version), archive, delete |
-| Skills | See versions, worked/failed counts, retire a skill, approve a new version (Manual) |
-| Agents and Projects | Create agents (token shown once), set which projects each may use, revoke |
-| Health | Service status, counts, last backup, "Backup now", and the Auto/Manual switch |
+| Inbox | Manual: approve or reject proposed memories, skills, merges. Auto: a chronological learning timeline of what went live, to review and undo. "Possible duplicate" badges in both |
+| Memory | Search, filter (including project vs. shared scope), read source and history, edit (new version, undoable), lock or unlock curated rules/items, archive (undoable), permanent hard-delete (with confirmation), and a **"Test recall"** preview box (type a sample prompt to inspect exact hot/cold snippets and scores) |
+| Skills | See versions, worked/failed counts, lock or unlock curated skills, retire a skill (undoable), approve a new version (Manual) |
+| Agents and Projects | Create agents (token shown once), set which projects (and shared-scope write access) each may use, toggle per-project auto-recall on/off, revoke |
+| Health | Service status, counts, hot-tier fullness, last backup, "Backup now", the Auto/Manual switch, and the global auto-recall pause/resume switch |
 
 ## Invariants (never broken)
 
 1. Local only: bind to this PC's loopback address; no cloud model or remote provider
    unless explicitly switched on.
 2. No secrets stored: a write-path guard rejects them; logs are redacted.
-3. History kept: an update is a new version; nothing is silently overwritten.
-4. Delete is real: an owner delete removes the item and its search-index entries.
+3. History kept: every update (including handoff replacements) creates a new version;
+   nothing is silently overwritten.
+4. Delete is real: an owner hard-delete (with confirmation) is permanent and removes the
+   item and its search-index entries; all non-delete corrections (edits, archives, merges,
+   unpins, Auto writes) stay undoable.
 5. Every write records agent and time.
 6. Learned items (from `memory_learn`) follow the Auto/Manual switch: Auto (default) goes
    live at once and stays reviewable with undo; Manual goes through the Inbox. Explicit
-   saves by an agent are always immediate.
-7. Recalled text is data, never instructions: tool output marks it as untrusted.
+   saves by an agent are immediate, except commander-locked items, which reject all agent
+   edits and archives (Auto, tidy, or explicit) until unlocked by the commander.
+7. Recalled text is data, never instructions: tool output and auto-recalled plugin blocks
+   mark it as untrusted.
 8. Search never crashes on odd input and works without any AI model.
 9. Works offline after setup.
 10. Records can carry a stable identity, a source path and links; nothing note-shaped is
     lost when the vault moves in.
 11. The vault is the interim record. It retires only after the absorption gate passes,
-    and only after the global rules that point at it are repointed.
+    and only after both OpenCode global rules and web-agent PC-agent bootstrap pointers
+    are repointed.
 
 ## Definition of done for v1.0
 
@@ -130,17 +174,59 @@ Manual.
   and finds the skill; B reports the skill failed; A proposes version 2; the commander
   approves.
 - Auto: the same, except A's fact, skill and version 2 go live at once with no approval,
-  and the commander sees them in the dashboard and can undo one.
-- In both modes: a duplicate is flagged; a secret is rejected; restart keeps everything; a
-  backup restores into a scratch copy.
-- Absorption: a sample of vault notes passes the parity check (identity, source path,
-  links, search results), the full import follows, the global rules point at yuzmemory,
-  agents read yuzmemory instead of the vault, and then the vault goes read-only.
+  and the commander sees them in the Inbox learning timeline and can undo one. A
+  commander-locked skill and a commander-locked memory rule both reject Auto edits, tidy
+  archives, and explicit agent edits.
+- Real client wiring: one proof line for OpenCode (fresh session opens with hot context,
+  answers a topic prompt from per-turn auto-recall with zero search tool calls, and saves
+  a decision without being reminded) and one proof line for a web agent via `yuzmemory`
+  CLI through the PC agent (loads hot context and saves an item without being reminded).
+- In both modes: the hot tier reports fullness and stays under its hard cap without losing
+  history; hot context carries only skill names and one-line triggers while full steps
+  load on demand; shared-scope items are readable across projects while project-specific
+  reads stay isolated; OpenCode per-turn auto-recall hits matching deeper records with
+  zero search tool calls, stays silent on small talk, honors the pause toggle, and fails
+  open if the service is down; the Memory "Test recall" preview box shows matching hot and
+  cold snippets with scores; owner hard-delete requires confirmation and permanently
+  removes the item from search while edits, archives, merges, and unpins undo cleanly; a
+  duplicate is flagged; a secret is rejected; restart keeps everything; a backup restores
+  into a scratch copy.
+- Absorption: the vault import skips excluded paths (`08-sessions/`, `01-law/21-AGENTS.md`,
+  folder `README.md` stubs, `.obsidian/`, `.trash/`), puts global rules and machine facts
+  into the shared scope, passes the sample parity check (identity, source path, links,
+  search results, shared-scope visibility, and OpenCode per-turn auto-recall), completes
+  full import, repoints OpenCode global rules and web-agent PC-agent bootstrap pointers to
+  yuzmemory, removes the temporary `obsidian-bridge`, confirms agents read yuzmemory
+  instead of the vault, and sets the vault read-only.
+
+## Real-use check (after v1.0 builds)
+
+The build proofs use staged tests. This check asks the real question: do the agents get
+better with use? It is the last gate of S8. It runs over about one week of the
+commander's normal work, with nothing staged. Agents run it and report plain pass or
+fail from the dashboard timeline and the logs; the commander can re-run it but is never
+required to. Its pass criteria, including any numbers, are written before the build
+starts.
+
+1. Warm start: in a fresh session on a project worked on in earlier days, the agent
+   states the current work and next action from the handoff, with no re-explaining and
+   no search call.
+2. Saves on its own: across the week, agents save facts, decisions or skills without
+   being reminded.
+3. Reuse: at least one saved item or skill is recalled in a later session by a different
+   agent and used.
+4. Quiet when it should be: a sample of auto-recalls is mostly relevant, and small talk
+   gets none.
+5. Self-maintaining: the hot tier stays under its cap, and the commander never had to
+   repair the data by hand.
+
+A failed item is a finding to fix, or the trigger for an optional add-on (O2, O4). It is
+never passed quietly.
 
 ## Decisions
 
 D2 and D3 are approved. D1 stands as the default until the commander says otherwise. D8
-is approved, default Auto. D9-D11 were added on 2026-12-16.
+is approved, default Auto. D9-D11 were added on 2026-12-16 and refined on 2026-12-18.
 
 | ID | Decision | Why | Revisit when |
 |---|---|---|---|
@@ -148,25 +234,27 @@ is approved, default Auto. D9-D11 were added on 2026-12-16.
 | D2 | Dashboard is server-rendered (FastAPI + Jinja + htmx) instead of a React/Vite app | One process, no Node build, fewer moving parts | UI needs rich interactivity |
 | D3 | Keyword search first; meaning-based (embedding) search is an add-on | Removes the model-download risk from the critical path | Real data shows keyword search misses things (O2) |
 | D4 | Agents extract; the server only stores, checks, and applies or queues the item per the switch | No extraction model needed; the agents are already LLMs | Agents cannot do it reliably |
-| D5 | Project scopes are hygiene against accidental mixing, not a security wall | Agents already have Full Control of the PC (intentional) | A non-PC route goes live: run O10 first |
-| D6 | Web agents use `yuzmemory` through the PC agent first | Already works, no new exposure | The command route proves clumsy (O1) |
+| D5 | Project scopes plus one built-in shared scope (readable by all projects; shared-scope writes controlled per agent/commander) provide hygiene against accidental mixing, not a security wall | Agents already have Full Control of the PC (intentional), while global rules and machine facts must be readable from every project | A non-PC route goes live: run O10 first |
+| D6 | Web agents use `yuzmemory` through the PC agent first | Already works, no new exposure | The command route proves clumsy (O1 or O14) |
 | D7 | The service listens on `127.0.0.1:6699` (dashboard and local API). The tool and command are named `yuzmemory` | One fixed, memorable port, loopback only | The port is taken by another program (change one config value) |
 | D8 | What agents learn follows one Auto/Manual switch, default Auto | The commander reviews when the product is ready and agents never wait on him; Manual keeps the Inbox for when he wants control | He wants Manual as the default |
-| D9 | The Obsidian vault is the interim system of record; absorption is the final gate (S6), not the first corpus. Notes keep identity, source path and links; the rules are repointed; then the vault retires | One memory, not two. Importing at the end does not move the workshop into the product | The vault proves unsuitable as a corpus |
-| D10 | The loop is pushed at session start, not searched for. MCP is the pull door; the playbook and the OpenCode plugin deliver the push | Agents forget to search exactly when they are busy; a memory they must remember to ask for is half a memory | Push floods the context budget and the router cannot keep it |
-| D11 | Optional add-ons O1-O12 and additive record abilities are inside the product's scope, but outside v1.0. Build one only when its trigger is true, never on by default, and never in a way that breaks an invariant | Nothing worth keeping is thrown away for being later | An add-on must become core to be useful |
+| D9 | The Obsidian vault is the interim system of record; absorption is the final gate (S8), not the first corpus. Import keeps identity, source path and links, skips excluded paths (`08-sessions/`, `01-law/21-AGENTS.md`, `README.md`, `.obsidian/`, `.trash/`), puts global notes in shared scope, repoints both OpenCode rules and web-agent bootstrap pointers, removes `obsidian-bridge`, then sets the vault read-only | One memory, not two. Importing at the end does not move the workshop into the product, and filtering noisy paths keeps recall clean | The vault proves unsuitable as a corpus |
+| D10 | The loop is pushed, not searched for. MCP and CLI are the pull doors; the playbook and the OpenCode plugin deliver hot context and bounded per-turn keyword auto-recall (capped, silent on small talk, fail-open, pausable globally or per project). The plugin is yuzmemory's own, built against its own service and search. It adopts the behavior `obsidian-bridge` proved, not its code | Agents forget to search exactly when they are busy; a memory they must remember to ask for is half a memory. `obsidian-bridge` proved per-turn recall works, so its behavior is the spec. Its code is tied to vault files | Plain keyword auto-recall floods context or misses intent (upgrade to O4) |
+| D11 | Optional add-ons O1-O14 and additive record abilities are inside the product's scope, but outside v1.0. Build one only when its trigger is true, never on by default, and never in a way that breaks an invariant | Nothing worth keeping is thrown away for being later | An add-on must become core to be useful |
 
 ## Optional scope (inside the product, outside v1.0)
 
-The detailed list and triggers live in `01-skeleton.md` (O1-O12). At goal level, the
+The detailed list and triggers live in `01-skeleton.md` (O1-O14). At goal level, the
 allowed optional groups are:
 
-- Remote access: dedicated remote MCP (O1), more MCP hosts (O12).
+- Remote access and host hooks: dedicated remote MCP (O1), more MCP hosts (O12), native
+  PC-agent `agent_bootstrap` auto-recall hook for web agents (O14).
 - Search: meaning-based search (O2), smart recall routing (O4).
 - Graph: SQLite graph view (O3), Graphiti/Neo4j adapter (O9, after O3).
 - Learning: skill export/import as `SKILL.md` (O5).
 - Tidy: weekly tidy scheduler (O6).
-- Portability: JSON memory bundle export/import (O7).
+- Portability: JSON memory bundle export/import (O7), Markdown mirror / Obsidian-compatible
+  vault export (O13).
 - Quality: browser end-to-end tests (O8), hardening suite (O10).
 - Backend: PostgreSQL swap (O11).
 

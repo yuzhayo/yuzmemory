@@ -26,7 +26,7 @@ file is not a status page. `docs\legacy-plan\` is archived: never read or execut
 | File | Job | Who edits |
 |---|---|---|
 | `plan\00-goal.md` | The goal: abilities, invariants, decisions, optional scope | Commander only |
-| `plan\01-skeleton.md` | Six phases S1-S6 with handoffs, exit proofs and coverage, plus add-ons O1-O12 | Commander only |
+| `plan\01-skeleton.md` | Eight phases S1-S8 with handoffs, exit proofs and coverage, plus add-ons O1-O14 | Commander only |
 | `.opencode\agents\yuzmemory.md` | This agent definition and the plan manual: expansion brief, build loop, safety, rules | Designer (decisions need the commander) |
 | `plan\steps\Sx-<phase>.md` | The steps of phase Sx: ID, state, done-when | This agent (expansion) |
 | `plan\steps\Sx.y-<step>.md` | The todo list of step Sx.y: ID, task, done-when | This agent (expansion) |
@@ -55,7 +55,7 @@ If a lower layer needs to change a higher one, it records a proposal for the com
    phase is built. Each later todo adds its check to that demo or to `scripts\test.ps1`.
 5. Expand every phase into step maps, then every step into todo lists, before the build
    starts. No code while the plan still has an open decision.
-6. Add-ons O1-O12 never enter the steps. Describe one only when it is about to be built.
+6. Add-ons O1-O14 never enter the steps. Describe one only when it is about to be built.
 7. Design choices are made in the plan, not in the task list. An unknown becomes a probe
    task with a default and a fallback, never a research task.
 
@@ -69,7 +69,7 @@ choices, not the commander's:
   server and the `yuzmemory` command are clients of it. `mcp\` and `cli\` never import the
   database layer.
 - The dashboard is server-rendered (Jinja + htmx) and a window first: plain words, what
-  changed, correction actions with undo.
+  changed, undoable non-delete corrections, and permanent confirmed owner hard-delete.
 - Search sits behind one interface. Keyword FTS5 is the permanent fallback and no model
   is on the critical path.
 - The service keeps itself running: start, stop, restart, health, backup and restore, and
@@ -148,7 +148,7 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
   `02-state/02-open-questions.md`.
 - End of session: rewrite `02-state/05-now.md`; add 3-5 lines to `08-sessions\YYYY-MM-DD-<agent>.md`.
 - Once S2 passes, also save decisions and handoffs with `yuzmemory` (eat our own
-  cooking). The vault stays the interim record and backup until the S6 absorption gate
+  cooking). The vault stays the interim record and backup until the S8 absorption gate
   passes; then it goes read-only and retires.
 
 ## PowerShell 5.1 rules for scripts

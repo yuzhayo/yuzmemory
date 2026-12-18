@@ -8,7 +8,7 @@ The vault at `C:\Apps\obsidian\vault` holds memory and engineering law. Its `02-
 is the VAULT's handoff, not this project's. Read this file for what yuzmemory is doing;
 read the vault for how to work and who the commander is.
 
-_Last updated: 2026-12-17 by OpenCode (local session)_
+_Last updated: 2026-12-18 by Claude Web_
 
 ## Product in one line
 
@@ -21,6 +21,38 @@ Current job: the PLAN, not the app. Build has NOT started. The commander invests
 in planning and has not approved a build proposal because he knows something is still
 missing. Read the real plan files before answering; never guess. Who he is and how to
 work with him: vault `01-law\06-operator.md`.
+
+## What changed 2026-12-18
+
+- Reopened `plan\00-goal.md` and `plan\01-skeleton.md` (unlocked while the commander is
+  still adjusting the plan before locking for step expansion) and applied three batches of
+  commander-approved refinements that preserve all 11 invariants and five screens:
+  1. **Four Hermes-inspired additions:** hot-tier hard size cap + fullness meter (S2, S5),
+     lightweight skill index in hot context (S4), commander lock on curated skills and
+     memory rules (S2–S5), and chronological learning timeline in Inbox Auto view / S3.
+  2. **OpenCode per-turn auto-recall (S2, S6):** adopted the proven
+     `C:\Apps\obsidian\opencode-bridge` pattern (bounded keyword auto-recall across
+     project + shared scope, quiet on small talk, pausable globally or per project,
+     fail-open, untrusted-data framing) and tied `obsidian-bridge` retirement to S6.
+  3. **Contradiction fixes, v1.0 usability/proofs, and optional scope (`O1-O14`):**
+     versioned active handoffs (obeying Invariant 3), built-in shared scope readable by
+     all projects, commander locks blocking all agent edits (Auto, tidy, and explicit),
+     clear permanent confirmed owner hard-delete vs. undoable non-delete corrections,
+     real client wiring proof for OpenCode + web-agent `yuzmemory` CLI, Memory "Test
+     recall" preview box, S6 vault exclusion filter (`08-sessions/`, `21-AGENTS.md`,
+     `README.md`, `.obsidian/`, `.trash/`) and web-agent PC-agent bootstrap repointing,
+     `O6` clarified as proposals-only even on Auto, plus new optional add-ons `O13`
+     (Markdown mirror / vault export) and `O14` (native PC-agent `agent_bootstrap`
+     auto-recall hook). Updated `.opencode\agents\yuzmemory.md` references to `O1-O14`.
+  4. **Phases split and renumbered, S1-S8:** the old S2 was too big, so it is now S2
+     Remember (store and doors), S3 Start warm (hot context and handoff) and S4 Push
+     (OpenCode plugin with per-turn auto-recall). The old S3-S6 became S5 Review, S6 Learn,
+     S7 Tidy and S8 Absorb and ship. The S-numbers in batches 1-3 above and in the
+     2026-12-16 notes below use the old S1-S6 numbering. Exit proofs are now run and
+     reported by agents; the commander may re-run them but is never required to (skeleton
+     Rule 2). Ability 8, D10 and S4 now say yuzmemory follows the behavior `obsidian-bridge`
+     proved, through its own plugin, not its code. S8 points to the goal's definition of
+     done as the final scenario.
 
 ## What changed 2026-12-16
 
@@ -43,7 +75,7 @@ work with him: vault `01-law\06-operator.md`.
 
 ## ROLES (the commander's words, most important rule right now)
 
-- The commander sets the GOAL. It is done (`plan\00-goal.md`, read-only).
+- The commander sets the GOAL (`plan\00-goal.md`, currently unlocked under commander review).
 - Claude designs the SKELETON: the phases, where the end of the last phase = goal
   achieved. Every technical choice in it is Claude's to make and to write down.
   **Never ask the commander to decide technical things.** Only product behavior is his,
@@ -78,8 +110,8 @@ C:\Apps\yuzmemory\
   docs\legacy-plan\          old plan, still to be removed after approval
   docs\consolidated-options\ the 2026-12-16 review bundle (research only)
   plan\
-    00-goal.md               LOCKED
-    01-skeleton.md           LOCKED: six phases S1-S6
+    00-goal.md               UNDER REVIEW (unlocked while commander adjusts)
+    01-skeleton.md           UNDER REVIEW: eight phases S1-S8 (unlocked while commander adjusts)
 ```
 
 ## Decisions status
@@ -87,18 +119,22 @@ C:\Apps\yuzmemory\
 - D1 SQLite + FTS5: the designer's default, not a commander decision; does not block.
 - D2 server-rendered dashboard, D3 keyword search first: approved.
 - D8 Auto/Manual: approved, default Auto.
-- D9 absorption: the vault is the interim record; S6 imports it with identity, path and
-  links, repoints the rules, proves parity, then the vault goes read-only.
-- D10 push: the loop is delivered at session start (playbook + OpenCode plugin), not
-  left to the agent to search for.
-- D11 optional scope: O1-O12 and additive record abilities are inside the product but
+- D9 absorption: the vault is the interim record; S8 imports it with identity, path and
+  links (skipping `08-sessions/`, `21-AGENTS.md`, `README.md`, `.obsidian/`, `.trash/`
+  and placing global rules/facts in shared scope), repoints OpenCode rules and web-agent
+  PC-agent bootstrap pointers, proves parity (including auto-recall), then retires
+  `obsidian-bridge` and sets the vault read-only.
+- D10 push: the loop is pushed, not hunted (playbook + OpenCode V2 plugin delivering hot
+  context plus bounded per-turn keyword auto-recall, pausable globally or per project,
+  following the behavior `obsidian-bridge` proved, through its own plugin).
+- D11 optional scope: O1-O14 and additive record abilities are inside the product but
   outside v1.0; never on by default, never breaking an invariant.
 - Settled: port 6699 on 127.0.0.1; command `yuzmemory`; the build stops at the end of
   every phase demo and reports; Yuzskill is dissolved (vault notes `12` and `13`).
 
 ## Next
 
-1. The commander reviews the six phases for maturity. The goal-coverage table in
+1. The commander reviews the eight phases for maturity. The goal-coverage table in
    `01-skeleton.md` is the check: every goal line must have a phase and a proof.
 2. On his word, expand the whole plan: every phase into steps, then every step into
    todos. No code until the plan is finished.
@@ -121,8 +157,8 @@ C:\Apps\yuzmemory\
 
 - Vault `01-law\06-operator.md` - who he is and how to work with him.
 - Vault `01-law\12`-`20` - the engineering law, triggered from `AGENTS.md`.
-- `plan\00-goal.md` - the refined goal (2026-12-16).
-- `plan\01-skeleton.md` - six phases S1-S6 with handoffs and coverage.
+- `plan\00-goal.md` - the refined goal (updated 2026-12-18, under review).
+- `plan\01-skeleton.md` - eight phases S1-S8 with handoffs, coverage, and add-ons O1-O14 (updated 2026-12-18, under review).
 - `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent: manual and build rules.
 - `docs\consolidated-options\consolidated-options.md` - the review behind the choices.
 
