@@ -4,7 +4,7 @@ Plan v3 (lean). Build has NOT started. The old P0-P13 plan and the 2026-12-16 re
 
 ## What this is
 
-A shared brain for the commander's AI agents, on this PC. Agents save and recall memory and skills; the commander approves and edits through a dashboard at `http://127.0.0.1:6699`. At the end it absorbs the Obsidian vault so the vault can retire. Stack defaults: SQLite, server-rendered dashboard, keyword search first (D2/D3 approved; D1 is the designer's default until the commander says otherwise).
+A shared brain for the commander's AI agents, on this PC. Agents save and recall memory and skills; the commander approves and edits through a dashboard at `http://127.0.0.1:6699`. At the end it absorbs the Obsidian vault so the vault can retire. Stack defaults: SQLite, server-rendered dashboard, keyword search first (D1, D2 and D3 approved).
 
 ## Read order (every session)
 

@@ -235,7 +235,7 @@ wins.
 After the final scenario passes, the real-use check in `00-goal.md` runs on about one week
 of the commander's real work. It is the last gate of S8: it shows whether the agents
 actually improve with use, which staged tests cannot show. Agents run it and report plain
-pass or fail; its pass criteria are written before the build starts.
+pass or fail; its pass criteria and numbers are fixed in `00-goal.md` (approved 2026-12-18).
 
 Exit state: imported vault notes are searchable, linked, free of excluded transcript/stub
 noise, and recalled automatically on OpenCode turns across projects; both OpenCode global

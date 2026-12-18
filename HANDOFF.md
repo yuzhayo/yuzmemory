@@ -125,7 +125,7 @@ C:\Apps\yuzmemory\
 
 ## Decisions status
 
-- D1 SQLite + FTS5: the designer's default, not a commander decision; does not block.
+- D1 SQLite + FTS5: approved by the commander (2026-12-18).
 - D2 server-rendered dashboard, D3 keyword search first: approved.
 - D8 Auto/Manual: approved, default Auto.
 - D9 absorption: the vault is the interim record; S8 imports it with identity, path and
@@ -149,8 +149,9 @@ C:\Apps\yuzmemory\
    `AGENTS.md` "Latest change" line, never commit generated output); (b) the app's
    target folder tree and file ownership, shown before any code; (c) whether completed
    step maps and todo lists are removed after the build and which lasting facts move to
-   durable docs. Open decisions for the commander (D1 closing, real-use pass numbers)
-   live in vault `02-state/02-open-questions-yuzmemory.md`.
+   durable docs. The commander's open decisions are closed (D1 approved, real-use pass
+   numbers fixed in `00-goal.md`); remaining open items live in vault
+   `02-state/02-open-questions-yuzmemory.md`.
 1. The commander reviews the eight phases for maturity. The goal-coverage table in
    `01-skeleton.md` is the check: every goal line must have a phase and a proof.
 2. On his word, expand the whole plan: every phase into steps, then every step into

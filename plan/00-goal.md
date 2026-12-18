@@ -205,27 +205,27 @@ The build proofs use staged tests. This check asks the real question: do the age
 better with use? It is the last gate of S8. It runs over about one week of the
 commander's normal work, with nothing staged. Agents run it and report plain pass or
 fail from the dashboard timeline and the logs; the commander can re-run it but is never
-required to. Its pass criteria, including any numbers, are written before the build
-starts.
+required to. Its pass criteria and numbers are fixed below (approved 2026-12-18) and
+change only if the commander says so.
 
-1. Warm start: in a fresh session on a project worked on in earlier days, the agent
-   states the current work and next action from the handoff, with no re-explaining and
-   no search call.
-2. Saves on its own: across the week, agents save facts, decisions or skills without
-   being reminded.
-3. Reuse: at least one saved item or skill is recalled in a later session by a different
-   agent and used.
-4. Quiet when it should be: a sample of auto-recalls is mostly relevant, and small talk
-   gets none.
-5. Self-maintaining: the hot tier stays under its cap, and the commander never had to
-   repair the data by hand.
+1. Warm start: in 3 fresh sessions, each on a project worked on in earlier days, the
+   agent states the current work and next action from the handoff, with no re-explaining
+   and no search call. All 3 must pass.
+2. Saves on its own: across the week, agents save at least 5 facts, decisions or skills
+   without being reminded.
+3. Reuse: at least 3 saved items or skills are recalled in later sessions and used, and
+   at least 1 of them is recalled by a different agent than the one that saved it.
+4. Quiet when it should be: in a sample of 20 auto-recalls, at least 15 are relevant,
+   and small talk gets none.
+5. Self-maintaining: the hot tier never goes over its cap, and the commander repaired
+   the data by hand 0 times.
 
 A failed item is a finding to fix, or the trigger for an optional add-on (O2, O4). It is
 never passed quietly.
 
 ## Decisions
 
-D2 and D3 are approved. D1 stands as the default until the commander says otherwise. D8
+D2 and D3 are approved. D1 is approved: SQLite (commander, 2026-12-18; PostgreSQL stays add-on O11). D8
 is approved, default Auto. D9-D11 were added on 2026-12-16 and refined on 2026-12-18.
 
 | ID | Decision | Why | Revisit when |
