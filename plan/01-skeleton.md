@@ -9,6 +9,10 @@ Updated 2026-12-18 (commander-approved): the old S2 was too big and is split int
 Remember, S3 Start warm and S4 Push; phases are renumbered S1-S8; exit proofs are run by
 agents (Rule 2); S8 points to the goal's definition of done for the final scenario. The
 goal's real-use check is added as the last gate of S8.
+Updated 2026-12-18 (commander-approved): review fixes applied (learned facts reach other
+agents through per-turn auto-recall, with an optional pin flag for hot context; Skills
+screen in S6; version 2 wording; missing proofs; zero vault reads after repointing;
+scripted web-agent proof).
 Checkpoints (called steps before 2026-12-18) and todo lists are the next layers; this file owns the phases and their handoffs.
 
 Goal (from `00-goal.md`): agents learn across sessions through a shared local memory that
@@ -60,7 +64,8 @@ database.
 
 Exit proof: start with the network off and see health; stop and start, data still there;
 back up, restore into a scratch copy, counts match; the test harness is green; a
-boundary check finds no database access or SQL outside the data-access layer.
+boundary check finds no database access or SQL outside the data-access layer; a listener
+check shows the service listens only on `127.0.0.1:6699`.
 
 Hands to S2: a running store, a data-access layer and a harness. No memory semantics yet.
 
@@ -81,12 +86,15 @@ commander-locked memory items reject explicit agent edits and archives; recalled
 tool output is marked untrusted; a secret is rejected; search survives odd input and
 works without any model; a web agent via `yuzmemory` CLI saves an item and finds it.
 
-Exit proof: agent A saves a fact, a decision, an event, and a shared-scope rule; agent B
-(other token) finds project items with source and reads the shared rule from another
-project; an update keeps the old version; a cross-project read of project-only data is
-refused; a commander-locked memory item rejects an explicit agent edit; a secret is
-rejected; odd search input does not crash; restart keeps everything; a web-agent
-`yuzmemory` CLI smoke saves a record and finds it.
+Exit proof: agent A saves a fact, a decision, an event, a note-shaped record (identity,
+source path, links), and a shared-scope rule; agent B (other token) finds project items
+with source, reads back the note-shaped record with identity, source path and links
+intact, and reads the shared rule from another project; an update keeps the old version;
+a cross-project read of project-only data is refused; a commander-locked memory item
+rejects an explicit agent edit or archive; a secret is rejected; odd search input does
+not crash; restart keeps everything; a web-agent `yuzmemory` CLI smoke saves a record and
+finds it; recalled output carries the untrusted marker; a scan of the logs finds no token
+or secret; an agent without shared-scope write access is refused a shared-scope write.
 
 Hands to S3: a working memory and its doors. No hot context, handoff or plugin yet.
 
@@ -98,7 +106,9 @@ Purpose: what a session starts with: hot context (pinned items and the project h
 with a hard size cap and fullness meter, and one active handoff per project and task
 (replaced each session while keeping prior versions in history; several agents on several
 projects and tasks without collisions, one writer). Delivered through the MCP server and
-the `yuzmemory` command.
+the `yuzmemory` command. Save calls accept an optional pin flag: a pinned item joins hot
+context at once (in Manual, from S6, on approval) and the cap still applies; every other
+saved item reaches agents through per-turn auto-recall (S4).
 
 Exit state: a fresh session on any agent opens with the project handoff and the pinned
 facts; hot context stays under its hard size cap and reports fullness (unpinning moves
@@ -111,7 +121,9 @@ Exit proof: a fresh session opens with the handoff and hot context showing its f
 meter; replacing a handoff preserves the previous handoff version in history; pushing hot
 items past the cap is enforced without losing history; unpinning a stale item returns it
 to normal memory with history kept; two projects in parallel, no write lost; a web-agent
-`yuzmemory` CLI smoke loads hot context and saves a record.
+`yuzmemory` CLI smoke loads hot context and saves a record; hot context carries the
+untrusted marker; a pinned item appears in a fresh session's hot context and an unpinned
+one does not.
 
 Hands to S4: a warm session start through MCP and CLI. No per-turn push yet.
 
@@ -133,7 +145,8 @@ fails open if the service is stopped; auto-recall blocks are marked untrusted.
 Exit proof: a fresh OpenCode session answers a memory-only topic question from per-turn
 auto-recall with zero search tool calls, stays quiet on a trivial prompt, skips recall when
 paused (globally and per project), and remains usable when the service is stopped
-(fail-open).
+(fail-open); the auto-recall block carries the untrusted marker; and a fact saved
+unpinned by another agent is delivered by auto-recall on a relevant prompt.
 
 Hands to S5: memory that arrives on its own. No window yet.
 
@@ -172,25 +185,29 @@ Not in this phase: skills, Auto/Manual switch, tidy.
 Purpose: the learning loop: skills with versions, outcomes, and commander locks (blocking
 Auto, tidy, and explicit agent edits/archives), lightweight skill index in hot context
 (names + one-line triggers; full steps loaded on demand), the Auto/Manual switch, the
-Inbox (showing a chronological learning timeline in Auto), duplicate flags, and the
-playbook that tells agents when to save, recall and hand off.
+Inbox (showing a chronological learning timeline in Auto), duplicate flags, the Skills screen (each skill's versions, worked and failed
+counts, lock/unlock, retire with undo, and approve a new version in Manual), and the
+playbook that tells agents when to save, recall, pin (only what every session needs) and hand off, and tells web agents to recall when a new topic starts.
 
-Exit state: agents save skills after a task, record worked or failed, and a failure
-creates version 2; learned items go live at once in the Inbox learning timeline (Auto) or
+Exit state: agents save skills after a task, record worked or failed, and after a failure
+report an agent proposes version 2, which goes live in Auto and waits in Manual; learned items go live at once in the Inbox learning timeline (Auto) or
 wait in the Inbox (Manual); commander-locked skills and memory rules reject Auto edits and
-explicit agent edits; the commander sees them; a fresh session sees only skill names and
+explicit agent edits or archives; the commander sees them; a fresh session sees only skill names and
 one-line triggers in its hot context while full steps load on demand; both OpenCode and a
-web agent (via `yuzmemory` CLI) complete a live wiring check without being reminded.
+web agent (via `yuzmemory` CLI) complete a live wiring check (the web-agent check is an agent-run script).
 
 Exit proof: a mock task is run twice. Run 1 hits a known problem and saves a skill; run 2,
-a different agent in a new session, finds the skill and avoids the problem. A failure
-report creates version 2. In Auto the item goes live in the Inbox learning timeline and
+a different agent in a new session, finds the skill and avoids the problem. After a failure
+report an agent proposes version 2; in Auto it goes live and in Manual it waits. In Auto the item goes live in the Inbox learning timeline and
 can be undone; a commander-locked skill and a commander-locked memory rule both reject
-Auto edits and explicit agent edits; in Manual it waits for approval. A duplicate is
+Auto edits and explicit agent edits or archives; in Manual it waits for approval, and a rejected item never goes live. The Skills screen
+shows each skill's versions and worked/failed counts, locks and unlocks it, retires it
+with undo, and approves a new version in Manual. A duplicate is
 flagged. A fresh session opens with the handoff and lightweight skill index (names +
 one-line triggers, not full steps) without a search. Real client wiring proof passes: one
 line for OpenCode (hot load + auto-recall + unprompted save) and one line for a web agent
-via `yuzmemory` CLI (hot load + unprompted save).
+via `yuzmemory` CLI (an agent-run script: hot load + save, proving the command path; the commander's real
+web sessions are checked from the logs during the real-use week).
 
 Hands to S7: a learning loop with accumulating work data.
 
@@ -209,8 +226,9 @@ reversible; proposals appear in Manual; history is never lost.
 
 Exit proof: seeded duplicates are found; a merge keeps one record plus history; a stale
 item is archived and undone; a stale hot item is unpinned under cap pressure with history
-kept; a commander-locked skill and a commander-locked memory item are both skipped by
-tidy; the switch behaves in both modes.
+kept and undone; a commander-locked skill and a commander-locked memory item are both
+skipped by tidy; a merge is undone with history intact; in Manual a merge proposal is
+approved and applied; the switch behaves in both modes.
 
 Hands to S8: clean data and the merge/archive semantics the import can reuse.
 
@@ -247,9 +265,16 @@ passes.
 Exit proof: excluded paths (`08-sessions/`, `01-law/21-AGENTS.md`, `README.md`,
 `.obsidian/`, `.trash/`) are verified absent after import; a sample of vault notes passes
 the parity check (identity, source path, links, search, shared-scope visibility, and
-OpenCode per-turn auto-recall with zero search tool calls); the full import follows;
-OpenCode global rules and web-agent PC-agent bootstrap pointers are repointed;
-`obsidian-bridge` is retired and the vault goes read-only; a fresh clone runs one command
+OpenCode per-turn auto-recall with zero search tool calls); the full import follows,
+matching the expected non-excluded vault note count while skipping and reporting any note
+that trips the secret guard (Invariant 2) without aborting or storing secrets;
+OpenCode global rules and web-agent PC-agent bootstrap pointers are repointed: a fresh
+OpenCode session loads yuzmemory hot context with zero vault reads in the logs, and the
+repointed web-agent `AGENT_RULES.md` and `memory.md` no longer instruct vault reads and
+point at `yuzmemory`;
+`obsidian-bridge` is retired and the vault goes read-only (kept intact on disk throughout
+the 7-day trial so rollback is simply re-pointing rules and re-enabling vault writes if
+the trial fails); a fresh clone runs one command
 and the final scenario passes both modes (including real OpenCode and web-agent CLI wiring
 lines); after that, the real-use check passes on about one week of real work.
 
@@ -296,12 +321,12 @@ Every line of `00-goal.md` must land in a phase and a proof.
 | Ability 1 - save/recall with source, time, history; project scopes + shared scope | S2, S5 | A saves project + shared items; B reads project items (own scope) and shared rule (cross-project); cross-project read of project-only data refused; update keeps old version |
 | Ability 2 - hot tier (hard size cap + fullness meter) and detail | S3, S5, S7 | Session start shows capped hot context + fullness meter; cap enforced without history loss; Health shows fullness; Memory screen reads detail |
 | Ability 3 - versioned active handoff per project and task; parallel agents; one writer | S3 | Active handoff replaced while prior version stays in history; two projects in parallel; no write lost |
-| Ability 4 - skills (lightweight hot index, versions, outcomes) + commander lock on skills & memory rules | S2, S5, S6 | Hot context carries names + one-line triggers; full steps load on demand; failure creates version 2; outcomes recorded; locked skill and locked memory rule reject Auto, tidy, and explicit agent edits |
+| Ability 4 - skills (lightweight hot index, versions, outcomes) + commander lock on skills & memory rules | S2, S5, S6 | Hot context carries names + one-line triggers; full steps load on demand; after a failure report an agent proposes version 2; outcomes recorded; Skills screen shows versions and worked/failed counts, locks, retires with undo; locked skill and locked memory rule reject Auto, tidy, and explicit agent edits |
 | Ability 5 - Auto/Manual with Inbox timeline and undo | S5, S6 | Auto live in chronological Inbox timeline and undone; Manual approve and reject |
 | Ability 6 - tidy duplicates and stale items (lock-safe on skills & memories, unpins stale hot items) | S7 | Duplicate merged; stale archived; stale hot item unpinned under cap pressure; locked skill and locked memory item skipped; undo |
 | Ability 7 - local and safe (undoable corrections, permanent confirmed owner hard-delete) | S1, S2, S5 | Offline start; secret rejected; edits/archives undo cleanly; confirmed owner hard-delete permanently gone from search; backup restores |
-| Ability 8 - the habit (hot push + OpenCode per-turn keyword auto-recall + pause toggle + real client wiring) | S3, S4, S5, S6 | Fresh OpenCode session opens with handoff, answers topic prompt from per-turn auto-recall with zero search tool calls, stays quiet on small talk, honors pause toggle, fails open, and saves unprompted; web agent via `yuzmemory` CLI loads hot context and saves unprompted; Memory "Test recall" preview shows snippets & scores |
-| Ability 9 - absorption at the end (filtered import, shared scope, web + OpenCode repointing) | S8 | Excluded vault paths skipped; global rules in shared scope; parity (including auto-recall) passes; OpenCode rules + web-agent PC-agent bootstrap repointed; `obsidian-bridge` retired; vault read-only |
+| Ability 8 - the habit (hot push + OpenCode per-turn keyword auto-recall + pause toggle + real client wiring) | S3, S4, S5, S6 | Fresh OpenCode session opens with handoff, answers topic prompt from per-turn auto-recall with zero search tool calls, stays quiet on small talk, honors pause toggle, fails open, and saves unprompted; scripted web-agent `yuzmemory` CLI run proves the command path (hot load + save), with real web sessions checked from logs in the real-use week; Memory "Test recall" preview shows snippets & scores |
+| Ability 9 - absorption at the end (filtered import, shared scope, web + OpenCode repointing) | S8 | Excluded vault paths skipped; global rules in shared scope; parity (including auto-recall) passes; OpenCode rules + web-agent PC-agent bootstrap repointed (fresh OpenCode session shows zero vault reads in logs; repointed `AGENT_RULES.md` and `memory.md` point at `yuzmemory`, not the vault); `obsidian-bridge` retired; vault read-only |
 | Ability 10 - note-shaped records | S2, S8 | Record keeps identity, path and links; import preserves them |
 | Invariant 1 - local only | S1 | Binds loopback only |
 | Invariant 2 - no secrets stored | S2 | Secret write rejected; logs redacted |
@@ -317,10 +342,10 @@ Every line of `00-goal.md` must land in a phase and a proof.
 | Invariant 11 - vault interim, then retired after OpenCode + web-agent repointing | S8 | Read-only only after parity and after both OpenCode global rules and web-agent bootstrap pointers are repointed |
 | DoD - Manual scenario | S6, S8 | Full scenario passes on Manual |
 | DoD - Auto scenario (timeline + commander locks) | S6, S8 | Full scenario passes on Auto; Inbox timeline shows live items; locked skill and memory rule reject Auto, tidy, and explicit agent edits |
-| DoD - Real client wiring (OpenCode + web agent CLI) | S3, S4, S6, S8 | OpenCode live session (hot + auto-recall + save) and web-agent `yuzmemory` CLI session (hot + save) both proven without reminder |
+| DoD - Real client wiring (OpenCode + web agent CLI) | S3, S4, S6, S8 | OpenCode live session (hot + auto-recall + unprompted save) and scripted web-agent `yuzmemory` CLI run (hot + save, proving the command path); real web sessions checked from logs in the real-use week |
 | DoD - hot cap, skill index, shared scope, auto-recall, Test recall, pause toggle, hard-delete vs. undo, safety | S3, S4, S5, S6, S7 | Every check passes across both modes |
 | DoD - absorption | S8 | Exclusion filter verified, shared scope populated, sample parity (including auto-recall), full import, OpenCode + web-agent repointing, `obsidian-bridge` and vault retirement |
-| DoD - Real-use check | S8 | About one week of real work: fresh session states current work from the handoff with no re-explaining; agents save unprompted; a saved item is reused by a different agent in a later session; auto-recall is mostly relevant and silent on small talk; hot tier stays under cap with no manual data repair |
+| DoD - Real-use check | S8 | 7-day real-work trial: 3/3 fresh warm starts from handoff with no re-explaining (at least 1 a real web-agent session judged from logs); at least 5 unprompted saves; at least 3 reuses (1 by a different agent); at least 15/20 sampled auto-recalls relevant and none on small talk; hot tier never over cap and 0 manual repairs |
 
 ## Rules for the phases
 

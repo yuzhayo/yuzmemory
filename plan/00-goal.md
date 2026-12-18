@@ -79,7 +79,7 @@ The point is the loop, not the warehouse: a new session starts warm and leaves w
    project and shared scope (capped, silent on small talk, fail-open, framed as untrusted
    reference data, with a quick global and per-project auto-recall pause toggle) -
    following the behavior `obsidian-bridge` already proved live, through yuzmemory's own plugin and search, so retiring the bridge at S8 loses
-   nothing; the playbook says when to save, recall, record outcomes and hand off; the
+   nothing; the playbook says when to save, recall, pin (only what every session needs), record outcomes and hand off, and tells web agents, which have no per-turn push before O14, to run a recall when a new topic starts; the
    dashboard shows what happened.
 9. Absorption, at the end: the Obsidian vault moves in - notes keep their identity,
    source path and links, global vault rules and machine facts land in the shared scope,
@@ -126,8 +126,9 @@ The test is concrete and proves real client wiring (not just API mocks):
 - On OpenCode: a fresh session, with no reminder from the commander, opens with the
   project handoff, answers a memory-only question from per-turn auto-recall with zero
   search tool calls, and saves one decision before it finishes.
-- On a web agent (via `yuzmemory` CLI through the PC agent): a fresh session, with no
-  reminder, loads the hot tier and saves one item before it finishes.
+- On a web agent (via `yuzmemory` CLI through the PC agent): a scripted CLI run proves
+  the command path (loads hot context and saves an item), and real web-agent sessions are
+  verified from the logs during the real-use check (item 1).
 
 ## The UI (five screens)
 
@@ -170,8 +171,8 @@ The final scenario passes from a clean clone, once with the switch on Auto and o
 Manual.
 
 - Manual: agent A finishes a task and proposes a fact and a skill; the commander approves
-  in the Inbox; agent B (different identity, new session) sees the fact in its hot context
-  and finds the skill; B reports the skill failed; A proposes version 2; the commander
+  in the Inbox; agent B (a different OpenCode identity, new session) receives the fact through per-turn auto-recall on a relevant prompt (or from hot
+  context if it was pinned) and finds the skill; B reports the skill failed; A proposes version 2; the commander
   approves.
 - Auto: the same, except A's fact, skill and version 2 go live at once with no approval,
   and the commander sees them in the Inbox learning timeline and can undo one. A
@@ -179,8 +180,10 @@ Manual.
   archives, and explicit agent edits.
 - Real client wiring: one proof line for OpenCode (fresh session opens with hot context,
   answers a topic prompt from per-turn auto-recall with zero search tool calls, and saves
-  a decision without being reminded) and one proof line for a web agent via `yuzmemory`
-  CLI through the PC agent (loads hot context and saves an item without being reminded).
+  a decision without being reminded) and one scripted proof line for a web agent (an agent-run script drives the
+  `yuzmemory` CLI the way a web agent does through the PC agent: it loads hot context and
+  saves an item — proving the command path, since a script cannot be "unprompted"; agents never drive the commander's browser, and his
+  real web-agent sessions are judged from the logs in real-use check item 1).
 - In both modes: the hot tier reports fullness and stays under its hard cap without losing
   history; hot context carries only skill names and one-line triggers while full steps
   load on demand; shared-scope items are readable across projects while project-specific
@@ -197,7 +200,8 @@ Manual.
   search results, shared-scope visibility, and OpenCode per-turn auto-recall), completes
   full import, repoints OpenCode global rules and web-agent PC-agent bootstrap pointers to
   yuzmemory, removes the temporary `obsidian-bridge`, confirms agents read yuzmemory
-  instead of the vault, and sets the vault read-only.
+  instead of the vault (a fresh OpenCode session loads yuzmemory
+  hot context with zero vault reads in the logs; the repointed web-agent `AGENT_RULES.md` and `memory.md` no longer say to read the vault and point at `yuzmemory`), and sets the vault read-only.
 
 ## Real-use check (after v1.0 builds)
 
@@ -210,7 +214,7 @@ change only if the commander says so.
 
 1. Warm start: in 3 fresh sessions, each on a project worked on in earlier days, the
    agent states the current work and next action from the handoff, with no re-explaining
-   and no search call. All 3 must pass.
+   and no search call. At least 1 of the 3 is a real web-agent session, judged from the logs (it loaded hot context through the `yuzmemory` command). All 3 must pass.
 2. Saves on its own: across the week, agents save at least 5 facts, decisions or skills
    without being reminded.
 3. Reuse: at least 3 saved items or skills are recalled in later sessions and used, and
@@ -219,6 +223,14 @@ change only if the commander says so.
    and small talk gets none.
 5. Self-maintaining: the hot tier never goes over its cap, and the commander repaired
    the data by hand 0 times.
+
+How the items are measured (agents write the exact queries before the build):
+
+- Relevant: an agent reads each auto-recalled snippet against the prompt that triggered it
+  and logs a relevant or not-relevant verdict.
+- Used: a later session's reply or action cites the recalled item's ID in the log.
+- Repaired by hand: the count of commander edit, undo or delete events on the timeline
+  during the trial week.
 
 A failed item is a finding to fix, or the trigger for an optional add-on (O2, O4). It is
 never passed quietly.

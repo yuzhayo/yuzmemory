@@ -69,6 +69,18 @@ work with him: vault `01-law\06-operator.md`.
      `plan\checkpoints\Sx.y-<checkpoint>.md`; IDs stay Sx.y and Sx.y.z. Skill steps ("full
      steps load on demand") and the verb "steps in" are unchanged. Rename only; no other plan
      change.
+  8. **Review fixes applied (commander-approved):** a different-agent review found gaps and
+     the fixes went in the same day. A learned fact now reaches other agents through
+     per-turn auto-recall (or hot context when pinned, with an optional pin flag, and the
+     playbook limits pinning to what every session needs); the Skills screen is built in S6;
+     after a failure report an agent proposes version 2; missing proofs were added to S1-S4
+     and S6-S8 (loopback-only listener, untrusted marker, log scan, shared-scope write
+     refusal, Manual reject, merge undo, zero vault reads on OpenCode plus repointed
+     `AGENT_RULES.md`/`memory.md` check for web agents); the web-agent live proof is a
+     scripted CLI run proving the command path, with real web sessions checked from the logs
+     in real-use check item 1; the real-use measures (relevant, used, repaired by hand) are
+     defined in the goal. Not applied: the review's "takes from previous" structure fix and
+     its deferred checkpoint-expansion items.
 
 ## What changed 2026-12-16
 
@@ -157,12 +169,14 @@ C:\Apps\yuzmemory\
    durable docs. The commander's open decisions are closed (D1 approved, real-use pass
    numbers fixed in `00-goal.md`); remaining open items live in vault
    `02-state/02-open-questions-yuzmemory.md`.
-1. The commander reviews the eight phases for maturity. The goal-coverage table in
-   `01-skeleton.md` is the check: every goal line must have a phase and a proof.
-2. On his word, expand the whole plan: every phase into checkpoints, then every checkpoint into
+1. A different agent re-checks that every goal line has a phase and a proof, using the
+   goal-coverage table in `01-skeleton.md` (the first review found gaps; fixes applied
+   2026-12-18).
+2. The commander reviews the eight phases and locks the goal and skeleton.
+3. On his word, expand the whole plan: every phase into checkpoints, then every checkpoint into
    todos. No code until the plan is finished.
-3. A different agent reviews the plan against the goal; the designer fixes what it finds.
-4. Then the build starts, and stops at the end of every phase demo to report.
+4. A different agent reviews the plan against the goal; the designer fixes what it finds.
+5. Then the build starts, and stops at the end of every phase demo to report.
 
 ## Blocked
 
