@@ -9,7 +9,7 @@ is the latest-work board across all projects (this project owns one row there), 
 project's handoff. Read this file for what yuzmemory is doing;
 read the vault for how to work and who the commander is.
 
-_Last updated: 2026-12-18 by Claude Web_
+_Last updated: 2026-12-19 by Gemini Web_
 
 ## Product in one line
 
@@ -22,6 +22,40 @@ Current job: the PLAN, not the app. Build has NOT started. The commander invests
 in planning and has not approved a build proposal because he knows something is still
 missing. Read the real plan files before answering; never guess. Who he is and how to
 work with him: vault `01-law\06-operator.md`.
+
+## What changed 2026-12-19
+
+- Applied all findings from the Superpowers builder review (5 commander-approved decisions
+  all chosen as **(a)**, plus Blocker 5, Top 5 Review Focus proofs, missing S5/S6
+  dashboard proofs, and optional add-on dependency fixes) across `plan\00-goal.md`,
+  `plan\01-skeleton.md`, `.opencode\agents\yuzmemory.md`, `AGENTS.md`, and this handoff:
+  1. **Manual mode clarity (Decision 1a):** Everything agents add or learn (including
+     plain and pinned saves) waits in the Inbox on Manual — except handoffs, which always
+     go live immediately (versioned) so fresh sessions never start cold.
+  2. **Post-trial vault & bridge retirement (Decision 2a):** During the 7-day real-use
+     check, the vault stays writable and `obsidian-bridge` stays disabled (not deleted) so
+     rollback is lossless; both retire only after the real-use check passes.
+  3. **Named write allowlist (Decision 3a):** Manual Safety rule 1 (and project
+     `AGENTS.md`) now explicitly allowlists backed-up external targets for S1 (per-user
+     login auto-start), S4 (OpenCode plugin slot), and S8 (OpenCode global rules + mirror,
+     PC-agent `AGENT_RULES.md`/`memory.md`, `obsidian-bridge`, and post-trial vault
+     read-only bit).
+  4. **Project + optional task handoffs (Decision 4a):** One default project handoff loads
+     in full (trimmed with truncation marker if long, full text on demand); optional named
+     task handoffs appear as a name-only list loaded on demand.
+  5. **Cross-project warm start after vault retirement (Decision 5a):** Hot context
+     includes a pinned shared operator-rules digest (imported from `01-law/06-operator.md`
+     at S8) and an auto-built cross-project latest-work list from active project handoffs,
+     so project-less web sessions start warm like `load obsidian` today.
+  6. **Real-use measurability & Review Focus proofs:** Added structured S4 auto-recall
+     logging and S6 playbook ID citations (Blocker 5); added proofs for messy everyday
+     prompts (S4), login auto-start + mid-write kill + live backup + one-line offline
+     notice (S1/S4), long handoff + grown skill index against cap (S3/S6), canonical
+     project resolution across subfolders/casing/worktrees (S2), secret guard across every
+     write path + unbreakable untrusted wrapper (S2-S6), idempotent S8 vault import,
+     missing S5/S6 dashboard proofs (create-agent token shown once, Health metrics,
+     clean-boot Auto default & switch on Health), D1-D11 approval status, and corrected
+     `O3`, `O4`, `O7`, `O8`, `O14` dependencies.
 
 ## What changed 2026-12-18
 
@@ -142,17 +176,23 @@ C:\Apps\yuzmemory\
 
 ## Decisions status
 
-- D1 SQLite + FTS5: approved by the commander (2026-12-18).
-- D2 server-rendered dashboard, D3 keyword search first: approved.
-- D8 Auto/Manual: approved, default Auto.
-- D9 absorption: the vault is the interim record; S8 imports it with identity, path and
-  links (skipping `08-sessions/`, `21-AGENTS.md`, `README.md`, `.obsidian/`, `.trash/`
-  and placing global rules/facts in shared scope), repoints OpenCode rules and web-agent
-  PC-agent bootstrap pointers, proves parity (including auto-recall), then retires
-  `obsidian-bridge` and sets the vault read-only.
-- D10 push: the loop is pushed, not hunted (playbook + OpenCode V2 plugin delivering hot
-  context plus bounded per-turn keyword auto-recall, pausable globally or per project,
-  following the behavior `obsidian-bridge` proved, through its own plugin).
+- D1-D11: all commander-approved (D1 SQLite 2026-12-18; D2-D3 and D8 approved 2026-12-15;
+  D4-D7 and D9-D11 confirmed 2026-12-19 with Superpowers review fixes).
+- D8 Auto/Manual: approved, default Auto. Manual holds all agent saves and learned items
+  (including pinned saves) in the Inbox, except handoffs, which always go live immediately
+  (versioned).
+- D9 absorption: the vault is the interim record; S8 imports it idempotently with
+  identity, path and links (skipping `08-sessions/`, `01-law/21-AGENTS.md`, `README.md`,
+  `.obsidian/`, `.trash/`, placing global rules/facts in shared scope and pinning a short
+  `06-operator.md` digest), repoints OpenCode rules and web-agent PC-agent bootstrap
+  pointers, proves parity (including auto-recall and project-less warm start), disables
+  (without deleting) `obsidian-bridge` while keeping the vault writable through the 7-day
+  real-use check, then removes `obsidian-bridge` and sets the vault read-only only after
+  the real-use check passes.
+- D10 push: the loop is pushed, not hunted (playbook with pinning and ID citation +
+  OpenCode V2 plugin delivering hot context plus bounded per-turn keyword auto-recall,
+  pausable globally or per project, logged, following the behavior `obsidian-bridge`
+  proved, through its own plugin).
 - D11 optional scope: O1-O14 and additive record abilities are inside the product but
   outside v1.0; never on by default, never breaking an invariant.
 - Settled: port 6699 on 127.0.0.1; command `yuzmemory`; the build stops at the end of
@@ -166,12 +206,11 @@ C:\Apps\yuzmemory\
    `AGENTS.md` "Latest change" line, never commit generated output); (b) the app's
    target folder tree and file ownership, shown before any code; (c) whether completed
    checkpoint maps and todo lists are removed after the build and which lasting facts move to
-   durable docs. The commander's open decisions are closed (D1 approved, real-use pass
-   numbers fixed in `00-goal.md`); remaining open items live in vault
-   `02-state/02-open-questions-yuzmemory.md`.
-1. A different agent re-checks that every goal line has a phase and a proof, using the
-   goal-coverage table in `01-skeleton.md` (the first review found gaps; fixes applied
-   2026-12-18).
+   durable docs. The commander's open decisions are closed (D1-D11 confirmed, real-use pass
+   numbers fixed in `00-goal.md`, all 5 Superpowers builder-review decisions applied);
+   remaining open items live in vault `02-state/02-open-questions-yuzmemory.md`.
+1. Optional re-check by Claude (or straight to lock): confirm the 5 Superpowers review
+   blockers are cleanly resolved in `00-goal.md`, `01-skeleton.md`, and the manual.
 2. The commander reviews the eight phases and locks the goal and skeleton.
 3. On his word, expand the whole plan: every phase into checkpoints, then every checkpoint into
    todos. No code until the plan is finished.
@@ -194,8 +233,8 @@ C:\Apps\yuzmemory\
 
 - Vault `01-law\06-operator.md` - who he is and how to work with him.
 - Vault `01-law\12`-`20` - the engineering law, triggered from `AGENTS.md`.
-- `plan\00-goal.md` - the refined goal (updated 2026-12-18, under review).
-- `plan\01-skeleton.md` - eight phases S1-S8 with handoffs, coverage, and add-ons O1-O14 (updated 2026-12-18, under review).
+- `plan\00-goal.md` - the refined goal (updated 2026-12-19, under review).
+- `plan\01-skeleton.md` - eight phases S1-S8 with handoffs, coverage, and add-ons O1-O14 (updated 2026-12-19, under review).
 - `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent: manual and build rules.
 - Git tag `plan-archive-2026-12-18` - the old plan and the review bundle behind the choices (reference only).
 

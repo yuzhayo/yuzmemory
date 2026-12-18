@@ -125,8 +125,17 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
 
 ## Safety rules (all mandatory)
 
-1. Write only inside `C:\Apps\yuzmemory`, plus the vault updates below. No admin rights,
-   no system settings.
+1. Write only inside `C:\Apps\yuzmemory`, plus the vault updates below, plus the
+   commander-approved allowlist for specific phase tasks (every external target MUST be
+   backed up first; no admin rights, no system-wide settings):
+   - **S1:** per-user login auto-start registration (Windows Task Scheduler / user
+     startup, no admin).
+   - **S4:** OpenCode V2 plugin registration/slot under `C:\Users\YUZHA\.config\opencode\`
+     (executed by local OpenCode agent).
+   - **S8:** OpenCode global rules (`C:\Users\YUZHA\.config\opencode\AGENTS.md` and vault
+     mirror `01-law\21-AGENTS.md`), web-agent PC-agent `AGENT_RULES.md` and `memory.md`,
+     temporary bridge registration/folder (`C:\Apps\obsidian\opencode-bridge`), and
+     setting `C:\Apps\obsidian\vault` read-only only after the 7-day real-use check passes.
 2. Bind only to `127.0.0.1`, port 6699. No remote model or provider unless a task says so
    and config enables it.
 3. Download only from `pypi.org`, `files.pythonhosted.org`, and the one-time pinned htmx
@@ -134,9 +143,10 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
    at least 14 days old. Add a host only by recording a decision in the vault.
 4. Tests use throwaway database files under `.agents-temp\<run-id>\`. Clean up only what
    your run created.
-5. The real database `data\main.db` is touched only by `setup`, `backup` and `restore`
-   scripts, and at checkpoint ends. Restore over main needs `-ToMain -Force` and a fresh backup
-   first.
+5. Direct file-level operations on `data\main.db` are done only by `setup`, `backup` and
+   `restore` scripts, and at checkpoint ends (dogfooding saves in Vault duties go through
+   the running service API/MCP/CLI). Restore over main needs `-ToMain -Force` and a fresh
+   backup first.
 6. Never print, log or commit tokens, passwords or keys. Tokens live only in
    `data\tokens\` (git-ignored).
 7. Never touch the commander's real browser profile.
@@ -147,9 +157,11 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
 - Start: read vault `02-state/05-now.md` (the latest-work board). During: decisions to `02-state/01-decisions.md`, questions to
   the matching topic file listed in `02-state/02-open-questions.md`.
 - End of session: update only the yuzmemory row on the `02-state/05-now.md` board (read it right before writing; keep the other rows) and rewrite this project's `HANDOFF.md`; add 3-5 lines to `08-sessions\YYYY-MM-DD-<agent>.md`.
-- Once S2 passes, also save decisions and handoffs with `yuzmemory` (eat our own
-  cooking). The vault stays the interim record and backup until the S8 absorption gate
-  passes; then it goes read-only and retires.
+- Once S2 passes, also save decisions and handoffs with `yuzmemory` through the running
+  service (eat our own cooking). The vault stays writable as the interim record and
+  backup (with `obsidian-bridge` disabled, not deleted) through the S8 7-day real-use
+  check; only after both the absorption gate and the real-use check pass is
+  `obsidian-bridge` removed and the vault set read-only to retire.
 
 ## PowerShell 5.1 rules for scripts
 
