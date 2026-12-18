@@ -1,6 +1,6 @@
 # AGENTS.md - YuzMemory
 
-Plan v3 (lean). Build has NOT started. The old P0-P13 plan is archived in `docs\legacy-plan\` - reference only, never execute it. Old items that no longer apply: PostgreSQL, React/Vite, phases P0-P13, hash-bound gates, `.docs\`.
+Plan v3 (lean). Build has NOT started. The old P0-P13 plan and the 2026-12-16 review bundle were removed from the working tree on 2026-12-18; they are archived in git tag `plan-archive-2026-12-18` - reference only, never execute it. Old items that no longer apply: PostgreSQL, React/Vite, phases P0-P13, hash-bound gates, `.docs\`.
 
 ## What this is
 
@@ -16,7 +16,7 @@ A shared brain for the commander's AI agents, on this PC. Agents save and recall
 
 For plan or build work, run as the `yuzmemory` agent. Its prompt is the manual; the read order above still applies.
 
-Do not load other step files. Do not read `docs\legacy-plan\`.
+Do not load other step files. Do not read the archived plan or review bundle (git tag `plan-archive-2026-12-18`) unless the commander asks.
 
 ## Local restrictions (this layer only)
 
@@ -34,4 +34,4 @@ This project's handoff is `HANDOFF.md` in this root: read it first, rewrite it a
 
 The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` for vault-level work, `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
 
-Latest change: 2026-12-18 - plan reopened under commander review; resolved 5 plan contradictions, added 4 v1.0 proofs/usability features (client wiring, Test recall, pause toggle, S8 exclusions) plus optional O13-O14 across `plan\00-goal.md`, `plan\01-skeleton.md`, and `.opencode\agents\yuzmemory.md`. Later the same day the old S2 was split and the phases renumbered S1-S8 (S2 Remember, S3 Start warm, S4 Push; old S3-S6 are now S5-S8).
+Latest change: 2026-12-18 - plan reopened under commander review; resolved 5 plan contradictions, added 4 v1.0 proofs/usability features (client wiring, Test recall, pause toggle, S8 exclusions) plus optional O13-O14 across `plan\00-goal.md`, `plan\01-skeleton.md`, and `.opencode\agents\yuzmemory.md`. Later the same day the old S2 was split and the phases renumbered S1-S8 (S2 Remember, S3 Start warm, S4 Push; old S3-S6 are now S5-S8). The goal gained a real-use check (last gate of S8), and `docs\` (old plan, review bundle) was removed; it lives in git tag `plan-archive-2026-12-18`.

@@ -19,7 +19,7 @@ and retires.
 ## Where we are
 
 Status and the next action live in `C:\Apps\yuzmemory\HANDOFF.md`. Read it first. This
-file is not a status page. `docs\legacy-plan\` is archived: never read or execute it.
+file is not a status page. The old plan and review bundle are archived in git tag `plan-archive-2026-12-18`: never read or execute them.
 
 ## The plan, file by file
 

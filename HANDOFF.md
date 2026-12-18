@@ -53,6 +53,13 @@ work with him: vault `01-law\06-operator.md`.
      Rule 2). Ability 8, D10 and S4 now say yuzmemory follows the behavior `obsidian-bridge`
      proved, through its own plugin, not its code. S8 points to the goal's definition of
      done as the final scenario.
+  5. **Real-use check added:** the goal now has a short check, run on about one week of
+     real work after the build, as the last gate of S8 (warm start, saves on its own, reuse
+     across agents, quiet recall, self-maintaining). Agents run it; the commander may re-run
+     it.
+  6. **Cleanup:** `docs\` (the old P0-P13 plan and the review bundle, 545 files) was
+     removed from the working tree. It is kept in git tag `plan-archive-2026-12-18`;
+     nothing was pushed.
 
 ## What changed 2026-12-16
 
@@ -99,7 +106,7 @@ at once is normal load, with one service process owning writes.
   source code, no `src`, `scripts`, `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
-- `docs\legacy-plan\` is present; do not read or execute it in build sessions.
+- The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
 
 ## Current file tree
 
@@ -107,8 +114,6 @@ at once is normal load, with one service process owning writes.
 C:\Apps\yuzmemory\
   AGENTS.md  HANDOFF.md  .git\  assets\  .agents-temp\  desktop.ini
   .opencode\agents\yuzmemory.md   the yuzmemory agent: manual, expansion brief, build rules
-  docs\legacy-plan\          old plan, still to be removed after approval
-  docs\consolidated-options\ the 2026-12-16 review bundle (research only)
   plan\
     00-goal.md               UNDER REVIEW (unlocked while commander adjusts)
     01-skeleton.md           UNDER REVIEW: eight phases S1-S8 (unlocked while commander adjusts)
@@ -147,7 +152,7 @@ C:\Apps\yuzmemory\
 
 ## Practical notes
 
-- Everything under `plan\`, `docs\`, `.opencode\agents\` and this handoff is tracked.
+- Everything under `plan\`, `.opencode\agents\` and this handoff is tracked.
   `.gitignore` keeps `.agents-temp\`, `desktop.ini`, runtime `data\` and `logs\`, and
   database files out of git.
 - Project rules, the read order for the plan and the PowerShell/ASCII constraints are
@@ -160,7 +165,7 @@ C:\Apps\yuzmemory\
 - `plan\00-goal.md` - the refined goal (updated 2026-12-18, under review).
 - `plan\01-skeleton.md` - eight phases S1-S8 with handoffs, coverage, and add-ons O1-O14 (updated 2026-12-18, under review).
 - `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent: manual and build rules.
-- `docs\consolidated-options\consolidated-options.md` - the review behind the choices.
+- Git tag `plan-archive-2026-12-18` - the old plan and the review bundle behind the choices (reference only).
 
 ## How to continue without asking the operator
 
