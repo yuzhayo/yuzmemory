@@ -32,6 +32,6 @@ This layer narrows the global rules; it does not restate them. The `yuzmemory` a
 
 This project's handoff is `HANDOFF.md` in this root: read it first, rewrite it at the end of a session.
 
-The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` for vault-level work, `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
+The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` (the latest-work board; update only your own row), `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
 
 Latest change: 2026-12-18 - plan reopened under commander review; resolved 5 plan contradictions, added 4 v1.0 proofs/usability features (client wiring, Test recall, pause toggle, S8 exclusions) plus optional O13-O14 across `plan\00-goal.md`, `plan\01-skeleton.md`, and `.opencode\agents\yuzmemory.md`. Later the same day the old S2 was split and the phases renumbered S1-S8 (S2 Remember, S3 Start warm, S4 Push; old S3-S6 are now S5-S8). The goal gained a real-use check (last gate of S8), and `docs\` (old plan, review bundle) was removed; it lives in git tag `plan-archive-2026-12-18`.

@@ -5,7 +5,8 @@ chunk of work rewrites it, so the next session - different chat, different agent
 different day - knows what to do without the commander explaining.
 
 The vault at `C:\Apps\obsidian\vault` holds memory and engineering law. Its `02-state\05-now.md`
-is the VAULT's handoff, not this project's. Read this file for what yuzmemory is doing;
+is the latest-work board across all projects (this project owns one row there), not this
+project's handoff. Read this file for what yuzmemory is doing;
 read the vault for how to work and who the commander is.
 
 _Last updated: 2026-12-18 by Claude Web_
@@ -24,6 +25,9 @@ work with him: vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-18
 
+- D1 stays SQLite; S1 now requires one data-access layer (the only code that touches the
+  database) with a boundary check, so the later PostgreSQL swap (O11) stays contained.
+  Open-questions wording cleaned to the eight-phase numbering.
 - Reopened `plan\00-goal.md` and `plan\01-skeleton.md` (unlocked while the commander is
   still adjusting the plan before locking for step expansion) and applied three batches of
   commander-approved refinements that preserve all 11 invariants and five screens:
@@ -139,6 +143,14 @@ C:\Apps\yuzmemory\
 
 ## Next
 
+0. Plan gaps to close before expansion (technical, no commander decision needed; the
+   designer drafts them and the commander approves): (a) the version rule (one version
+   source, X.Y.Z counter, bump -> verify -> commit -> push, update the project's
+   `AGENTS.md` "Latest change" line, never commit generated output); (b) the app's
+   target folder tree and file ownership, shown before any code; (c) whether completed
+   step maps and todo lists are removed after the build and which lasting facts move to
+   durable docs. Open decisions for the commander (D1 closing, real-use pass numbers)
+   live in vault `02-state/02-open-questions-yuzmemory.md`.
 1. The commander reviews the eight phases for maturity. The goal-coverage table in
    `01-skeleton.md` is the check: every goal line must have a phase and a proof.
 2. On his word, expand the whole plan: every phase into steps, then every step into

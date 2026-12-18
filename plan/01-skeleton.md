@@ -48,15 +48,21 @@ can stand on.
 ### S1 - Foundation
 
 Purpose: one local REST service on `127.0.0.1:6699` that can be trusted with data: start,
-stop, restart, health, migrations, backup and restore, and a test harness.
+stop, restart, health, migrations, backup and restore, and a test harness. All database
+access lives in one data-access layer (one folder, one owner); nothing else in the app
+opens the database or writes SQL, and any SQLite-only feature (for example full-text
+search) stays behind that layer's interface. This keeps the later PostgreSQL swap (O11)
+one contained change.
 
 Exit state: the service answers on loopback with an empty database, survives a restart,
-and recovers from a backup.
+and recovers from a backup; the data-access layer is the only code that touches the
+database.
 
 Exit proof: start with the network off and see health; stop and start, data still there;
-back up, restore into a scratch copy, counts match; the test harness is green.
+back up, restore into a scratch copy, counts match; the test harness is green; a
+boundary check finds no database access or SQL outside the data-access layer.
 
-Hands to S2: a running store and a harness. No memory semantics yet.
+Hands to S2: a running store, a data-access layer and a harness. No memory semantics yet.
 
 Not in this phase: memory, agents, dashboard, skills.
 
@@ -253,8 +259,9 @@ Not in this phase: nothing after it.
 
 ## Handoffs (the contract every step and todo inherits)
 
-- S1 -> S2: a running store, migrations, health, backup and restore, and a green test
-  harness. S2 adds memory, not infrastructure.
+- S1 -> S2: a running store, a single data-access layer (the only code that touches the
+  database), migrations, health, backup and restore, and a green test harness. S2 adds
+  memory, not infrastructure.
 - S2 -> S3: agents, isolated project scopes plus one built-in shared scope, records with
   source, time, history, note identity and commander locks, search, MCP and CLI, secret
   guard, untrusted tool output. S3 adds a warm start, not storage.
@@ -305,6 +312,7 @@ Every line of `00-goal.md` must land in a phase and a proof.
 | Invariant 7 - recalled text is data (tools + plugin auto-recall) | S2, S3, S4 | Tool output and auto-recall plugin blocks mark text as untrusted |
 | Invariant 8 - search never crashes; no model | S2 | Odd input; keyword only |
 | Invariant 9 - works offline after setup | S1, S8 | Network-off start; fresh clone one command |
+| D1 - SQLite behind one data-access layer | S1 | Boundary check finds no database access or SQL outside the layer |
 | Invariant 10 - note identity, path and links | S2, S8 | Stored from S2; preserved by the import |
 | Invariant 11 - vault interim, then retired after OpenCode + web-agent repointing | S8 | Read-only only after parity and after both OpenCode global rules and web-agent bootstrap pointers are repointed |
 | DoD - Manual scenario | S6, S8 | Full scenario passes on Manual |

@@ -230,7 +230,7 @@ is approved, default Auto. D9-D11 were added on 2026-12-16 and refined on 2026-1
 
 | ID | Decision | Why | Revisit when |
 |---|---|---|---|
-| D1 | SQLite (one file, FTS5 search) instead of PostgreSQL + pgvector | One process writes, personal scale, no Docker or WSL or big downloads, backup is a file copy. Hermes recall is also keyword full-text search | Several writer processes or very large data (O11) |
+| D1 | SQLite (one file, FTS5 search) instead of PostgreSQL + pgvector. All database code sits behind one data-access layer, so a later swap (O11) is one contained change | One process writes, personal scale, no Docker or WSL or big downloads, backup is a file copy. Hermes recall is also keyword full-text search. Many agents on many projects are clients of that one writer | Several writer processes or very large data (O11) |
 | D2 | Dashboard is server-rendered (FastAPI + Jinja + htmx) instead of a React/Vite app | One process, no Node build, fewer moving parts | UI needs rich interactivity |
 | D3 | Keyword search first; meaning-based (embedding) search is an add-on | Removes the model-download risk from the critical path | Real data shows keyword search misses things (O2) |
 | D4 | Agents extract; the server only stores, checks, and applies or queues the item per the switch | No extraction model needed; the agents are already LLMs | Agents cannot do it reliably |

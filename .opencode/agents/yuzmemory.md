@@ -144,9 +144,9 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
 
 ## Vault duties
 
-- Start: read vault `02-state/05-now.md`. During: decisions to `02-state/01-decisions.md`, questions to
-  `02-state/02-open-questions.md`.
-- End of session: rewrite `02-state/05-now.md`; add 3-5 lines to `08-sessions\YYYY-MM-DD-<agent>.md`.
+- Start: read vault `02-state/05-now.md` (the latest-work board). During: decisions to `02-state/01-decisions.md`, questions to
+  the matching topic file listed in `02-state/02-open-questions.md`.
+- End of session: update only the yuzmemory row on the `02-state/05-now.md` board (read it right before writing; keep the other rows) and rewrite this project's `HANDOFF.md`; add 3-5 lines to `08-sessions\YYYY-MM-DD-<agent>.md`.
 - Once S2 passes, also save decisions and handoffs with `yuzmemory` (eat our own
   cooking). The vault stays the interim record and backup until the S8 absorption gate
   passes; then it goes read-only and retires.
