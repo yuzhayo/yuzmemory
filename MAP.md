@@ -17,6 +17,15 @@ C:\Apps\yuzmemory\
   plan\
     00-goal.md                    LOCKED (read-only): goal, abilities 1-10, invariants 1-11, D1-D11
     01-skeleton.md                LOCKED (read-only): phases S1-S8, handoffs, proofs, coverage, O1-O14
+    checkpoints\
+      S1-foundation.md            Phase S1 checkpoint map (S1.1-S1.5)
+      S2-remember.md              Phase S2 checkpoint map (S2.1-S2.6)
+      S3-start-warm.md            Phase S3 checkpoint map (S3.1-S3.5)
+      S4-push.md                  Phase S4 checkpoint map (S4.1-S4.5)
+      S5-review.md                Phase S5 checkpoint map (S5.1-S5.6)
+      S6-learn.md                 Phase S6 checkpoint map (S6.1-S6.6)
+      S7-tidy.md                  Phase S7 checkpoint map (S7.1-S7.5)
+      S8-absorb-and-ship.md       Phase S8 checkpoint map (S8.1-S8.6)
   .agents-temp\                   [git-ignored] Scratch test DBs and post-build archived checkpoints
 ```
 

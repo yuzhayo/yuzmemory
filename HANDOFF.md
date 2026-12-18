@@ -25,6 +25,76 @@ work with him: vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S8 checkpoint map expanded (`plan\checkpoints\S8-absorb-and-ship.md`) — ALL 8
+  PHASE CHECKPOINT MAPS COMPLETE (`S1`–`S8`, 43 checkpoints total):** Broke locked Phase
+  S8 (Absorb and ship) into 6 checkpoints (`S8.1`–`S8.6`) covering idempotent filtered
+  vault import + shared-scope routing + pinned `06-operator.md` digest + secret-skip
+  reporting, sample parity & full import + project-less warm start, backed-up OpenCode +
+  web-agent repointing with `obsidian-bridge` disabled (not deleted) and vault kept
+  writable, root `README.md` + one-command clean-clone v1.0 Definition-of-Done final
+  scenario (Auto + Manual), 7-day real-use check harness & evaluation gate, and
+  post-trial retirement (`obsidian-bridge` removal + vault read-only), `v1.0.0` release
+  tag, and `.agents-temp\plan-archive-v1.0.0\` plan archive. No todo lists or code
+  written yet.
+- **Phase S7 checkpoint map expanded (`plan\checkpoints\S7-tidy.md`):** Broke locked
+  Phase S7 (Tidy) into 5 checkpoints (`S7.1`–`S7.5`) covering
+  `0007_tidy_runs_and_merges.sql`, lock-safe within-scope duplicate/stale/cap-pressure
+  detectors, history-preserving merge/archive/unpin operations with full undo (including
+  merge undo), Auto/Manual tidy runner integrated with S6's Inbox (Auto applies with
+  undo; Manual queues deduplicated proposals), REST/CLI/MCP/Inbox UI tidy doors, and
+  full S7 exit proof (`demo-s7.ps1`). No todo lists or code written yet (expanding one
+  by one per commander instruction).
+- **Phase S6 checkpoint map expanded (`plan\checkpoints\S6-learn.md`):** Broke locked
+  Phase S6 (Learn) into 6 checkpoints (`S6.1`–`S6.6`) covering
+  `0006_skills_and_inbox.sql`, versioned skills + worked/failed outcomes + commander
+  locks + duplicate flags + secret guard, Auto/Manual switch (clean-boot default Auto;
+  Manual holds all agent saves/learned items including plain/pinned saves while handoffs
+  always go live immediately), bounded lightweight skill index in hot context, REST/MCP/
+  CLI learning doors, Inbox + Skills + Health Auto/Manual UI screens (strict `web\` ->
+  `api\` boundary), three-way canonical playbook (including pinning and ID citation), and
+  full S6 exit proof including live OpenCode + scripted web-agent CLI wiring
+  (`demo-s6.ps1`). No todo lists or code written yet (expanding one by one per commander
+  instruction).
+- **Phase S5 checkpoint map expanded (`plan\checkpoints\S5-review.md`):** Broke locked
+  Phase S5 (Review) into 6 checkpoints (`S5.1`–`S5.6`) covering
+  `0005_timeline_and_undo.sql`, chronological activity timeline, undoable edit/archive/
+  unpin corrections, confirmed permanent owner hard-delete, server-rendered Jinja2 +
+  vendored offline htmx dashboard (`web\` strict HTTP client of `api\`, styled via
+  `frontend-design`), Memory screen (browse/search/scope filter, history, secret-guarded
+  edits, lock/unlock, "Test recall" via S4 `dry_run`), Agents & Projects screen (token
+  shown once, scopes/shared-write, per-project auto-recall toggle, revoke), Health &
+  Backup screen (counts, fullness, last backup, "Backup now", global auto-recall pause),
+  and full S5 exit proof (`demo-s5.ps1`). No todo lists or code written yet (expanding
+  one by one per commander instruction).
+- **Phase S4 checkpoint map expanded (`plan\checkpoints\S4-push.md`):** Broke locked
+  Phase S4 (Push) into 5 checkpoints (`S4.1`–`S4.5`) covering
+  `0004_recall_settings_and_logs.sql`, global/per-project pause state and structured
+  recall logs, server-side per-turn keyword auto-recall (`recall\auto_recall.py`
+  adopting `opencode-bridge` proven defaults with bilingual English/Indonesian small-talk
+  filter, messy-input sanitizer, unbreakable untrusted framing, and `dry_run` preview
+  support for S5), REST/CLI recall & pause controls, thin OpenCode V2 plugin (`plugin\`)
+  with one-line `"memory offline"` fail-open notice and backed-up allowlisted installer,
+  and full S4 exit proof (`demo-s4.ps1`). No todo lists or code written yet (expanding
+  one by one per commander instruction).
+- **Phase S3 checkpoint map expanded (`plan\checkpoints\S3-start-warm.md`):** Broke locked
+  Phase S3 (Start warm) into 5 checkpoints (`S3.1`–`S3.5`) covering
+  `0003_handoffs_and_pins.sql`, versioned secret-guarded default/task handoffs,
+  auto-built cross-project latest-work list, capped hot-context assembler with fullness
+  meter and long-handoff trimming, project-less warm start, pin/unpin lifecycle, REST
+  API parallel write safety, MCP + `yuzmemory` CLI warm-start doors, and full S3 exit
+  proof (`demo-s3.ps1`). No todo lists or code written yet (expanding one by one per
+  commander instruction).
+- **Phase S2 checkpoint map expanded (`plan\checkpoints\S2-remember.md`):** Broke locked
+  Phase S2 (Remember) into 6 checkpoints (`S2.1`–`S2.6`) covering `0002_memory_core.sql`,
+  identities/scopes/canonical project resolution, secret guard + log redaction +
+  unbreakable untrusted wrapper, versioned note-shaped records + commander locks + FTS5
+  search, REST API, `yuzmemory` CLI + MCP stdio doors, and full S2 exit proof (`demo-s2.ps1`).
+  No todo lists or code written yet (expanding one by one per commander instruction).
+- **Phase S1 checkpoint map expanded (`plan\checkpoints\S1-foundation.md`):** Broke locked
+  Phase S1 (Foundation) into 5 checkpoints (`S1.1`–`S1.5`) with explicit takes-from/hands-to
+  contracts, S1 file ownership matching `MAP.md`, Top 5 S1 Review Focus failure modes,
+  cross-checkpoint interfaces, and full coverage of all 8 locked S1 exit-proof clauses.
+  No todo lists or code written yet (expanding one by one per commander instruction).
 - **Goal & skeleton locked (`LOCKED`, read-only `+R`) and all 3 technical plan gaps
   closed (commander-approved):**
   - **Version rule (Citadel concept):** Single checked-in `VERSION` file at repo root
@@ -177,8 +247,11 @@ at once is normal load, with one service process owning writes.
 
 ## In flight
 
-- The plan has phases. Checkpoints and todos are NOT written yet. Build has NOT started: no
-  source code, no `src`, `scripts`, `data` or `docs\journal.md`.
+- Plan expansion milestone 1 complete: **all 8 phase checkpoint maps (`S1`–`S8`, 43
+  checkpoints total)** are written under `plan\checkpoints\`, committed, and pushed.
+  Checkpoint todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`) are NOT written yet.
+  Build has NOT started: no source code, no `src`, `scripts`, `data` or
+  `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -192,6 +265,15 @@ C:\Apps\yuzmemory\
   plan\
     00-goal.md               LOCKED (read-only +R)
     01-skeleton.md           LOCKED (read-only +R): eight phases S1-S8
+    checkpoints\
+      S1-foundation.md       Phase S1 checkpoint map (S1.1-S1.5)
+      S2-remember.md         Phase S2 checkpoint map (S2.1-S2.6)
+      S3-start-warm.md       Phase S3 checkpoint map (S3.1-S3.5)
+      S4-push.md             Phase S4 checkpoint map (S4.1-S4.5)
+      S5-review.md           Phase S5 checkpoint map (S5.1-S5.6)
+      S6-learn.md            Phase S6 checkpoint map (S6.1-S6.6)
+      S7-tidy.md             Phase S7 checkpoint map (S7.1-S7.5)
+      S8-absorb-and-ship.md  Phase S8 checkpoint map (S8.1-S8.6)
 ```
 
 ## Decisions status
@@ -225,10 +307,10 @@ and pre-expansion technical gaps (`MAP.md`, Citadel-concept `VERSION` rule, post
 `.agents-temp` archive rule) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md`
 are **LOCKED (read-only `+R`)**.
 
-1. On the commander's word ("expand"), expand the whole plan as the `yuzmemory` agent:
-   every phase S1-S8 into checkpoint maps (`plan\checkpoints\Sx-<phase>.md`), then every
-   checkpoint into todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`). No code until
-   expansion is finished.
+1. Optional cross-phase handoff/interface audit across `S1-foundation.md` through
+   `S8-absorb-and-ship.md`, then expand each of the 43 checkpoints into its single-action
+   todo list (`plan\checkpoints\Sx.y-<checkpoint>.md`, starting with `S1.1`). No code
+   until full expansion is finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.
