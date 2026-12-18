@@ -41,23 +41,25 @@ C:\Apps\yuzmemory\
   pyproject.toml          Python package metadata reading VERSION dynamically (S1)
   plan\                   Locked 00-goal.md, 01-skeleton.md, and checkpoints\ (during build)
   src\yuzmemory\
-    store\                THE ONLY data-access layer: SQLite, FTS5, numbered migrations, live backup (S1)
-    security\             Agent tokens, project/shared scopes, canonical project resolution, commander locks, secret guard, unbreakable untrusted wrapper (S2-S6)
-    records\              Facts, decisions, events, note-shaped metadata, version history, undo, confirmed owner hard-delete (S2, S5)
-    handoffs\             Default project handoff, name-only optional task handoffs, auto-built cross-project latest-work list (S3)
-    recall\               Hot-tier cap/meter, keyword auto-recall ranking, small-talk filter, structured recall log, Test recall preview (S3-S5)
-    skills\               Skill versions, worked/failed outcomes, bounded hot skill index, Auto/Manual Inbox queue (S6)
-    tidy\                 Duplicate detection, lock-safe merge/archive with undo, stale hot-item unpinning with undo (S7)
-    importer\             Idempotent filtered Obsidian vault importer and parity checker (S8)
+    store\                THE ONLY data-access layer: SQLite, FTS5, numbered migrations, live backup, purge registry, and all repos incl. S8 import/eval (S1-S8)
+    security\             Agent & commander tokens, project/shared scopes, canonical project resolution, commander-lock guard policy, secret guard, unbreakable untrusted wrapper (S2-S6)
+    records\              Facts, decisions, events, note-shaped metadata, version history, shared timeline emitter, undo, confirmed owner hard-delete (S2, S5)
+    handoffs\             Default project handoff, optional named task handoffs (with close/expire), principal-scoped cross-project latest-work list (S3)
+    recall\               Hot-tier cap/meter (all auto-built sections bounded incl. hot skill index), keyword auto-recall ranking, small-talk filter, structured recall/context log, Test recall preview (S3-S6)
+    skills\               Skill versions, worked/failed outcomes, duplicate candidate helpers, citations, three-way canonical playbook (S6)
+    inbox\                Auto/Manual mode router (gates agent saves/edits/archives/pins/unpins/skills; keeps handoffs, skill outcomes, commander & importer live), Inbox proposals & timeline (S6-S7)
+    tidy\                 Within-scope duplicate detection, lock-safe merge/archive with undo, stale hot-item unpinning with undo, merged-ID survivor resolution (S7)
+    importer\             Idempotent filtered Obsidian vault importer (system actor `importer`) and sample parity checker (S8)
+    eval\                 7-day real-use check evaluator querying context/recall/citation/timeline logs via `store\eval_repo.py` (S8)
     api\                  Local REST JSON service on 127.0.0.1:6699 - the single write owner (S1-S8)
-    web\                  Server-rendered dashboard (Jinja + htmx, five screens), calling api\ only (S5-S6)
+    web\                  Server-rendered dashboard (Jinja + htmx, five screens), calling api\ over HTTP only (S5-S6)
     mcp\                  MCP stdio server for OpenCode - HTTP client of api\, never imports store\ (S2-S6)
     cli\                  The yuzmemory command for web agents & commander - HTTP client of api\, never imports store\ (S2-S8)
   plugin\                 OpenCode V2 plugin source (installed into allowlisted OpenCode slot in S4)
   scripts\                PowerShell 5.1 scripts: setup, start/stop, login auto-start, backup/restore, version, test, demo-s1..s8
   tests\                  Automated unit, boundary, crash/live-backup, and exit-proof tests (throwaway DBs only)
   docs\                   Runtime build journal (journal.md) and blocker record (BLOCKED.md) during build
-  data\                   [git-ignored] Runtime main.db, backups, tokens\
+  data\                   [git-ignored] Runtime main.db, backups\ (incl. durable backups\external\ for rollback), tokens\
   logs\                   [git-ignored] Redacted service and structured auto-recall logs
   .agents-temp\           [git-ignored] Scratch test DBs and post-build archived plan files
 ```
@@ -65,14 +67,25 @@ C:\Apps\yuzmemory\
 ## Ownership boundaries (enforced by tests)
 
 1. **Single database owner (`store\`):** Only `src\yuzmemory\store\` opens SQLite or writes
-   SQL. S1's boundary test enforces this so a future PostgreSQL swap (O11) stays one
-   contained change.
+   SQL (including S8 `import_repo.py` and `eval_repo.py`). S1's boundary test enforces this
+   so a future PostgreSQL swap (O11) stays one contained change.
 2. **Strict API clients (`web\`, `mcp\`, `cli\`, `plugin\`):** Every client talks only to
    the local REST JSON service on `127.0.0.1:6699` (`api\`). None may import `store\` or
    touch `data\main.db` directly.
-3. **Single recall engine (`recall\`):** `recall\` owns hot-tier assembly, cap enforcement,
+3. **Single recall engine (`recall\`):** `recall\` owns hot-tier assembly (including the
+   bounded lightweight skill index), cap enforcement across all auto-built sections,
    keyword ranking, small-talk filtering, and recall logging so OpenCode auto-recall,
-   Memory "Test recall", CLI, and future O14 produce identical results.
-4. **Post-build plan cleanup:** After `v1.0.0` ships, `plan\checkpoints\` moves out of
-   tracked `plan\` into `.agents-temp\plan-archive-v1.0.0\` (retained on disk until the
-   commander says to delete it; permanent copy preserved in git tag `v1.0.0`).
+   Memory "Test recall" (via HTTP `dry_run=True`), CLI, and future O14 produce identical
+   results.
+4. **Shared guards & mode router (`security\`, `inbox\`):** `security\` owns commander-lock
+   guards (`assert_not_locked`) called by `records\`, `skills\`, and `tidy\`; `inbox\` owns
+   Auto/Manual gating for all agent writes (holding saves, learned items, edits, archives,
+   pins, unpins, and skill proposals in Manual while keeping handoffs, skill outcomes,
+   commander actions, and `importer` live).
+5. **Durable external backups (`data\backups\external\`):** Backups of allowlisted
+   out-of-repo files (S1/S2/S4/S6/S8) live in git-ignored `data\backups\external\`, never
+   in scratch `.agents-temp\`, so rollback survives the entire 7-day trial.
+6. **Post-build plan cleanup:** After `v1.0.0` is tagged and pushed (verified to contain
+   `plan\checkpoints\`), `plan\checkpoints\` moves out of tracked `plan\` into
+   `.agents-temp\plan-archive-v1.0.0\` (retained on disk until the commander says to delete
+   it; permanent copy preserved in git tag `v1.0.0`).

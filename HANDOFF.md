@@ -25,8 +25,35 @@ work with him: vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Checkpoint-map review fixes applied (Claude Superpowers review + 2 commander
+  decisions):** Applied all 11 map fixes and cross-phase failure-mode fixes across
+  `plan\checkpoints\S1-foundation.md` through `S8-absorb-and-ship.md` (corrected total:
+  **44 checkpoints**), `MAP.md`, `.opencode\agents\yuzmemory.md`, and `AGENTS.md`:
+  1. **Commander Decision 1 (Manual mode):** Manual holds all agent writes — saves,
+     learned items, edits, archives, pins, unpins, and skill v1/v2 proposals — while
+     keeping **handoffs** and **skill outcomes** (worked/failed) live immediately
+     (`commander` and system `importer` are never queued).
+  2. **Commander Decision 2 (OpenCode MCP + playbook allowlist):** Safety rule 1 now
+     allowlists backed-up non-admin OpenCode MCP (`opencode.json`) and playbook
+     (`AGENTS.md`) registration in S2/S4/S6, with all external backups stored in durable
+     git-ignored `data\backups\external\` (never scratch `.agents-temp\`).
+  3. **7-day real-use measurability & cross-phase hardening:** Added `agent_id`,
+     `session_id`, `channel`, and redacted `prompt_excerpt` across `context_loads`
+     (S3), `recall_logs` + search logging (S4), `session_id` on saves (S2), and
+     `citations` (`memory_cite`/`yuzmemory cite`, S6); added pluggable `PurgeRegistry`
+     for hard-delete (S5.1 seeded, S6.1 & S7.2 registered) plus merged-ID survivor
+     resolution; made `0002` & `0006` forward-compatible (`stable_id` unique,
+     `agents.revoked_at`, non-agent actors, open-ended `proposal.kind`); added explicit
+     project add/alias (S2.4/S2.5/S5.4), task-handoff `close` + MCP `handoff_list`
+     (S3.1/S3.4), hard-bounded auto-built hot-tier sections (S3.2), shared
+     `emit_timeline_event` + S2–S4 backfill (S5.1), commander-locked `06-operator.md`
+     digest & Manual-safe `actor='importer'` (S8.1/S8.2), `MAP.md` ownership alignment
+     (`inbox\`, `eval\`, `store\import_repo.py`, `store\eval_repo.py`,
+     `security\locks.py`), unified `POST /v1/recall` `dry_run` + field names, HTTP-only
+     Test recall, principal-scoped `list_latest_work`, and checkpoint-level `VERSION`
+     bump cadence + `v1.0.0` tag content verification before `.agents-temp` archive.
 - **Phase S8 checkpoint map expanded (`plan\checkpoints\S8-absorb-and-ship.md`) — ALL 8
-  PHASE CHECKPOINT MAPS COMPLETE (`S1`–`S8`, 43 checkpoints total):** Broke locked Phase
+  PHASE CHECKPOINT MAPS COMPLETE (`S1`–`S8`, 44 checkpoints total):** Broke locked Phase
   S8 (Absorb and ship) into 6 checkpoints (`S8.1`–`S8.6`) covering idempotent filtered
   vault import + shared-scope routing + pinned `06-operator.md` digest + secret-skip
   reporting, sample parity & full import + project-less warm start, backed-up OpenCode +
@@ -247,11 +274,11 @@ at once is normal load, with one service process owning writes.
 
 ## In flight
 
-- Plan expansion milestone 1 complete: **all 8 phase checkpoint maps (`S1`–`S8`, 43
-  checkpoints total)** are written under `plan\checkpoints\`, committed, and pushed.
-  Checkpoint todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`) are NOT written yet.
-  Build has NOT started: no source code, no `src`, `scripts`, `data` or
-  `docs\journal.md`.
+- Plan expansion milestone 1 complete and reviewed: **all 8 phase checkpoint maps
+  (`S1`–`S8`, 44 checkpoints total)** are written, patched from Claude's Superpowers
+  review (all 11 map fixes + 2 commander decisions), committed, and pushed. Checkpoint
+  todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`) are NOT written yet. Build has
+  NOT started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -307,10 +334,9 @@ and pre-expansion technical gaps (`MAP.md`, Citadel-concept `VERSION` rule, post
 `.agents-temp` archive rule) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md`
 are **LOCKED (read-only `+R`)**.
 
-1. Optional cross-phase handoff/interface audit across `S1-foundation.md` through
-   `S8-absorb-and-ship.md`, then expand each of the 43 checkpoints into its single-action
-   todo list (`plan\checkpoints\Sx.y-<checkpoint>.md`, starting with `S1.1`). No code
-   until full expansion is finished.
+1. Expand each of the 44 checkpoints into its single-action todo list
+   (`plan\checkpoints\Sx.y-<checkpoint>.md`, starting with `S1.1`). No code until full
+   expansion is finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.

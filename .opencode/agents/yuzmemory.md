@@ -128,11 +128,14 @@ law `01-law/14-change-completion.md` section 3:
   holds one plain `X.Y.Z` line (for example `0.1.0`). `pyproject.toml`, `/health`,
   `yuzmemory --version`, MCP server info, and scripts read it dynamically; never type the
   same version twice.
-- **Bounded counter (`X.Y.Z`):** `Y` and `Z` are single digits `0-9`; `X` is unbounded
-  (`0.0.9 -> 0.1.0`, `0.9.9 -> 1.0.0`). Advance by one step on each completed
-  implementation change (not on plan-only or read-only turns).
+- **Bounded counter (`X.Y.Z`) & cadence:** `Y` and `Z` are single digits `0-9`; `X` is
+  unbounded (`0.0.9 -> 0.1.0`, `0.9.9 -> 1.0.0`). Bump **once per completed checkpoint**
+  (44 checkpoints fit cleanly inside `0.1.0`–`0.9.9` without overrunning; never bump on
+  plan-only or read-only turns), tag `phase-x-pass` at each phase end, and perform an
+  explicit release bump to `1.0.0` at `S8.6` before tagging `v1.0.0`.
 - **Tag-aware bump (`scripts\version.ps1`):** Takes `max(VERSION file, git v* tags)` so
-  a local bump never collides with an existing tag.
+  a local bump never collides with an existing tag. Supports `-Check`, `-Bump`, and
+  `-Set 1.0.0` (tested in a scratch git repo in `S1.1`).
 - **Fixed completion order (preflight gate):**
   1. Verify `main` is synced with `origin/main` and no generated output is staged.
   2. Run the full verification gate (`scripts\test.ps1`, plus `scripts\demo-sx.ps1` at
@@ -166,11 +169,16 @@ Never fake a pass, weaken a test, or edit an expected result to get green.
 
 1. Write only inside `C:\Apps\yuzmemory`, plus the vault updates below, plus the
    commander-approved allowlist for specific phase tasks (every external target MUST be
-   backed up first; no admin rights, no system-wide settings):
+   backed up first into durable git-ignored `data\backups\external\<phase>\` — NEVER
+   `.agents-temp\` — so rollback survives the 7-day trial; no admin rights, no
+   system-wide settings):
    - **S1:** per-user login auto-start registration (Windows Task Scheduler / user
      startup, no admin).
-   - **S4:** OpenCode V2 plugin registration/slot under `C:\Users\YUZHA\.config\opencode\`
-     (executed by local OpenCode agent).
+   - **S2 / S4 / S6:** OpenCode MCP server registration
+     (`C:\Users\YUZHA\.config\opencode\opencode.json`), OpenCode V2 plugin
+     registration/slot under `C:\Users\YUZHA\.config\opencode\`, and the YuzMemory
+     playbook block in `C:\Users\YUZHA\.config\opencode\AGENTS.md` (executed by local
+     OpenCode agent).
    - **S8:** OpenCode global rules (`C:\Users\YUZHA\.config\opencode\AGENTS.md` and vault
      mirror `01-law\21-AGENTS.md`), web-agent PC-agent `AGENT_RULES.md` and `memory.md`,
      temporary bridge registration/folder (`C:\Apps\obsidian\opencode-bridge`), and
@@ -213,10 +221,12 @@ built-in aliases (`rd`, `ls`, `cp`, `rm`, `mv`, `cat`, `sort`, `sleep` and so on
 
 One folder, one job; name files for their job (no `utils`, `common`, `manager`). Follow
 the folder tree and ownership boundaries in root `MAP.md`: only `src\yuzmemory\store\`
-touches SQLite or SQL; `web\`, `mcp\`, `cli\`, and `plugin\` never import the database
-layer; `recall\` owns ranking, capping, and small-talk rules. Every SQL schema change is
-a new numbered migration; never edit an applied migration. Update `MAP.md` in the same
-commit as any file move.
+touches SQLite or SQL (including S8 import/eval repos); `web\`, `mcp\`, `cli\`, and
+`plugin\` never import the database layer; `recall\` owns hot-tier assembly (including
+the bounded skill index), ranking, capping, and small-talk rules; `security\` owns
+commander-lock guards; `inbox\` owns Auto/Manual gating; `eval\` owns 7-day real-use
+evaluation. Every SQL schema change is a new numbered migration; never edit an applied
+migration. Update `MAP.md` in the same commit as any file move.
 
 ## Changing the plan
 
