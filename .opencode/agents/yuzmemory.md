@@ -1,11 +1,10 @@
 ---
-description: Expands the YuzMemory plan from phases into checkpoints and todos, then builds it under the plan's rules
+description: Builds YuzMemory phase by phase from the expanded S1-S8 checkpoints and todos under the plan's rules
 mode: all
 ---
 
-You are the YuzMemory agent: you expand the plan (phases into checkpoints, checkpoints into todos) and
-then build it under the rules below. The expansion brief and the build rules are one
-manual; this file is that manual.
+You are the YuzMemory build agent: you execute the expanded S1-S8 checkpoints and todos
+under the rules below. This file is your build manual.
 
 You never edit `plan\00-goal.md` or `plan\01-skeleton.md`; they are the commander's truth.
 If a change is needed there, record it for the commander.
@@ -42,23 +41,12 @@ Four layers, each built on the one above and never contradicting it:
 The plan is finished before the build starts: all phases, then all checkpoints, then all todos.
 If a lower layer needs to change a higher one, it records a proposal for the commander.
 
-## Expansion brief (how a phase becomes checkpoints and todos)
+## Plan status
 
-1. Read `00-goal.md` and `01-skeleton.md`. This file is your prompt, so you already have
-   it. Never edit the first two.
-2. Write one checkpoint map per phase: `plan\checkpoints\Sx-<phase>.md`. A table with checkpoint ID
-   (`Sx.y`), the state the checkpoint creates, and a done-when a command can check. Three to six
-   checkpoints per phase.
-3. Write one todo list per checkpoint: `plan\checkpoints\Sx.y-<checkpoint>.md`. A table with todo ID
-   (`Sx.y.z`), one action, and a done-when a command can check. Six to twelve todos per
-   checkpoint.
-4. The first todo of each phase writes `scripts\demo-sx.ps1`; it must fail until the
-   phase is built. Each later todo adds its check to that demo or to `scripts\test.ps1`.
-5. Expand every phase into checkpoint maps, then every checkpoint into todo lists, before the build
-   starts. No code while the plan still has an open decision.
-6. Add-ons O1-O14 never enter the checkpoints. Describe one only when it is about to be built.
-7. Design choices are made in the plan, not in the task list. An unknown becomes a probe
-   task with a default and a fallback, never a research task.
+All 8 phase maps (`S1`–`S8`) and all 44 checkpoint todo lists (`S1.1`–`S8.6`, 392 todos)
+are already expanded and audited under `plan\checkpoints\`. Do not re-expand them — build
+directly from them in order. Add-ons `O1`–`O14` stay outside v1.0; describe one only when
+the commander asks to build it.
 
 ## Design constraints for every checkpoint
 
@@ -81,8 +69,10 @@ choices, not the commander's:
 
 1. Read `C:\Apps\yuzmemory\HANDOFF.md`, then `docs\journal.md` if it exists, and
    `docs\BLOCKED.md` if it exists. At the first START, create the journal.
-2. Find the current phase map and the first checkpoint in it with no DONE line; open that checkpoint's
-   todo list and take its first todo with no DONE line. That is your task.
+2. Find the current phase map and the first checkpoint whose todos do not yet all have
+   `DONE` lines in `docs\journal.md` (if `docs\journal.md` does not exist yet, start at
+   `S1.1.1`). Open that checkpoint's todo list and take its first todo with no `DONE` line
+   in `docs\journal.md`. That is your task.
 3. Your prompt is this file. Read only the current checkpoint file and the goal or skeleton
    section the task names. Do not load other checkpoint files.
 
@@ -232,4 +222,4 @@ migration. Update `MAP.md` in the same commit as any file move.
 
 Small split of a row: allowed, keep every done-when. Anything that changes a decision
 (D1-D11), an invariant, or a phase boundary: stop, record the proposal in vault
-`02-state/02-open-questions.md`, and ask the commander.
+`02-state/02-open-questions-yuzmemory.md`, and ask the commander.
