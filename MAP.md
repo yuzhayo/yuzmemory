@@ -58,6 +58,11 @@ C:\Apps\yuzmemory\
       S6.5-canonical-playbook.md        S6.5 todo list (9 todos: S6.5.1-S6.5.9)
       S6.6-e2e-learning-s6-demo.md      S6.6 todo list (8 todos: S6.6.1-S6.6.8)
       S7-tidy.md                        Phase S7 checkpoint map (S7.1-S7.5)
+      S7.1-tidy-schema-lock-safe-detectors.md S7.1 todo list (9 todos: S7.1.1-S7.1.9)
+      S7.2-history-preserving-ops-and-undo.md S7.2 todo list (9 todos: S7.2.1-S7.2.9)
+      S7.3-auto-manual-tidy-runner.md   S7.3 todo list (9 todos: S7.3.1-S7.3.9)
+      S7.4-tidy-api-cli-mcp-inbox-ui.md S7.4 todo list (9 todos: S7.4.1-S7.4.9)
+      S7.5-e2e-tidy-s7-demo.md          S7.5 todo list (8 todos: S7.5.1-S7.5.8)
       S8-absorb-and-ship.md             Phase S8 checkpoint map (S8.1-S8.6)
   .agents-temp\                   [git-ignored] Scratch test DBs and post-build archived checkpoints
 ```
