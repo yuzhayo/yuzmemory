@@ -1,8 +1,8 @@
 # Phase S7 - Tidy (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S7.1` through `S7.5`) into its
-> todo list `plan\checkpoints\S7.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; never skip a gate or weaken a check.
+> **For agentic workers:** All checkpoints below (`S7.1` through `S7.5`) are expanded into
+> todo lists `plan\checkpoints\S7.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; never skip a gate or weaken a check.
 
 **Goal:** Deliver automated, lock-safe memory hygiene: detect duplicate and stale items,
 merge duplicates and archive stale records while preserving full version history, unpin

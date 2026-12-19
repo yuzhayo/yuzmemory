@@ -1,9 +1,9 @@
 # Phase S8 - Absorb and ship (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S8.1` through `S8.6`) into its
-> todo list `plan\checkpoints\S8.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; never retire the vault or remove `obsidian-bridge` before
-> the 7-day real-use check (`S8.5`) passes; never skip a gate or weaken a check.
+> **For agentic workers:** All checkpoints below (`S8.1` through `S8.6`) are expanded into
+> todo lists `plan\checkpoints\S8.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; never retire the vault or remove `obsidian-bridge` before the 7-day real-use
+> check (`S8.5`) passes; never skip a gate or weaken a check.
 
 **Goal:** Absorb the Obsidian vault into YuzMemory with zero noise and full parity,
 repoint both OpenCode global rules and web-agent PC-agent bootstrap pointers to

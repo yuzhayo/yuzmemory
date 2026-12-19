@@ -1,8 +1,8 @@
 # Phase S2 - Remember (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S2.1` through `S2.6`) into its
-> todo list `plan\checkpoints\S2.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; never skip a gate or weaken a check.
+> **For agentic workers:** All checkpoints below (`S2.1` through `S2.6`) are expanded into
+> todo lists `plan\checkpoints\S2.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; never skip a gate or weaken a check.
 
 **Goal:** Deliver the core memory store and its pull doors: agent identities and tokens,
 canonical project resolution, isolated project scopes plus one built-in shared scope,

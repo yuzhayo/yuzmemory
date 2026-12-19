@@ -1,10 +1,9 @@
 # Phase S6 - Learn (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S6.1` through `S6.6`) into its
-> todo list `plan\checkpoints\S6.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; invoke `frontend-design` (`01-law/22-skills.md`) when
-> implementing the Inbox and Skills dashboard templates; never skip a gate or weaken a
-> check.
+> **For agentic workers:** All checkpoints below (`S6.1` through `S6.6`) are expanded into
+> todo lists `plan\checkpoints\S6.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; invoke `frontend-design` (`01-law/22-skills.md`) when implementing the Inbox and
+> Skills dashboard templates; never skip a gate or weaken a check.
 
 **Goal:** Deliver the full agent learning loop: versioned skills with worked/failed
 outcomes and commander locks (blocking Auto, tidy, and explicit agent edits/archives), a

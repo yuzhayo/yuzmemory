@@ -1,8 +1,8 @@
 # Phase S4 - Push (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S4.1` through `S4.5`) into its
-> todo list `plan\checkpoints\S4.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; never skip a gate or weaken a check.
+> **For agentic workers:** All checkpoints below (`S4.1` through `S4.5`) are expanded into
+> todo lists `plan\checkpoints\S4.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; never skip a gate or weaken a check.
 
 **Goal:** Deliver automatic memory push on OpenCode through YuzMemory's own OpenCode V2
 plugin and server-side recall engine: hot context at session start plus bounded per-turn

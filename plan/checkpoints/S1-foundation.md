@@ -1,8 +1,8 @@
 # Phase S1 - Foundation (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S1.1` through `S1.5`) into its
-> todo list `plan\checkpoints\S1.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; never skip a gate or weaken a check.
+> **For agentic workers:** All checkpoints below (`S1.1` through `S1.5`) are expanded into
+> todo lists `plan\checkpoints\S1.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; never skip a gate or weaken a check.
 
 **Goal:** Deliver one trustworthy local REST service on `127.0.0.1:6699` backed by a
 single SQLite data-access layer, with numbered migrations, per-user login auto-start (no

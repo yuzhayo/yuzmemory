@@ -13,7 +13,7 @@ A shared brain for the commander's AI agents, on this PC. Agents save and recall
 3. `plan\00-goal.md` - goal, abilities, invariants, decisions (commander-owned; LOCKED, read-only).
 4. `plan\01-skeleton.md` - phases S1-S8 with handoffs, exit proofs, add-ons O1-O14 (commander-owned; LOCKED, read-only).
 5. `.opencode\agents\yuzmemory.md` - the `yuzmemory` agent and its manual: expansion brief, task loop, version/archive/safety rules. Follow it.
-6. The current phase map `plan\checkpoints\Sx-<phase>.md` and the todo list `plan\checkpoints\Sx.y-<checkpoint>.md`, once they exist. If they do not exist, STOP and tell the commander: the expansion has not been written.
+6. The current phase map `plan\checkpoints\Sx-<phase>.md` and todo list `plan\checkpoints\Sx.y-<checkpoint>.md` (all 44/44 checkpoints across S1-S8 are expanded and build-ready).
 
 For plan or build work, run as the `yuzmemory` agent. Its prompt is the manual; the read order above still applies.
 
@@ -37,4 +37,4 @@ This project's handoff is `HANDOFF.md` in this root: read it first, rewrite it a
 
 The vault `C:\Apps\obsidian\vault` holds memory and engineering law, not this project's state. Read `00-index.md`, then `02-state/05-now.md` (the latest-work board; update only your own row), `01-law/06-operator.md` for who the commander is, and `02-state/01-decisions.md` / `02-state/02-open-questions.md` for the record. Add a short note under the vault's `08-sessions\` when a session ends.
 
-Latest change: 2026-12-19 - patched all 7 dry-run simulation catches across S1-S8 checkpoint maps (44 checkpoints: unified plugin context_loads, CLI session_id mint/propagation, Manual write pipeline order & approve_unpinned, record_links in PurgeRegistry, acyclic recall->store DAG, YUZMEMORY_PORT clean-clone isolation, and clean post-tag S8.6 archive chore commit). Ready for todo expansion.
+Latest change: 2026-12-19 - all 44/44 checkpoints (392 todos) expanded and audited (8/8 blockers + 14/14 Should-Fix items closed), stale docs & .agents-temp cleaned; build-ready at S1.1.1.

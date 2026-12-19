@@ -1,9 +1,9 @@
 # Phase S5 - Review (Checkpoint Map)
 
-> **For agentic workers:** Expand each checkpoint below (`S5.1` through `S5.6`) into its
-> todo list `plan\checkpoints\S5.y-<checkpoint>.md` before writing any code. During build,
-> execute checkpoints in order; invoke `frontend-design` (`01-law/22-skills.md`) when
-> implementing the dashboard templates and styles; never skip a gate or weaken a check.
+> **For agentic workers:** All checkpoints below (`S5.1` through `S5.6`) are expanded into
+> todo lists `plan\checkpoints\S5.y-<checkpoint>.md`. During build, execute checkpoints in
+> order; invoke `frontend-design` (`01-law/22-skills.md`) when implementing the dashboard
+> templates and styles; never skip a gate or weaken a check.
 
 **Goal:** Deliver the commander's server-rendered web dashboard on `127.0.0.1:6699`: a
 chronological plain-language activity timeline, Memory browse/search/scope-filter with
