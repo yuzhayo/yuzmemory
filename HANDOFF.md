@@ -26,6 +26,28 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S8 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
+  hardened (`S8.1`–`S8.6`, 55 single-action todos total, committed & pushed) — ALL
+  44/44 CHECKPOINT TODO LISTS COMPLETE (`392` todos total):** Expanded all 6 Phase S8
+  checkpoints from `S8-absorb-and-ship.md` into zero-guess micro-recipe todo lists
+  following `01-law/23-yuzmemory-checkpoint-expansion.md`:
+  `S8.1-vault-importer-filter-digest.md` (9 todos, `0.4.8`),
+  `S8.2-parity-full-import-warm-start.md` (9 todos, `0.4.9`),
+  `S8.3-repoint-agents-disable-bridge.md` (9 todos, `0.5.0` bounded rollover),
+  `S8.4-readme-clean-clone-final-scenario.md` (9 todos, `0.5.1`),
+  `S8.5-real-use-eval-harness-gate.md` (9 todos, `0.5.2`), and
+  `S8.6-retire-vault-release-v1-archive-plan.md` (10 todos, `-Set 1.0.0`). Fixed all 7
+  blind-executor dry-run catches (`06-operator.md#digest` distinct `source_path` +
+  `stable_id`-first lookup preventing digest/full-note overwrite on re-import, shared
+  deterministic `select_sample_paths` between `import_vault(sample_only=True)` and
+  `verify_parity`, explicit `@($manifestEntries)` array wrapping for PowerShell 5.1
+  `ConvertTo-Json -Depth 10`, offline `PIP_NO_INDEX=1` + `PIP_FIND_LINKS` clean-clone
+  setup & CLI-based live-6699 checks, zero-migration `timeline_events` recall-verdict
+  storage + `POST /v1/eval/recall-verdicts` + `yuzmemory eval verdict`, flat ASCII
+  `canonical_payload` SHA-256 verification across Python and PowerShell 5.1, and writing
+  the final Obsidian retirement pointer in `S8.6.5` BEFORE `retire-vault.ps1` sets
+  `+R`). No source code written yet (**44/44 checkpoints / 392 todos** pushed; ready for
+  independent different-agent review gate before build starts at `S1.1.1`).
 - **Phase S7 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
   hardened (`S7.1`–`S7.5`, 44 single-action todos total, committed & pushed):** Expanded
   all 5 Phase S7 checkpoints from `S7-tidy.md` into zero-guess micro-recipe todo lists
@@ -454,16 +476,18 @@ at once is normal load, with one service process owning writes.
 
 ## In flight
 
-- Plan expansion milestone 2 in progress: **all 8 phase checkpoint maps (`S1`–`S8`, 44
-  checkpoints)** are complete, reviewed (`22cd165`), dry-run hardened (`7421b96`), and
-  cleaned (`aaa4f63`). **Phase S1 (`S1.1`–`S1.5`, 42 todos, `2fde2b0`)**, **Phase S2
-  (`S2.1`–`S2.6`, 53 todos, `7fa62ae`)**, **Phase S3 (`S3.1`–`S3.5`, 44 todos,
-  `668914b`)**, **Phase S4 (`S4.1`–`S4.5`, 44 todos, `370e0d2`)**, **Phase S5
-  **Phase S5 (`S5.1`–`S5.6`, 54 todos, `4dedad8`)**, **Phase S6 (`S6.1`–`S6.6`, 56 todos,
-  `27d8ddb`)**, and **Phase S7 (`S7.1`–`S7.5`, 44 todos, all 6 dry-run catches fixed)**
-  are reviewed, dry-run hardened, committed, and pushed (**38/44 checkpoints / 337 todos
-  pushed**). Remaining todo lists: **6 checkpoints (`S8.1` through `S8.6`)**. Build has
-  NOT started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
+- Plan expansion milestone 2 **COMPLETE (44/44 checkpoints, 392 zero-guess single-action
+  todos):** All 8 phase checkpoint maps (`S1`–`S8`, 44 checkpoints) and all 44 expanded
+  todo lists are reviewed, dry-run hardened, committed, and pushed: **Phase S1
+  (`S1.1`–`S1.5`, 42 todos, `2fde2b0`)**, **Phase S2 (`S2.1`–`S2.6`, 53 todos,
+  `7fa62ae`)**, **Phase S3 (`S3.1`–`S3.5`, 44 todos, `668914b`)**, **Phase S4
+  (`S4.1`–`S4.5`, 44 todos, `370e0d2`)**, **Phase S5 (`S5.1`–`S5.6`, 54 todos,
+  `4dedad8`)**, **Phase S6 (`S6.1`–`S6.6`, 56 todos, `27d8ddb`)**, **Phase S7
+  (`S7.1`–`S7.5`, 44 todos, `d7af0de`)**, and **Phase S8 (`S8.1`–`S8.6`, 55 todos, all 7
+  dry-run catches fixed)**. Build has NOT started: no source code, no `src`, `scripts`,
+  `data` or `docs\journal.md`. Next gate: independent different-agent review of all 44
+  expanded todo lists against locked `00-goal.md` and `01-skeleton.md` before build
+  starts at `S1.1.1`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -524,6 +548,12 @@ C:\Apps\yuzmemory\
       S7.4-tidy-api-cli-mcp-inbox-ui.md  S7.4 todo list (9 todos)
       S7.5-e2e-tidy-s7-demo.md           S7.5 todo list (8 todos)
       S8-absorb-and-ship.md              Phase S8 checkpoint map (S8.1-S8.6)
+      S8.1-vault-importer-filter-digest.md S8.1 todo list (9 todos)
+      S8.2-parity-full-import-warm-start.md S8.2 todo list (9 todos)
+      S8.3-repoint-agents-disable-bridge.md S8.3 todo list (9 todos)
+      S8.4-readme-clean-clone-final-scenario.md S8.4 todo list (9 todos)
+      S8.5-real-use-eval-harness-gate.md S8.5 todo list (9 todos)
+      S8.6-retire-vault-release-v1-archive-plan.md S8.6 todo list (10 todos)
 ```
 
 ## Decisions status
@@ -559,14 +589,12 @@ Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 
 dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
 **LOCKED (read-only `+R`)**.
 
-1. Expand the final 6 checkpoint todo lists: **Phase S8 (`S8.1`–`S8.6`, `VERSION`
-   `0.4.8`–`0.5.2`, then `-Set 1.0.0`)** using the zero-guess micro-recipe standard
-   proven on Phases S1–S7 (`01-law/23-yuzmemory-checkpoint-expansion.md`). Phases S1
-   (`2fde2b0`), S2 (`7fa62ae`), S3 (`668914b`), S4 (`370e0d2`), S5 (`4dedad8`), S6
-   (`27d8ddb`), and S7 are committed and pushed. No code until full expansion is finished.
-2. A different agent reviews the expanded checkpoints and todos against the locked goal
-   and skeleton; fix anything it finds.
-3. Then the build starts, and stops at the end of every phase demo to report.
+1. **Independent different-agent review gate:** Have a different agent review all 44
+   expanded checkpoint todo lists (`S1.1`–`S8.6`, 392 todos across Phases S1–S8) against
+   locked `plan\00-goal.md` and `plan\01-skeleton.md`; fix anything it finds.
+2. **Start build at `S1.1.1`:** Once the independent review passes and the commander
+   gives `"go"`, start the build at `S1.1.1`, stopping at the end of every phase demo
+   to report.
 
 ## Blocked
 

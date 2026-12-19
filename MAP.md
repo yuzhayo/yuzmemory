@@ -64,6 +64,12 @@ C:\Apps\yuzmemory\
       S7.4-tidy-api-cli-mcp-inbox-ui.md S7.4 todo list (9 todos: S7.4.1-S7.4.9)
       S7.5-e2e-tidy-s7-demo.md          S7.5 todo list (8 todos: S7.5.1-S7.5.8)
       S8-absorb-and-ship.md             Phase S8 checkpoint map (S8.1-S8.6)
+      S8.1-vault-importer-filter-digest.md S8.1 todo list (9 todos: S8.1.1-S8.1.9)
+      S8.2-parity-full-import-warm-start.md S8.2 todo list (9 todos: S8.2.1-S8.2.9)
+      S8.3-repoint-agents-disable-bridge.md S8.3 todo list (9 todos: S8.3.1-S8.3.9)
+      S8.4-readme-clean-clone-final-scenario.md S8.4 todo list (9 todos: S8.4.1-S8.4.9)
+      S8.5-real-use-eval-harness-gate.md S8.5 todo list (9 todos: S8.5.1-S8.5.9)
+      S8.6-retire-vault-release-v1-archive-plan.md S8.6 todo list (10 todos: S8.6.1-S8.6.10)
   .agents-temp\                   [git-ignored] Scratch test DBs and post-build archived checkpoints
 ```
 
