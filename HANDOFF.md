@@ -26,6 +26,30 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S8 audit Should-Fix items patched (8 items across `S8.1`–`S8.6`, committed
+  & pushed — ALL 8 Blockers + ALL 14 Should-Fix items across S1–S8 CLOSED):**
+  1. `S8.1.6`: excluded synthesized `operator_digest_id` from `.md` `imported_count` /
+     `updated_count` / `unchanged_count` so count accounting matches `expected_count`.
+  2. `S8.2`: fixed architecture routes `POST /v1/records/search` -> `POST /v1/search`
+     and `POST /v1/recall/auto` -> `POST /v1/recall`.
+  3. `S8.3.9` & `S8.1.9`/`S8.2.9`/`S8.4.9`/`S8.5.7`: removed nonexistent `s1_version`
+     filter and standardized all S8 checkpoint closeout todos to sync `MAP.md` +
+     `AGENTS.md`, run `scripts\version.ps1 -Check`, and run the full `scripts\test.ps1`.
+  4. `S8.4`: replaced undefined `YUZMEMORY_DATA_DIR` with S1's `YUZMEMORY_DB_PATH`,
+     replaced `data\main.db` mtime checks with live `127.0.0.1:6699/health` + listener
+     PID checks, upgraded `S8.4.2` to offline bootstrap smoke in `.agents-temp\`, and
+     made `S8.4.5` OpenCode live-wiring probe required.
+  5. `S8.5.2` & `S8.6.1`: pinned 1-decimal `max_hot_cap_pct` formatting across Python
+     (`f"{max_hot_cap_pct:.1f}"`) and PowerShell 5.1 (`ToString('F1', InvariantCulture)`).
+  6. `S8.5.4` & `S8.5.8`: added `data\trial-start.txt` UTC ISO timestamp so
+     `real-use-check.ps1` passes `--since` and excludes earlier staged setup runs.
+  7. `S8.6.2` & `S8.6.8`: tightened `v1.0.0` `plan/checkpoints/` archive guard from
+     `-ge 44` to `-eq 52` (44 todo lists + 8 phase maps), and fixed `S8.6.6` log scan
+     pattern (`-Pattern 'ym_cmd_','ym_agt_'`) plus single-quoted `-Command '...'` across
+     `S8.1`–`S8.6`.
+  8. `S8.6.9` & `S8.6.10`: moved final `docs\journal.md` release summary write into
+     `S8.6.9` before the archive commit so `S8.6.10` ends with genuinely empty
+     `git status --short`.
 - **Phases S2–S7 audit Should-Fix items patched (6 items across 11 plan files, committed
   & pushed):**
   1. `S2.3.5`: extended `assert_no_secrets` to cover `stable_id`, `links`, and `session_id`.
