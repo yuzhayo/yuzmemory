@@ -103,9 +103,9 @@ Post-build plan cleanup).
      `agent_id`.
   4. **Quiet recall (>=15/20 relevant, 0 small-talk hits):** `recall_logs` (using
      `agent_id`, redacted `prompt_excerpt`, `injected_items_json`, `skipped_reason`).
-  5. **Self-maintaining (never over cap, 0 manual repairs):** max hot fullness from
-     `context_loads`/`recall_logs` plus count of `actor='commander'` edit/undo/delete
-     rows in `timeline_events`.
+  5. **Self-maintaining (never over cap, 0 manual repairs):** max hot-tier cap usage
+     from `context_loads` (`used_chars`/`cap_chars`) plus count of `actor='commander'`
+     rows in `timeline_events` with `action IN ('edit', 'undo', 'hard_delete')`.
 - `src\yuzmemory\api\import_routes.py` & `cli\commands.py` — `POST /v1/import/vault`,
   `POST /v1/import/parity`, `GET /v1/eval/real-use`, and `yuzmemory import vault|parity`
   + `yuzmemory eval real-use`.

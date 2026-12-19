@@ -26,6 +26,32 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **All 8 audit blockers fixed across S1–S8 (`16` plan files updated, verified `0`
+  blocker pattern hits, committed & pushed):** Resolved all 8 verified blockers from the
+  independent Claude + Gemini audits (plus 3 related `S6.2`/`S8.1` catches):
+  - **B1 (`S8.1`, `S6.2`):** Aligned `S8.1` with real S1–S7 symbols (`store\connection.py`,
+    `0002_memory_core.sql`, `security.secrets.scan_for_secrets`, `emit_timeline_event`
+    `action=`), standardized `'importer'` as a plain system actor string gated by the
+    commander-only route (matching `'tidy'`), fixed `S6.2:48` (`principal.id`), fixed
+    `S8.1.5` valid record kinds, and added `db_path` to `import_vault`/`verify_parity`.
+  - **B2 (`S5.1`, `S8.5`):** Pinned `timeline_events.action` strings (`'edit'`, `'undo'`,
+    `'hard_delete'`, `'recall_verdict'`) in both `S5.1` and `S8.5`, computed hot-tier
+    fullness strictly from `context_loads` (`used_chars`, `cap_chars`), and renamed
+    `hot_fullness_pct` -> `max_hot_cap_pct` / `MAX_HOT_CAP_PCT`.
+  - **B3 (`S8.4.7`, `S8.6.7`):** Replaced non-existent `yuzmemory status --json` with
+    real `/health` + `--version` checks.
+  - **B4 (`S8.1`, `S8.2`, `S8.5`):** Replaced `Typer` references with `argparse`
+    subparsers honoring the shared `S2.5`/`S3.4`/`S4.3` parent-parser contract.
+  - **B5 (`S8.1.1`, `S8.6.4`, `S8.6.6`):** Separated repeatable scratch-fixture
+    `demo-s8.ps1` (`11/11 PASS`) from live retirement (`S8.6.5`) and live `v1.0.0`
+    tag/archive gates (`S8.6.7`–`S8.6.9`).
+  - **B6 (`S8.3.1`, `S8.3.6`):** Pinned all 5 live allowlisted targets (including
+    `C:\Apps\gemnini\gemini-pc-agent-v1.7.0\AGENT_RULES.md`, `memory.md`, and
+    `C:\Users\YUZHA\.config\opencode\opencode.json`) and added negative vault-read
+    checks in `S8.3.6`.
+  - **B7 (`S2.6`, `S3.5`, `S4.5`, `S5.6`, `S6.6`, `S7.5`):** Fixed PowerShell 5.1
+    `Select-String` log-scan regex (`-Pattern 'ym_cmd_','ym_agt_'`).
+  - **B8 (`S1.5.3`):** Fixed invalid `\"` quote escape in `schtasks.exe /TR`.
 - **Phase S8 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
   hardened (`S8.1`–`S8.6`, 55 single-action todos total, committed & pushed) — ALL
   44/44 CHECKPOINT TODO LISTS COMPLETE (`392` todos total):** Expanded all 6 Phase S8
