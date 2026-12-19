@@ -17,15 +17,19 @@ counts, hot-tier fullness, last backup, "Backup now", global auto-recall pause t
 **Architecture:** Numbered migration `0005_timeline_and_undo.sql` inside
 `src\yuzmemory\store\` adds the chronological `timeline_events` table and undoable
 action tracking (`undo_actions`), leaving `0001`–`0004` untouched. `src\yuzmemory\records\`
-adds undoable edit/archive/unpin reversal and confirmed permanent owner hard-delete
-(purging the record, prior versions, FTS5 entries, and timeline body text).
-`src\yuzmemory\web\` renders server-side Jinja2 + vendored local `htmx` (zero Node build,
-zero runtime CDN calls) strictly as an HTTP client of `src\yuzmemory\api\` on
-`127.0.0.1:6699` — `web\` never imports `store\` or touches SQLite directly. "Test
-recall" calls S4's `POST /v1/recall` with `dry_run=True` so previews match OpenCode
-auto-recall verbatim without polluting `recall_logs`. Dashboard proofs run over real HTTP
-and htmx endpoints (no Playwright browser dependency, which stays optional add-on O8;
-never touches the commander's real browser profile).
+adds the shared `emit_timeline_event` contract (with S2–S4 backfill), the generic undo
+engine for edits/archives/unpins (calling `recall\hot_context.py` cleanly with zero
+circular imports), and confirmed permanent owner hard-delete via `store\purge_registry.py`
+(`PurgeRegistry`, seeded in S5.1 with 7 tables: `records`, `record_versions`,
+`record_links`, `records_fts`, `timeline_events` body text, `undo_actions`, and
+`recall_logs` snippets; joined by S6.1 and S7.2). `src\yuzmemory\web\` renders
+server-side Jinja2 + vendored local `htmx` (zero Node build, zero runtime CDN calls)
+strictly as an HTTP client of `src\yuzmemory\api\` on `127.0.0.1:6699` — `web\` never
+imports `store\` or touches SQLite directly. "Test recall" calls S4's `POST /v1/recall`
+with `dry_run=True` over HTTP so previews match OpenCode auto-recall verbatim without
+polluting `recall_logs` or `context_loads`. Dashboard proofs run over real HTTP and htmx
+endpoints (no Playwright browser dependency, which stays optional add-on O8; never
+touches the commander's real browser profile).
 
 **Tech Stack:** Python 3.12, SQLite 3 + FTS5 (inside `store\` only), FastAPI + Jinja2 +
 vendored pinned `htmx.min.js` (one-time checksummed download from `unpkg.com` per Safety

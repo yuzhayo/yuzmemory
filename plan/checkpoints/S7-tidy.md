@@ -34,9 +34,11 @@ UTF-8 without BOM, LF endings, no `&&`).
 - Consumes S6 handoff: skills with outcomes, secret guard on skills/proposals, commander
   locks (blocking Auto, tidy, and explicit agent edits/archives on skills and memory
   rules), bounded lightweight skill index in hot context, Auto/Manual switch on Health
-  (default Auto; Manual holds all agent saves except handoffs), Inbox timeline, Skills
-  screen, playbook (including pinning and ID citation), proven OpenCode and web-agent
-  CLI wiring, and accumulating work data.
+  (default Auto; Manual holds all agent writes — saves, learned items, edits, archives,
+  pins, unpins, and skill proposals — while keeping handoffs, skill outcomes, `commander`,
+  and S8's `importer` live immediately), Inbox timeline, Skills screen, playbook
+  (including pinning and ID citation), proven OpenCode and web-agent CLI wiring, and
+  accumulating work data.
 - Single database owner: `store\` is the only folder touching SQLite or SQL; `web\`,
   `mcp\`, `cli\`, and `plugin\` never import `store\` (D1, `MAP.md`).
 - History kept: every merge, archive, and unpin preserves complete prior version history;

@@ -13,15 +13,19 @@ flag on saves, unpinning with history intact, and collision-free parallel writes
 projects and tasks — ready to hand off to S4 (Push).
 
 **Architecture:** Numbered migration `0003_handoffs_and_pins.sql` inside
-`src\yuzmemory\store\` adds `handoffs`, `handoff_versions`, and hot-pin metadata on
-`records` while leaving `0001_init.sql` and `0002_memory_core.sql` untouched.
-`src\yuzmemory\handoffs\` owns default project handoffs, optional named task handoffs
-(loaded on demand), versioned replacements, secret-guard enforcement, and the auto-built
-cross-project latest-work list. `src\yuzmemory\recall\` owns hot-tier assembly, hard
-size-cap enforcement, long-handoff trimming with truncation markers, fullness metering,
-and unpinning so MCP, CLI, S4 plugin, S5 "Test recall", and future O14 share one engine.
-`src\yuzmemory\api\` exposes REST JSON routes on `127.0.0.1:6699`, while `mcp\` and `cli\`
-remain strict HTTP clients that never import `store\`.
+`src\yuzmemory\store\` adds `handoffs` (with `closed_at`/expiry for task handoffs),
+`handoff_versions`, `context_loads` (agent, session, channel, project for S8.5 real-use
+tracking), and hot-pin metadata on `records` while leaving `0001_init.sql` and
+`0002_memory_core.sql` untouched. `src\yuzmemory\handoffs\` owns default project
+handoffs, optional named task handoffs (open, load on demand, close/expire), versioned
+replacements, secret-guard enforcement, and the principal-scoped cross-project
+latest-work list. `src\yuzmemory\recall\` reads directly from `store\` repos (never
+importing `records\service.py`) and owns hot-tier assembly, hard size-cap enforcement
+across all auto-built sections (including a bounded open-task list with `"+N more"`),
+long-handoff trimming with truncation markers, fullness metering, and unpinning so MCP,
+CLI, S4 plugin, S5 "Test recall", and future O14 share one engine. `src\yuzmemory\api\`
+exposes REST JSON routes on `127.0.0.1:6699`, while `mcp\` and `cli\` remain strict HTTP
+clients that never import `store\`.
 
 **Tech Stack:** Python 3.12, SQLite 3 (inside `store\` only), FastAPI + Uvicorn, `httpx`,
 `mcp` SDK, pytest, PowerShell 5.1 (ASCII-only, UTF-8 without BOM, LF endings, no `&&`).

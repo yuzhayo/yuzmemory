@@ -67,8 +67,8 @@ choices, not the commander's:
 
 - One local SQLite file with numbered migrations. One service process owns every write.
 - The REST JSON service on `127.0.0.1:6699` is the only backend. The dashboard, the MCP
-  server and the `yuzmemory` command are clients of it. `mcp\` and `cli\` never import the
-  database layer.
+  server, the `yuzmemory` command, and the OpenCode plugin are clients of it. `web\`,
+  `mcp\`, `cli\`, and `plugin\` never import the database layer.
 - The dashboard is server-rendered (Jinja + htmx) and a window first: plain words, what
   changed, undoable non-delete corrections, and permanent confirmed owner hard-delete.
 - Search sits behind one interface. Keyword FTS5 is the permanent fallback and no model

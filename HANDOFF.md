@@ -18,13 +18,20 @@ through the PC agent) on this PC. Agents save and recall memory and skills so th
 with use; the commander reviews from a web dashboard at `http://127.0.0.1:6699`. At the
 end it absorbs the Obsidian vault, which then retires. Command and tool name: `yuzmemory`.
 
-Current job: the PLAN, not the app. Build has NOT started. The commander invests heavily
-in planning and has not approved a build proposal because he knows something is still
-missing. Read the real plan files before answering; never guess. Who he is and how to
-work with him: vault `01-law\06-operator.md`.
+Current job: the PLAN, not the app. Build has NOT started. `plan\00-goal.md` and
+`plan\01-skeleton.md` are **LOCKED** (`+R`), and all 8 phase checkpoint maps (`S1`–`S8`,
+44 checkpoints) are reviewed, dry-run hardened, and ready for todo-list expansion. Read
+the real plan files before answering; never guess. Who he is and how to work with him:
+vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Stale documentation cleanup:** Synced stale wording in `HANDOFF.md`,
+  `plan\checkpoints\S3-start-warm.md`, `S5-review.md`, `S7-tidy.md`,
+  `.opencode\agents\yuzmemory.md`, and Obsidian (`04-where-things-are.md`,
+  `11-codebase-map.md`, `02-open-questions.md`) with Decision 1/2, `PurgeRegistry`,
+  `context_loads`, task-handoff close, and the 8-phase bridge retirement rule. Locked
+  `00-goal.md` and `01-skeleton.md` untouched (`+R`).
 - **Dry-run simulation catches patched across S1–S8 checkpoint maps:** Traced 7
   end-to-end runtime scenarios across all 8 maps (`S1`–`S8`, 44 checkpoints) and patched
   all 7 runtime catches directly into their owning maps before todo expansion:
@@ -294,11 +301,13 @@ at once is normal load, with one service process owning writes.
 
 ## In flight
 
-- Plan expansion milestone 1 complete and reviewed: **all 8 phase checkpoint maps
-  (`S1`–`S8`, 44 checkpoints total)** are written, patched from Claude's Superpowers
-  review (all 11 map fixes + 2 commander decisions), committed, and pushed. Checkpoint
-  todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`) are NOT written yet. Build has
-  NOT started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
+- Plan expansion milestone 1 complete, reviewed, and dry-run hardened: **all 8 phase
+  checkpoint maps (`S1`–`S8`, 44 checkpoints total)** are written, patched with Claude's
+  11 Superpowers review fixes + 2 commander decisions (`22cd165`), hardened with all 7
+  dry-run simulation catches (`7421b96`), and synced across repo and Obsidian docs.
+  Checkpoint todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`) are NOT written yet.
+  Build has NOT started: no source code, no `src`, `scripts`, `data` or
+  `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -327,9 +336,10 @@ C:\Apps\yuzmemory\
 
 - D1-D11: all commander-approved (D1 SQLite 2026-12-18; D2-D3 and D8 approved 2026-12-15;
   D4-D7 and D9-D11 confirmed 2026-12-19 with Superpowers review fixes).
-- D8 Auto/Manual: approved, default Auto. Manual holds all agent saves and learned items
-  (including pinned saves) in the Inbox, except handoffs, which always go live immediately
-  (versioned).
+- D8 Auto/Manual: approved, default Auto. Manual holds ALL agent writes — saves, learned
+  items, edits, archives, pins, unpins, and skill v1/v2 proposals — in the Inbox, while
+  **handoffs** and **skill outcomes** (worked/failed) always go live immediately
+  (`commander` and system `importer` are never queued).
 - D9 absorption: the vault is the interim record; S8 imports it idempotently with
   identity, path and links (skipping `08-sessions/`, `01-law/21-AGENTS.md`, `README.md`,
   `.obsidian/`, `.trash/`, placing global rules/facts in shared scope and pinning a short
@@ -349,10 +359,11 @@ C:\Apps\yuzmemory\
 
 ## Next
 
-All plan decisions (D1-D11, real-use check numbers, Superpowers review decisions 1a-5a)
-and pre-expansion technical gaps (`MAP.md`, Citadel-concept `VERSION` rule, post-build
-`.agents-temp` archive rule) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md`
-are **LOCKED (read-only `+R`)**.
+All plan decisions (D1-D11, real-use check numbers, Superpowers review decisions 1a-5a,
+and checkpoint-map review decisions 1–2) and pre-expansion technical gaps (`MAP.md`,
+Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 7
+dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
+**LOCKED (read-only `+R`)**.
 
 1. Expand each of the 44 checkpoints into its single-action todo list
    (`plan\checkpoints\Sx.y-<checkpoint>.md`, starting with `S1.1`). No code until full
