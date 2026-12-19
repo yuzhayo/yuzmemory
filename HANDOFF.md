@@ -26,6 +26,29 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S3 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
+  hardened (`S3.1`–`S3.5`, 44 single-action todos total, committed & pushed):** Expanded
+  all 5 Phase S3 checkpoints from `S3-start-warm.md` into zero-guess micro-recipe todo
+  lists using `writing-plans`, `builder-check-prompt`, and
+  `verification-before-completion`: `S3.1-handoffs-schema-service.md` (9 todos),
+  `S3.2-hot-context-cap-pins.md` (9 todos), `S3.3-rest-api-context-parallel.md` (9
+  todos), `S3.4-cli-mcp-warm-start.md` (9 todos), and `S3.5-e2e-parallel-s3-demo.md` (8
+  todos). Fixed all 18 review + blind-executor dry-run catches (canonical 20-char UTC
+  `expires_at` normalization rejecting naive timestamps, empty `allowed_project_ids`
+  short-circuit avoiding SQLite `IN ()` error, blank-body `422` + missing-task `404` +
+  idempotent close + empty-history `[]`, exact header-inclusive `8000`-char additive
+  `HotContextConfig` budget sum `1800+960+2300+560+1000+1200+180 == 8000` with 2-pass
+  meter convergence, `_row_to_record` pin hydration + `is_archived=0` filter + pinned
+  `PUT /v1/records/{id}` cap guard, idempotent pin/unpin + `exclude_record_id`,
+  `build_hot_context` read-scope `403` guard + explicit `"shared"` deduplication,
+  `PIN_LOCK` `RLock` preventing pinned-save races, blank/`'shared'` handoff `422`,
+  per-thread `httpx.Client` in parallel stress test + PS5.1-safe Python `ThreadPoolExecutor`
+  in `demo-s3.ps1`, pin/unpin scope fullness without logging `context_loads`, shared
+  `argparse` parent parser for `--json` placement + exact text/JSON context output,
+  exact MCP tool signatures + AST check blocking `recall\`/`handoffs\` imports in
+  `cli\`/`mcp\`, `utf-8-sig` BOM stripping on `--body-file`, and live project-less warm
+  start + post-bump `0.2.5` test re-run). No source code written yet (**16/44 checkpoints
+  / 139 todos** pushed; 28 checkpoints remaining).
 - **Phase S2 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
   hardened (`S2.1`–`S2.6`, 53 single-action todos total, committed & pushed):** Expanded
   all 6 Phase S2 checkpoints from `S2-remember.md` into zero-guess micro-recipe todo
@@ -340,12 +363,12 @@ at once is normal load, with one service process owning writes.
 
 - Plan expansion milestone 2 in progress: **all 8 phase checkpoint maps (`S1`–`S8`, 44
   checkpoints)** are complete, reviewed (`22cd165`), dry-run hardened (`7421b96`), and
-  cleaned (`aaa4f63`). **Phase S1 todo lists (`S1.1`–`S1.5`, 42 todos)** are reviewed,
-  dry-run hardened, committed, and pushed (`2fde2b0`). **Phase S2 todo lists
-  (`S2.1`–`S2.6`, 53 todos)** are reviewed, dry-run hardened (all 18 catches fixed),
-  committed, and pushed (**11/44 checkpoints expanded, 95 todos total**). Remaining todo
-  lists: **33 checkpoints (`S3.1` through `S8.6`)**. Build has NOT started: no source
-  code, no `src`, `scripts`, `data` or `docs\journal.md`.
+  cleaned (`aaa4f63`). **Phase S1 (`S1.1`–`S1.5`, 42 todos, `2fde2b0`)**, **Phase S2
+  (`S2.1`–`S2.6`, 53 todos, `7fa62ae`)**, and **Phase S3 (`S3.1`–`S3.5`, 44 todos, all 18
+  review + dry-run catches fixed)** are reviewed, dry-run hardened, committed, and pushed
+  (**16/44 checkpoints / 139 todos pushed**). Remaining todo lists: **28 checkpoints
+  (`S4.1` through `S8.6`)**. Build has NOT started: no source code, no `src`, `scripts`,
+  `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -374,6 +397,11 @@ C:\Apps\yuzmemory\
       S2.5-cli-mcp-boundary.md           S2.5 todo list (10 todos)
       S2.6-e2e-restart-s2-demo.md        S2.6 todo list (8 todos)
       S3-start-warm.md                   Phase S3 checkpoint map (S3.1-S3.5)
+      S3.1-handoffs-schema-service.md    S3.1 todo list (9 todos)
+      S3.2-hot-context-cap-pins.md       S3.2 todo list (9 todos)
+      S3.3-rest-api-context-parallel.md  S3.3 todo list (9 todos)
+      S3.4-cli-mcp-warm-start.md         S3.4 todo list (9 todos)
+      S3.5-e2e-parallel-s3-demo.md       S3.5 todo list (8 todos)
       S4-push.md                         Phase S4 checkpoint map (S4.1-S4.5)
       S5-review.md                       Phase S5 checkpoint map (S5.1-S5.6)
       S6-learn.md                        Phase S6 checkpoint map (S6.1-S6.6)
@@ -414,10 +442,10 @@ Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 
 dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
 **LOCKED (read-only `+R`)**.
 
-1. Continue expanding remaining 33 checkpoint todo lists (`S3.1`–`S8.6`, starting with
-   Phase S3 `S3.1`–`S3.5`) using the zero-guess micro-recipe standard proven on Phases
-   S1–S2. Phases S1 (`2fde2b0`) and S2 are committed and pushed. No code until full
-   expansion is finished.
+1. Continue expanding remaining 28 checkpoint todo lists (`S4.1`–`S8.6`, starting with
+   Phase S4 `S4.1`–`S4.5`) using the zero-guess micro-recipe standard proven on Phases
+   S1–S3. Phases S1 (`2fde2b0`), S2 (`7fa62ae`), and S3 are committed and pushed. No code
+   until full expansion is finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.
