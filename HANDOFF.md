@@ -26,6 +26,31 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S4 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
+  hardened (`S4.1`–`S4.5`, 44 single-action todos total, committed & pushed):** Expanded
+  all 5 Phase S4 checkpoints from `S4-push.md` into zero-guess micro-recipe todo lists
+  following `01-law/23-yuzmemory-checkpoint-expansion.md` (`using-superpowers`,
+  `writing-plans`, `builder-check-prompt`, `verification-before-completion`):
+  `S4.1-settings-logs-store.md` (9 todos, `0.2.6`), `S4.2-auto-recall-engine.md` (9
+  todos, `0.2.7`), `S4.3-rest-api-cli-recall.md` (9 todos, `0.2.8`),
+  `S4.4-opencode-plugin-installer.md` (9 todos, `0.2.9`), and
+  `S4.5-e2e-live-opencode-s4-demo.md` (8 todos, `0.3.0`). Fixed all 18 review +
+  blind-executor dry-run catches (verified `node v26.12.1` native TS + zero npm deps,
+  defensive `redact_text` on `prompt_excerpt` & hit snippets inside `store\recall_repo.py`,
+  atomic `BEGIN IMMEDIATE` `insert_context_load_if_missing`, empty `allowed_project_ids`
+  `IN ()` guard, `'shared'` `422` + missing `404` pause validation, explicit `"fix"` /
+  `"fix it"` small-talk trap fixed while preserving `"fix the auth bug"`, strict
+  `sanitize_prompt` order stripping fenced code & stack traces BEFORE `600`-char slice,
+  SQLite FTS5 `bm25()` `min_score=0.0`, acyclic `Fts5SearchBackend` + pinned-ID dedupe,
+  single nonce-bound `wrap_untrusted` avoiding double-wrapping, `POST /v1/recall` strict
+  `404` vs plugin `fallback_to_shared`, commander-only pause endpoints + agent-scoped
+  `403` log guard, CLI Windows path resolution via `/v1/projects/resolve` before `PUT`,
+  post-success `/v1/search` telemetry with `channel="cli"|"mcp"`, async `context` hook
+  with `AbortSignal.timeout(2000)` + `OFFLINE_NOTICE` + paused hot-only delivery,
+  lossless Python `utf-8-sig` `install-plugin.ps1` preserving `obsidian-bridge`, offline
+  default `demo-s4.ps1` + `-LiveOpenCode` `ORBIT-7429` probe, and post-rollover `0.3.0`
+  re-verification). No source code written yet (**21/44 checkpoints / 183 todos** pushed;
+  23 checkpoints remaining).
 - **Phase S3 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
   hardened (`S3.1`–`S3.5`, 44 single-action todos total, committed & pushed):** Expanded
   all 5 Phase S3 checkpoints from `S3-start-warm.md` into zero-guess micro-recipe todo
@@ -364,11 +389,11 @@ at once is normal load, with one service process owning writes.
 - Plan expansion milestone 2 in progress: **all 8 phase checkpoint maps (`S1`–`S8`, 44
   checkpoints)** are complete, reviewed (`22cd165`), dry-run hardened (`7421b96`), and
   cleaned (`aaa4f63`). **Phase S1 (`S1.1`–`S1.5`, 42 todos, `2fde2b0`)**, **Phase S2
-  (`S2.1`–`S2.6`, 53 todos, `7fa62ae`)**, and **Phase S3 (`S3.1`–`S3.5`, 44 todos, all 18
-  review + dry-run catches fixed)** are reviewed, dry-run hardened, committed, and pushed
-  (**16/44 checkpoints / 139 todos pushed**). Remaining todo lists: **28 checkpoints
-  (`S4.1` through `S8.6`)**. Build has NOT started: no source code, no `src`, `scripts`,
-  `data` or `docs\journal.md`.
+  (`S2.1`–`S2.6`, 53 todos, `7fa62ae`)**, **Phase S3 (`S3.1`–`S3.5`, 44 todos,
+  `668914b`)**, and **Phase S4 (`S4.1`–`S4.5`, 44 todos, all 18 review + dry-run catches
+  fixed)** are reviewed, dry-run hardened, committed, and pushed (**21/44 checkpoints /
+  183 todos pushed**). Remaining todo lists: **23 checkpoints (`S5.1` through `S8.6`)**.
+  Build has NOT started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -403,6 +428,11 @@ C:\Apps\yuzmemory\
       S3.4-cli-mcp-warm-start.md         S3.4 todo list (9 todos)
       S3.5-e2e-parallel-s3-demo.md       S3.5 todo list (8 todos)
       S4-push.md                         Phase S4 checkpoint map (S4.1-S4.5)
+      S4.1-settings-logs-store.md        S4.1 todo list (9 todos)
+      S4.2-auto-recall-engine.md         S4.2 todo list (9 todos)
+      S4.3-rest-api-cli-recall.md        S4.3 todo list (9 todos)
+      S4.4-opencode-plugin-installer.md  S4.4 todo list (9 todos)
+      S4.5-e2e-live-opencode-s4-demo.md  S4.5 todo list (8 todos)
       S5-review.md                       Phase S5 checkpoint map (S5.1-S5.6)
       S6-learn.md                        Phase S6 checkpoint map (S6.1-S6.6)
       S7-tidy.md                         Phase S7 checkpoint map (S7.1-S7.5)
@@ -442,10 +472,12 @@ Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 
 dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
 **LOCKED (read-only `+R`)**.
 
-1. Continue expanding remaining 28 checkpoint todo lists (`S4.1`–`S8.6`, starting with
-   Phase S4 `S4.1`–`S4.5`) using the zero-guess micro-recipe standard proven on Phases
-   S1–S3. Phases S1 (`2fde2b0`), S2 (`7fa62ae`), and S3 are committed and pushed. No code
-   until full expansion is finished.
+1. Continue expanding remaining 23 checkpoint todo lists (`S5.1`–`S8.6`, starting with
+   Phase S5 `S5.1`–`S5.6`, reading `frontend-design` skill for UI checkpoints
+   `S5.3`–`S5.5`) using the zero-guess micro-recipe standard proven on Phases S1–S4
+   (`01-law/23-yuzmemory-checkpoint-expansion.md`). Phases S1 (`2fde2b0`), S2 (`7fa62ae`),
+   S3 (`668914b`), and S4 are committed and pushed. No code until full expansion is
+   finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.
