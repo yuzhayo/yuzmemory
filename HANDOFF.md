@@ -26,6 +26,23 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S1 todo lists expanded, reviewed, and micro-recipe hardened (`S1.1`–`S1.5`,
+  42 single-action todos total, committed & pushed):** Expanded all 5 Phase S1
+  checkpoints from `S1-foundation.md` into zero-guess single-action todo lists using
+  `writing-plans`, `builder-check-prompt`, and `verification-before-completion`:
+  `S1.1-scaffold-version-demo.md` (9 todos), `S1.2-store-migrations-boundary.md` (8
+  todos), `S1.3-api-health-lifecycle.md` (9 todos), `S1.4-crash-backup-restore.md` (8
+  todos), and `S1.5-autostart-s1-demo.md` (8 todos). Fixed 12 review bugs plus all 19
+  blind-executor micro-recipe catches (offline `pip download` + `setuptools`/`wheel` +
+  SHA-256 lockfile recipe, `.gitignore` `*.egg-info/`, BOM-free LF `VERSION` writes via
+  `WriteAllText`, `$PSScriptRoot\..` `.venv` resolution, explicit `contextlib.closing`
+  SQLite handle release, `isolation_level=None` + `complete_statement` migrations, exact
+  3-rule AST boundary checker, FastAPI `lifespan` + pinned error codes, PS5.1
+  `Get-CimInstance Win32_Process` PID-reuse guard, `-ErrorAction SilentlyContinue` +
+  `-UseBasicParsing`, detached log redirection, microsecond backup filenames, `-wal`/
+  `-shm` restore cleanup + `-ToScratch` main-DB guard, non-interactive `schtasks /F` +
+  exact Startup `.cmd` fallback, 8-slot `demo-s1.ps1` contract, and annotated
+  `phase-1-pass` tag push). No source code written yet.
 - **Stale documentation cleanup:** Synced stale wording in `HANDOFF.md`,
   `plan\checkpoints\S3-start-warm.md`, `S5-review.md`, `S7-tidy.md`,
   `.opencode\agents\yuzmemory.md`, and Obsidian (`04-where-things-are.md`,
@@ -301,13 +318,13 @@ at once is normal load, with one service process owning writes.
 
 ## In flight
 
-- Plan expansion milestone 1 complete, reviewed, and dry-run hardened: **all 8 phase
-  checkpoint maps (`S1`–`S8`, 44 checkpoints total)** are written, patched with Claude's
-  11 Superpowers review fixes + 2 commander decisions (`22cd165`), hardened with all 7
-  dry-run simulation catches (`7421b96`), and synced across repo and Obsidian docs.
-  Checkpoint todo lists (`plan\checkpoints\Sx.y-<checkpoint>.md`) are NOT written yet.
-  Build has NOT started: no source code, no `src`, `scripts`, `data` or
-  `docs\journal.md`.
+- Plan expansion milestone 2 in progress: **all 8 phase checkpoint maps (`S1`–`S8`, 44
+  checkpoints)** are complete, reviewed (`22cd165`), dry-run hardened (`7421b96`), and
+  cleaned (`aaa4f63`). **Phase S1 todo lists (`S1.1`–`S1.5`, 5 of 44 checkpoints, 42
+  single-action micro-recipe todos)** are reviewed, dry-run hardened (12 review bugs +
+  19 blind-executor catches fixed), committed, and pushed. Remaining todo lists: **39
+  checkpoints (`S2.1` through `S8.6`)**. Build has NOT started: no source code, no `src`,
+  `scripts`, `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -322,14 +339,19 @@ C:\Apps\yuzmemory\
     00-goal.md               LOCKED (read-only +R)
     01-skeleton.md           LOCKED (read-only +R): eight phases S1-S8
     checkpoints\
-      S1-foundation.md       Phase S1 checkpoint map (S1.1-S1.5)
-      S2-remember.md         Phase S2 checkpoint map (S2.1-S2.6)
-      S3-start-warm.md       Phase S3 checkpoint map (S3.1-S3.5)
-      S4-push.md             Phase S4 checkpoint map (S4.1-S4.5)
-      S5-review.md           Phase S5 checkpoint map (S5.1-S5.6)
-      S6-learn.md            Phase S6 checkpoint map (S6.1-S6.6)
-      S7-tidy.md             Phase S7 checkpoint map (S7.1-S7.5)
-      S8-absorb-and-ship.md  Phase S8 checkpoint map (S8.1-S8.6)
+      S1-foundation.md                  Phase S1 checkpoint map (S1.1-S1.5)
+      S1.1-scaffold-version-demo.md     S1.1 todo list (9 todos)
+      S1.2-store-migrations-boundary.md S1.2 todo list (8 todos)
+      S1.3-api-health-lifecycle.md      S1.3 todo list (9 todos)
+      S1.4-crash-backup-restore.md      S1.4 todo list (8 todos)
+      S1.5-autostart-s1-demo.md         S1.5 todo list (8 todos)
+      S2-remember.md                    Phase S2 checkpoint map (S2.1-S2.6)
+      S3-start-warm.md                  Phase S3 checkpoint map (S3.1-S3.5)
+      S4-push.md                        Phase S4 checkpoint map (S4.1-S4.5)
+      S5-review.md                      Phase S5 checkpoint map (S5.1-S5.6)
+      S6-learn.md                       Phase S6 checkpoint map (S6.1-S6.6)
+      S7-tidy.md                        Phase S7 checkpoint map (S7.1-S7.5)
+      S8-absorb-and-ship.md             Phase S8 checkpoint map (S8.1-S8.6)
 ```
 
 ## Decisions status
@@ -365,9 +387,10 @@ Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 
 dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
 **LOCKED (read-only `+R`)**.
 
-1. Expand each of the 44 checkpoints into its single-action todo list
-   (`plan\checkpoints\Sx.y-<checkpoint>.md`, starting with `S1.1`). No code until full
-   expansion is finished.
+1. Continue expanding remaining 39 checkpoint todo lists (`S2.1`–`S8.6`, starting with
+   Phase S2 `S2.1`–`S2.6`) using the zero-guess micro-recipe standard proven on Phase S1.
+   Phase S1 (`S1.1`–`S1.5`) is committed and pushed. No code until full expansion is
+   finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.
