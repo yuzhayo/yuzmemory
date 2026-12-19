@@ -26,6 +26,34 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S5 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
+  hardened (`S5.1`–`S5.6`, 54 single-action todos total, committed & pushed):** Expanded
+  all 6 Phase S5 checkpoints from `S5-review.md` into zero-guess micro-recipe todo lists
+  following `01-law/23-yuzmemory-checkpoint-expansion.md` (`using-superpowers`,
+  `writing-plans`, `builder-check-prompt`, `verification-before-completion`, plus fresh
+  two-pass `frontend-design` drafting-ledger spec for `S5.2`–`S5.5`):
+  `S5.1-timeline-undo-purge-api.md` (10 todos, `0.3.1`), `S5.2-web-shell-htmx-timeline.md`
+  (9 todos, `0.3.2`), `S5.3-memory-screen-test-recall.md` (9 todos, `0.3.3`),
+  `S5.4-agents-projects-screen.md` (9 todos, `0.3.4`), `S5.5-health-backup-screen.md`
+  (9 todos, `0.3.5`), and `S5.6-e2e-dashboard-s5-demo.md` (8 todos, `0.3.6`). Fixed all
+  18 review + blind-executor dry-run catches (async `httpx.AsyncClient` `WebApiClient`
+  with `ASGITransport` in `TestClient` and real loopback in Uvicorn preventing
+  single-worker deadlocks, hash-pinned `jinja2` + `python-multipart` in
+  `requirements.lock`, committed SHA-256-verified `htmx.org@2.0.4` + zero external URL
+  guard, htmx 2.x `responseHandling` meta config so `400`/`409`/`422`/`423` inline alerts
+  swap cleanly, atomic `undo_id` returned on `PUT /v1/records/{id}` / `/archive` /
+  `/unpin`, exact `GET /v1/records` & `POST /v1/search` `scope` filter matrix,
+  `unarchive_record_row` re-indexing `records_fts` + cap-safe `was_pinned` restore,
+  transactional 7-table `PurgeRegistry` purging inbound+outbound `record_links` &
+  scrubbing `recall_logs` JSON snippets, idempotent `source_key` S2–S4 timeline backfill,
+  `backups_dir = db_path.parent / "backups"` scratch isolation + missing-dir `last_backup=None`,
+  `409 agent_already_exists` mapping, `await request.form()` checkbox parsing so empty
+  `allowed_projects` never 422s, `Cache-Control: no-store` one-time token reveal,
+  Jinja2 XSS escaping + zero secret echo, HTTP-only "Test recall" `dry_run=True`,
+  distinctive daylight drafting-ledger `frontend-design` palette/typography, self-contained
+  `S5.1.3` migration check, and real-Uvicorn 12-slot `demo-s5.ps1` + post-bump `0.3.6`
+  re-verification). No source code written yet (**27/44 checkpoints / 237 todos** pushed;
+  17 checkpoints remaining).
 - **Phase S4 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
   hardened (`S4.1`–`S4.5`, 44 single-action todos total, committed & pushed):** Expanded
   all 5 Phase S4 checkpoints from `S4-push.md` into zero-guess micro-recipe todo lists
@@ -390,10 +418,11 @@ at once is normal load, with one service process owning writes.
   checkpoints)** are complete, reviewed (`22cd165`), dry-run hardened (`7421b96`), and
   cleaned (`aaa4f63`). **Phase S1 (`S1.1`–`S1.5`, 42 todos, `2fde2b0`)**, **Phase S2
   (`S2.1`–`S2.6`, 53 todos, `7fa62ae`)**, **Phase S3 (`S3.1`–`S3.5`, 44 todos,
-  `668914b`)**, and **Phase S4 (`S4.1`–`S4.5`, 44 todos, all 18 review + dry-run catches
-  fixed)** are reviewed, dry-run hardened, committed, and pushed (**21/44 checkpoints /
-  183 todos pushed**). Remaining todo lists: **23 checkpoints (`S5.1` through `S8.6`)**.
-  Build has NOT started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
+  `668914b`)**, **Phase S4 (`S4.1`–`S4.5`, 44 todos, `370e0d2`)**, and **Phase S5
+  (`S5.1`–`S5.6`, 54 todos, all 18 review + dry-run catches fixed)** are reviewed,
+  dry-run hardened, committed, and pushed (**27/44 checkpoints / 237 todos pushed**).
+  Remaining todo lists: **17 checkpoints (`S6.1` through `S8.6`)**. Build has NOT
+  started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -434,6 +463,12 @@ C:\Apps\yuzmemory\
       S4.4-opencode-plugin-installer.md  S4.4 todo list (9 todos)
       S4.5-e2e-live-opencode-s4-demo.md  S4.5 todo list (8 todos)
       S5-review.md                       Phase S5 checkpoint map (S5.1-S5.6)
+      S5.1-timeline-undo-purge-api.md    S5.1 todo list (10 todos)
+      S5.2-web-shell-htmx-timeline.md    S5.2 todo list (9 todos)
+      S5.3-memory-screen-test-recall.md  S5.3 todo list (9 todos)
+      S5.4-agents-projects-screen.md     S5.4 todo list (9 todos)
+      S5.5-health-backup-screen.md       S5.5 todo list (9 todos)
+      S5.6-e2e-dashboard-s5-demo.md      S5.6 todo list (8 todos)
       S6-learn.md                        Phase S6 checkpoint map (S6.1-S6.6)
       S7-tidy.md                         Phase S7 checkpoint map (S7.1-S7.5)
       S8-absorb-and-ship.md              Phase S8 checkpoint map (S8.1-S8.6)
@@ -472,12 +507,12 @@ Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 
 dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
 **LOCKED (read-only `+R`)**.
 
-1. Continue expanding remaining 23 checkpoint todo lists (`S5.1`–`S8.6`, starting with
-   Phase S5 `S5.1`–`S5.6`, reading `frontend-design` skill for UI checkpoints
-   `S5.3`–`S5.5`) using the zero-guess micro-recipe standard proven on Phases S1–S4
+1. Continue expanding remaining 17 checkpoint todo lists (`S6.1`–`S8.6`, starting with
+   Phase S6 `S6.1`–`S6.6`, reading `frontend-design` skill for UI checkpoint `S6.4`)
+   using the zero-guess micro-recipe standard proven on Phases S1–S5
    (`01-law/23-yuzmemory-checkpoint-expansion.md`). Phases S1 (`2fde2b0`), S2 (`7fa62ae`),
-   S3 (`668914b`), and S4 are committed and pushed. No code until full expansion is
-   finished.
+   S3 (`668914b`), S4 (`370e0d2`), and S5 are committed and pushed. No code until full
+   expansion is finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.
