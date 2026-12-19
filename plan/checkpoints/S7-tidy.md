@@ -131,9 +131,9 @@ UTF-8 without BOM, LF endings, no `&&`).
 
 ## Checkpoint Interfaces (cross-checkpoint contracts)
 
-- **`S7.1 -> S7.2`:** `tidy.detector.scan_candidates(project_id: str | None) -> TidyPlan` (`duplicates: list[DuplicatePair]`, `stale_items: list[StaleCandidate]`, `hot_unpins: list[HotUnpinCandidate]`, `skipped_locked: list[str]`).
-- **`S7.2 -> S7.3`:** `tidy.operations.merge_records(survivor_id, absorbed_id, actor) -> MergeResult`; `undo_merge(merge_id, actor)`; `archive_stale_item(record_id, actor) -> UndoToken`; `unpin_stale_hot_item(record_id, actor) -> UndoToken` (all lock-checked and history-preserving).
-- **`S7.3 -> S7.4`:** `tidy.runner.run_tidy(project_id: str | None, dry_run: bool = False) -> TidyRunSummary` (routes via S6 `inbox.router.get_mode()` to apply-with-undo in Auto or queue-proposal in Manual).
+- **`S7.1 -> S7.2`:** `tidy.detector.scan_candidates(db_path, *, project_id: str | None = None) -> TidyPlan` (`duplicates: list[DuplicatePair]`, `stale_items: list[StaleCandidate]`, `hot_unpins: list[HotUnpinCandidate]`, `skipped_locked: list[str]`).
+- **`S7.2 -> S7.3`:** `tidy.operations.merge_records(db_path, survivor_id, absorbed_id, *, actor="tidy", actor_role="agent", session_id=None) -> MergeResult`; `resolve_survivor_id(db_path, record_id) -> str`; `undo_merge(db_path, principal, merge_id) -> dict`; `archive_stale_item(db_path, record_id, *, actor="tidy", actor_role="agent") -> str` (returns `undo_id`); `retire_stale_skill(db_path, skill_id, *, actor="tidy", actor_role="agent") -> str` (returns `undo_id`); `unpin_stale_hot_item(db_path, record_id, *, actor="tidy", actor_role="agent") -> str` (returns `undo_id`, all lock-checked and history-preserving).
+- **`S7.3 -> S7.4`:** `tidy.runner.run_tidy(db_path, principal, *, project_id: str | None = None, dry_run: bool = False) -> TidyRunSummary` (routes via S6 `inbox.router.get_mode()` to apply-with-undo in Auto or queue-proposal in Manual).
 - **`S7.4 -> S7.5`:** REST endpoints `/v1/tidy/run`, `/v1/tidy/preview`, `/v1/tidy/runs`, `/v1/tidy/merges/{id}/undo`; CLI `yuzmemory tidy run|preview|status`; MCP `tidy_preview`/`tidy_run`; Inbox UI htmx approve/reject/undo controls for tidy items.
 - **`S7.5 -> S8`:** Matches locked `01-skeleton.md` `S7 -> S8` handoff verbatim: duplicate detection, lock-respecting merge and archive with undo, hot-tier unpinning under cap pressure with undo, and clean data ready for S8's idempotent filtered vault import.
 

@@ -26,6 +26,23 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phases S2–S7 audit Should-Fix items patched (6 items across 11 plan files, committed
+  & pushed):**
+  1. `S2.3.5`: extended `assert_no_secrets` to cover `stable_id`, `links`, and `session_id`.
+  2. `S2.5` & `S8.1`: expanded `test_s2_boundary.py` AST guard to block all server-side
+     storage/domain packages (`store`, `records`, `security`, `handoffs`, `recall`,
+     `skills`, `inbox`, `tidy`, `importer`, `eval`) from `cli\`/`mcp\`, and removed
+     `S8.1`'s contradictory `api\` restriction.
+  3. `S4.4.1`: clarified `YUZMEMORY_TEST_PORT` -> `YUZMEMORY_PORT` handoff to
+     `verify_plugin.ts`.
+  4. `S6.2.5`: pinned `422 invalid_approve_unpinned` for `approve_unpinned=True` on
+     `record_pin` proposals.
+  5. `S6.5.5`: pinned `.venv\Scripts\yuzmemory.exe` and timestamped `.bak` backup naming
+     in `install-playbook.ps1`.
+  6. `S7.2.5`, `S7.3.4`, & overview maps (`S3`, `S4`, `S7`): added lock-safe
+     `retire_stale_skill` + `target_type` dispatch for `StaleCandidate(target_type="skill")`
+     and synced `Checkpoint Interfaces` across `S3-start-warm.md`, `S4-push.md`, and
+     `S7-tidy.md`.
 - **All 8 audit blockers fixed across S1–S8 (`16` plan files updated, verified `0`
   blocker pattern hits, committed & pushed):** Resolved all 8 verified blockers from the
   independent Claude + Gemini audits (plus 3 related `S6.2`/`S8.1` catches):
