@@ -26,6 +26,29 @@ vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Phase S6 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
+  hardened (`S6.1`–`S6.6`, 56 single-action todos total, committed & pushed):** Expanded
+  all 6 Phase S6 checkpoints from `S6-learn.md` into zero-guess micro-recipe todo lists
+  following `01-law/23-yuzmemory-checkpoint-expansion.md` (`using-superpowers`,
+  `writing-plans`, `builder-check-prompt`, `verification-before-completion`, plus fresh
+  `frontend-design` drafting-ledger spec for `S6.4`):
+  `S6.1-skills-schema-outcomes-locks.md` (10 todos, `0.3.7`),
+  `S6.2-auto-manual-inbox-router.md` (9 todos, `0.3.8`),
+  `S6.3-skill-index-api-doors.md` (10 todos, `0.3.9`),
+  `S6.4-inbox-skills-health-ui.md` (10 todos, `0.4.0` bounded rollover),
+  `S6.5-canonical-playbook.md` (9 todos, `0.4.1`), and
+  `S6.6-e2e-learning-s6-demo.md` (8 todos, `0.4.2`). Fixed all 8 blind-executor dry-run
+  catches (`UNIQUE(project_id, name_norm)` -> `409 skill_already_exists` mapping,
+  `sqlite_master` pre-0006 guards in S6 `PURGE_REGISTRY` handlers & `list_active_skills`
+  with project-first ordering, built-in `record_save` undo handler registered directly in
+  `records\undo.py`, `approve_proposal` stale-marking on `skill_already_exists` collisions
+  and non-mutation on failed apply, HTTP `202` handling in `YuzMemoryHttpClient` & CLI
+  queued-proposal output, dedicated `POST /skills/{id}/proposals/{proposal_id}/approve|reject`
+  routes returning refreshed `partials\skill_detail.html` in place, S5.5 mode-switch test
+  sync + `web\` AST guard extended with `skills`/`inbox`, `IndexOf`-based marker slicing
+  in `install-playbook.ps1` immune to regex `$` interpolation, and bounded max-3-tries
+  `-LiveOpenCode` probe). No source code written yet (**33/44 checkpoints / 293 todos**
+  pushed; 11 checkpoints remaining).
 - **Phase S5 zero-guess micro-recipe todo lists expanded, reviewed, and dry-run
   hardened (`S5.1`–`S5.6`, 54 single-action todos total, committed & pushed):** Expanded
   all 6 Phase S5 checkpoints from `S5-review.md` into zero-guess micro-recipe todo lists
@@ -418,11 +441,12 @@ at once is normal load, with one service process owning writes.
   checkpoints)** are complete, reviewed (`22cd165`), dry-run hardened (`7421b96`), and
   cleaned (`aaa4f63`). **Phase S1 (`S1.1`–`S1.5`, 42 todos, `2fde2b0`)**, **Phase S2
   (`S2.1`–`S2.6`, 53 todos, `7fa62ae`)**, **Phase S3 (`S3.1`–`S3.5`, 44 todos,
-  `668914b`)**, **Phase S4 (`S4.1`–`S4.5`, 44 todos, `370e0d2`)**, and **Phase S5
-  (`S5.1`–`S5.6`, 54 todos, all 18 review + dry-run catches fixed)** are reviewed,
-  dry-run hardened, committed, and pushed (**27/44 checkpoints / 237 todos pushed**).
-  Remaining todo lists: **17 checkpoints (`S6.1` through `S8.6`)**. Build has NOT
-  started: no source code, no `src`, `scripts`, `data` or `docs\journal.md`.
+  `668914b`)**, **Phase S4 (`S4.1`–`S4.5`, 44 todos, `370e0d2`)**, **Phase S5
+  (`S5.1`–`S5.6`, 54 todos, `4dedad8`)**, and **Phase S6 (`S6.1`–`S6.6`, 56 todos, all 8
+  dry-run catches fixed)** are reviewed, dry-run hardened, committed, and pushed
+  (**33/44 checkpoints / 293 todos pushed**). Remaining todo lists: **11 checkpoints
+  (`S7.1` through `S8.6`)**. Build has NOT started: no source code, no `src`, `scripts`,
+  `data` or `docs\journal.md`.
 - The `yuzmemory` OpenCode agent at `.opencode\agents\yuzmemory.md` carries the manual:
   expansion brief, task loop, safety and build rules. Select it for plan or build work.
 - The old plan and the review bundle are gone from the working tree; they live in git tag `plan-archive-2026-12-18`. Do not read or execute them in build sessions.
@@ -470,6 +494,12 @@ C:\Apps\yuzmemory\
       S5.5-health-backup-screen.md       S5.5 todo list (9 todos)
       S5.6-e2e-dashboard-s5-demo.md      S5.6 todo list (8 todos)
       S6-learn.md                        Phase S6 checkpoint map (S6.1-S6.6)
+      S6.1-skills-schema-outcomes-locks.md S6.1 todo list (10 todos)
+      S6.2-auto-manual-inbox-router.md   S6.2 todo list (9 todos)
+      S6.3-skill-index-api-doors.md      S6.3 todo list (10 todos)
+      S6.4-inbox-skills-health-ui.md     S6.4 todo list (10 todos)
+      S6.5-canonical-playbook.md         S6.5 todo list (9 todos)
+      S6.6-e2e-learning-s6-demo.md       S6.6 todo list (8 todos)
       S7-tidy.md                         Phase S7 checkpoint map (S7.1-S7.5)
       S8-absorb-and-ship.md              Phase S8 checkpoint map (S8.1-S8.6)
 ```
@@ -507,12 +537,11 @@ Citadel-concept `VERSION` rule, post-build `.agents-temp` archive rule, and all 
 dry-run catches) are closed, and `plan\00-goal.md` + `plan\01-skeleton.md` are
 **LOCKED (read-only `+R`)**.
 
-1. Continue expanding remaining 17 checkpoint todo lists (`S6.1`–`S8.6`, starting with
-   Phase S6 `S6.1`–`S6.6`, reading `frontend-design` skill for UI checkpoint `S6.4`)
-   using the zero-guess micro-recipe standard proven on Phases S1–S5
-   (`01-law/23-yuzmemory-checkpoint-expansion.md`). Phases S1 (`2fde2b0`), S2 (`7fa62ae`),
-   S3 (`668914b`), S4 (`370e0d2`), and S5 are committed and pushed. No code until full
-   expansion is finished.
+1. Continue expanding remaining 11 checkpoint todo lists (`S7.1`–`S8.6`, starting with
+   Phase S7 `S7.1`–`S7.5`, `VERSION` `0.4.3`–`0.4.7`) using the zero-guess micro-recipe
+   standard proven on Phases S1–S6 (`01-law/23-yuzmemory-checkpoint-expansion.md`).
+   Phases S1 (`2fde2b0`), S2 (`7fa62ae`), S3 (`668914b`), S4 (`370e0d2`), S5 (`4dedad8`),
+   and S6 are committed and pushed. No code until full expansion is finished.
 2. A different agent reviews the expanded checkpoints and todos against the locked goal
    and skeleton; fix anything it finds.
 3. Then the build starts, and stops at the end of every phase demo to report.

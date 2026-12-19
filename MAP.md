@@ -51,6 +51,12 @@ C:\Apps\yuzmemory\
       S5.5-health-backup-screen.md      S5.5 todo list (9 todos: S5.5.1-S5.5.9)
       S5.6-e2e-dashboard-s5-demo.md     S5.6 todo list (8 todos: S5.6.1-S5.6.8)
       S6-learn.md                       Phase S6 checkpoint map (S6.1-S6.6)
+      S6.1-skills-schema-outcomes-locks.md S6.1 todo list (10 todos: S6.1.1-S6.1.10)
+      S6.2-auto-manual-inbox-router.md  S6.2 todo list (9 todos: S6.2.1-S6.2.9)
+      S6.3-skill-index-api-doors.md     S6.3 todo list (10 todos: S6.3.1-S6.3.10)
+      S6.4-inbox-skills-health-ui.md    S6.4 todo list (10 todos: S6.4.1-S6.4.10)
+      S6.5-canonical-playbook.md        S6.5 todo list (9 todos: S6.5.1-S6.5.9)
+      S6.6-e2e-learning-s6-demo.md      S6.6 todo list (8 todos: S6.6.1-S6.6.8)
       S7-tidy.md                        Phase S7 checkpoint map (S7.1-S7.5)
       S8-absorb-and-ship.md             Phase S8 checkpoint map (S8.1-S8.6)
   .agents-temp\                   [git-ignored] Scratch test DBs and post-build archived checkpoints
