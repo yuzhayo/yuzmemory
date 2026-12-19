@@ -25,6 +25,26 @@ work with him: vault `01-law\06-operator.md`.
 
 ## What changed 2026-12-19
 
+- **Dry-run simulation catches patched across S1–S8 checkpoint maps:** Traced 7
+  end-to-end runtime scenarios across all 8 maps (`S1`–`S8`, 44 checkpoints) and patched
+  all 7 runtime catches directly into their owning maps before todo expansion:
+  (1) `POST /v1/recall` records one `context_loads` row (`channel='plugin'`) on the first
+  non-`dry_run` turn of each new `session_id` (S3.3/S4.2/S4.3/S8.5);
+  (2) `yuzmemory context` mints/prints `session_id` when omitted, and CLI commands honor
+  `--session-id` / `YUZMEMORY_SESSION_ID` (S2.5/S3.4/S6.3/S6.5);
+  (3) strict write pipeline order `Auth/Scope -> Secret Guard -> Commander Lock ->
+  Auto/Manual Router`, re-check lock/deleted state (`stale`) on Inbox approval, plus
+  `approve_unpinned` fallback for over-cap pinned saves (S6.2/S6.4);
+  (4) `record_links` (outbound & inbound) added as the 7th seeded table in S5.1's
+  `PurgeRegistry`;
+  (5) acyclic import DAG: `recall\hot_context.py` reads `store\` repos directly instead
+  of `records\service.py` so `records\undo.py` calls pin/unpin cleanly (S3.2/S5.1);
+  (6) `YUZMEMORY_PORT` override across `start.ps1`, `cli`, `mcp`, `plugin`, and
+  `final-scenario.ps1 -CleanClone` so live port `6699` is never disturbed (S1.3/S2.5/
+  S4.4/S8.4);
+  (7) exact S8.6 release sequence: tag & push `v1.0.0` -> verify `git ls-tree` ->
+  `archive-plan.ps1` -> commit/push plan-only removal + `MAP.md` chore commit so `git
+  status` ends clean.
 - **Checkpoint-map review fixes applied (Claude Superpowers review + 2 commander
   decisions):** Applied all 11 map fixes and cross-phase failure-mode fixes across
   `plan\checkpoints\S1-foundation.md` through `S8-absorb-and-ship.md` (corrected total:

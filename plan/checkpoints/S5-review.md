@@ -67,10 +67,13 @@ rule 3), `httpx`, pytest, PowerShell 5.1 (ASCII-only, UTF-8 without BOM, LF endi
 - `src\yuzmemory\records\timeline.py` & `undo.py` — shared `emit_timeline_event(actor,
   action, target_type, target_id, summary, undo_id=None)` contract used by `records\`,
   `handoffs\`, `skills\`, `inbox\`, `tidy\`, and `importer\`; undoable reversal logic
-  for edits, archives, and unpins (single generic undo engine that S7 merge-undo joins);
-  confirmed permanent owner hard-delete invoking `PurgeRegistry` (seeded in S5.1 with
-  `records`, `record_versions`, `records_fts`, `timeline_events` body text,
-  `undo_actions`, and `recall_logs` snippets; S6.1 and S7.2 register their tables).
+  for edits, archives, and unpins (single generic undo engine that S7 merge-undo joins;
+  unpin undo calls `recall\hot_context.py` cleanly with zero circular import because
+  `recall\` reads `store\` repos directly); confirmed permanent owner hard-delete
+  invoking `PurgeRegistry` (seeded in S5.1 with 7 tables: `records`, `record_versions`,
+  `record_links` [outbound and inbound `stable_id` links], `records_fts`,
+  `timeline_events` body text, `undo_actions`, and `recall_logs` snippets; S6.1 and S7.2
+  register their tables).
 - `src\yuzmemory\api\timeline_routes.py`, `agents_routes.py`, `health_routes.py` — REST
   JSON endpoints on `127.0.0.1:6699` for chronological timeline, undo, hard-delete with
   confirmation, agent create/scope/revoke, project auto-recall toggle, health counts,
@@ -93,11 +96,12 @@ rule 3), `httpx`, pytest, PowerShell 5.1 (ASCII-only, UTF-8 without BOM, LF endi
 
 1. **Unconfirmed or partial owner hard-delete:** Hard-delete without the explicit
    confirmation parameter must be refused; confirmed hard-delete must permanently purge
-   every table registered in `PurgeRegistry` (seeded in S5.1 with `records`,
-   `record_versions`, `records_fts`, `timeline_events` body text, `undo_actions`, and
-   `recall_logs` snippets; joined by S6.1 `inbox_proposals`/`citations` and S7.2
-   `record_merges`), never undoable, while displaying a clear notice that earlier backup
-   files may still hold older snapshots. *(Owned by `S5.1`, verified via UI in `S5.3`)*
+   every table registered in `PurgeRegistry` (seeded in S5.1 with 7 tables: `records`,
+   `record_versions`, `record_links` [outbound and inbound `stable_id` links],
+   `records_fts`, `timeline_events` body text, `undo_actions`, and `recall_logs`
+   snippets; joined by S6.1 `inbox_proposals`/`citations` and S7.2 `record_merges`),
+   never undoable, while displaying a clear notice that earlier backup files may still
+   hold older snapshots. *(Owned by `S5.1`, verified via UI in `S5.3`)*
 2. **Secret smuggled via dashboard edit form:** Submitting a token, API key, or password
    in the Memory edit form must be rejected by S2's secret guard with an inline plain
    error, keeping the prior version intact and logging zero secret text. *(Owned by
@@ -120,7 +124,7 @@ rule 3), `httpx`, pytest, PowerShell 5.1 (ASCII-only, UTF-8 without BOM, LF endi
 
 | ID | Checkpoint | Takes from | Creates state | Hands to | Done-when (command-verifiable) |
 |---|---|---|---|---|---|
-| `S5.1` | Failing `demo-s5.ps1`, migration `0005_timeline_and_undo.sql`, shared timeline contract + backfill, generic undo, and `PurgeRegistry` hard-delete | `S4.5` handoff (recall engine, pause state, recall logs, API) | Failing `scripts\demo-s5.ps1`; `0005_timeline_and_undo.sql` (untouched `0001`–`0004`); `store\timeline_repo.py` & `store\purge_registry.py`; `records\timeline.py` (`emit_timeline_event` contract + S2–S4 backfill) & `records\undo.py` (generic undo engine for edits/archives/unpins; confirmed permanent hard-delete invoking `PurgeRegistry` across `records`, `record_versions`, `records_fts`, `timeline_events`, `undo_actions`, and `recall_logs`); REST API routes for timeline, undo, hard-delete, extending S2.4's agent/project management routes, health counts, and "Backup now" | `S5.2`: tested timeline, backfill, undo, `PurgeRegistry` hard-delete, and management API layer | `powershell -NoProfile -File scripts\test.ps1 -Filter "s5_timeline_undo_delete or s1_boundary"` passes (timeline orders agent actions chronologically & backfills S2–S4 writes; edit/archive/unpin undo cleanly; unconfirmed hard-delete refused; confirmed hard-delete permanently purges all 6 seeded tables in `PurgeRegistry`; 0 DB calls outside `store\`); `scripts\demo-s5.ps1` exits non-zero (expected red) |
+| `S5.1` | Failing `demo-s5.ps1`, migration `0005_timeline_and_undo.sql`, shared timeline contract + backfill, generic undo, and `PurgeRegistry` hard-delete | `S4.5` handoff (recall engine, pause state, recall logs, API) | Failing `scripts\demo-s5.ps1`; `0005_timeline_and_undo.sql` (untouched `0001`–`0004`); `store\timeline_repo.py` & `store\purge_registry.py`; `records\timeline.py` (`emit_timeline_event` contract + S2–S4 backfill) & `records\undo.py` (generic undo engine for edits/archives/unpins — calls `recall\hot_context.py` cleanly with zero circular import; confirmed permanent hard-delete invoking `PurgeRegistry` across 7 seeded tables: `records`, `record_versions`, `record_links` [outbound & inbound], `records_fts`, `timeline_events`, `undo_actions`, and `recall_logs`); REST API routes for timeline, undo, hard-delete, extending S2.4's agent/project management routes, health counts, and "Backup now" | `S5.2`: tested timeline, backfill, undo, `PurgeRegistry` hard-delete, and management API layer | `powershell -NoProfile -File scripts\test.ps1 -Filter "s5_timeline_undo_delete or s1_boundary"` passes (timeline orders agent actions chronologically & backfills S2–S4 writes; edit/archive/unpin undo cleanly with zero circular imports; unconfirmed hard-delete refused; confirmed hard-delete permanently purges all 7 seeded tables in `PurgeRegistry` including outbound/inbound `record_links`; 0 DB calls outside `store\`); `scripts\demo-s5.ps1` exits non-zero (expected red) |
 | `S5.2` | Server-rendered dashboard shell (`web\`), vendored offline htmx, chronological timeline page, and `web\` boundary check | `S5.1` timeline/management API + `frontend-design` skill | `src\yuzmemory\web\` (`client.py`, `routes.py`, `templates\base.html`, `timeline.html`, `static\htmx.min.js` with checksum verified, `static\styles.css`) mounted on `127.0.0.1:6699`; plain-language chronological timeline view; nav links ready for Memory, Agents & Projects, Health (and S6 placeholders disabled/omitted); `tests\test_s5_boundary.py` proving `web\` never imports `store\` | `S5.3`: working offline-safe dashboard shell and timeline screen strictly backed by `api\` | `powershell -NoProfile -File scripts\test.ps1 -Filter "s5_boundary or s5_timeline_ui"` passes (`GET /` returns 200 HTML with chronological agent actions, zero external CDN URLs, `htmx.min.js` served locally; `web\` has 0 `store\`/`sqlite3` imports) |
 | `S5.3` | Memory screen: browse/search/scope filter, history, secret-guarded edit/archive/unpin with undo, lock/unlock, confirmed hard-delete, and "Test recall" | `S5.2` dashboard shell + `S4.2` `dry_run` recall engine | `templates\memory.html` + htmx partials: scope filter (project vs. shared), source & version history drawer, edit form (secret-guarded, new version, undoable), archive + undo, unpin + undo, lock/unlock buttons, two-step confirmed permanent owner hard-delete, and **"Test recall"** preview box displaying exact hot/cold snippets and scores without writing to `recall_logs` | `S5.4`: full Memory screen with controls and "Test recall" preview | `powershell -NoProfile -File scripts\test.ps1 -Filter s5_memory_ui` passes (search & scope filter work; edit + undo and archive + undo work; secret edit rejected cleanly; lock refuses agent edit & archive; "Test recall" returns expected hot/cold snippets with scores and 0 new `recall_logs` rows; confirmed hard-delete permanently removes item from search) |
 | `S5.4` | Agents & Projects screen: create agent (token shown once), add/alias project, scope/shared-write permissions, per-project auto-recall toggle, and revoke | `S5.2` dashboard shell + `S2.1`/`S2.4` identities & projects + `S4.3` per-project pause API | `templates\agents.html` + htmx partials: create agent displaying raw token **once** (never re-shown on refresh), add or alias a project (calling S2.4's `/v1/commander/projects` & `/aliases`), assign allowed projects and shared-scope write permission, toggle per-project auto-recall on/off, and revoke agent immediately | `S5.5`: working Agents & Projects management screen | `powershell -NoProfile -File scripts\test.ps1 -Filter s5_agents_ui` passes (new agent token shown once and absent on subsequent GET; add/alias project works via UI; project & shared-scope write permissions enforced; per-project auto-recall toggle pauses/resumes recall; revoked agent's next API call is refused) |
